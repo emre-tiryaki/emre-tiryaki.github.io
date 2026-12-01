@@ -134,7 +134,17 @@
         "isOpenSource": true,
         "preview": null,
         "previews": [],
-        "diagram": "ani-cli-embed-subs"
+        "diagram": {
+          "type": "mermaid",
+          "code": {
+            "tr": "flowchart TD\n  S([\"ani-cli -d\"]) --> A[\"Altyazı indirilir<br/>tmp_dir/ep.vtt\"]\n  A --> B[\"Video indirilir<br/>yt-dlp / ffmpeg\"]\n  B -->|başarısız| X([\"Hata: .vtt silinir\"]):::fail\n  B --> C{\".vtt + ffmpeg?\"}\n  C -->|Evet| D[\"ffmpeg ile gömülür<br/>-c copy · mov_text\"]:::key\n  D -->|başarılı| OK([\"ep.mp4<br/>video + ses + altyazı\"]):::ok\n  D -->|hata| W\n  C -->|Hayır| W([\"ep.mp4 + ep.vtt<br/>eski davranış\"]):::warn",
+            "en": "flowchart TD\n  S([\"ani-cli -d\"]) --> A[\"Fetch subtitle<br/>tmp_dir/ep.vtt\"]\n  A --> B[\"Download video<br/>yt-dlp / ffmpeg\"]\n  B -->|fails| X([\"Error: .vtt removed\"]):::fail\n  B --> C{\".vtt + ffmpeg?\"}\n  C -->|Yes| D[\"Embed with ffmpeg<br/>-c copy · mov_text\"]:::key\n  D -->|success| OK([\"ep.mp4<br/>video + audio + subtitle\"]):::ok\n  D -->|fails| W\n  C -->|No| W([\"ep.mp4 + ep.vtt<br/>old behaviour\"]):::warn"
+          },
+          "label": {
+            "tr": "Akış: altyazı ve video indirilir. .vtt varsa ve ffmpeg kuruluysa altyazı .mp4 içine gömülür; yoksa veya gömme başarısız olursa .vtt videonun yanında kalır.",
+            "en": "Flow: subtitle and video are downloaded. If the .vtt exists and ffmpeg is installed, the subtitle is embedded into the .mp4; otherwise, or if embedding fails, the .vtt stays next to the video."
+          }
+        }
       }
     ]
   },

@@ -25,7 +25,7 @@ import { useScrollMask } from '../../hooks/useScrollMask';
 import { PROJECT_CATEGORY_CONFIG } from '../../theme';
 import { getProjectCategoryKey } from './ProjectListCard';
 import ProjectEventContext from './ProjectEventContext';
-import { PROJECT_DIAGRAMS } from './diagrams';
+import MermaidDiagram from './MermaidDiagram';
 
 /* Yatay kaydırılabilir galeri: resim yüksekliği ekran genişliğiyle ölçeklenir,
    böylece telefonda tek bir resim galeri alanına tam sığar. */
@@ -595,7 +595,6 @@ export default function ProjectDetailView({ project }) {
     setLightboxIndex(null);
   }, [project?.id]);
 
-  const Diagram = PROJECT_DIAGRAMS[project?.diagram];
   const images = useMemo(() => resolveProjectImages(project), [project]);
   const hasImages = images.length > 0;
 
@@ -947,10 +946,10 @@ export default function ProjectDetailView({ project }) {
         )}
 
         {/* ── HOW IT WORKS (visual diagram) ── */}
-        {Diagram && (
+        {project.diagram?.type === 'mermaid' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <SectionHeader icon={<FiLayers size={15} />} label={t('projects.details.flowTitle')} />
-            <Diagram />
+            <MermaidDiagram code={tData(project.diagram.code)} label={tData(project.diagram.label)} />
           </div>
         )}
 

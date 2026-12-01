@@ -142,21 +142,6 @@
       "hackathon": "Hackathon",
       "openSource": "Açık Kaynak Katkısı"
     },
-    "diagrams": {
-      "embedSubs": {
-        "summary": "ffmpeg, indirilen .vtt altyazısını yeniden encode etmeden .mp4 içine yeni bir kanal olarak gömer. Sonuç: video, ses ve altyazı kanalı olan tek bir .mp4.",
-        "downloaded": "İndirilen",
-        "result": "Sonuç",
-        "video": "Video",
-        "audio": "Ses",
-        "subtitle": "Altyazı",
-        "new": "YENİ",
-        "noReencode": "Yeniden encode yok",
-        "fallback": "ffmpeg yoksa .vtt korunur",
-        "noDuplicate": "Çift altyazı yok",
-        "replay": "Animasyonu tekrar oynat"
-      }
-    },
     "details": {
       "galleryTitle": "Ekran Görüntüleri",
       "descriptionTitle": "Proje Açıklaması",
