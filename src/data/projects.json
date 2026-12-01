@@ -111,6 +111,102 @@
             "en": "Behaviour is unchanged unless ANI_CLI_TMP_DIR is set. If it points to a tmpfs location (e.g. /tmp), the in-progress episode lives in RAM until it finishes, so users with limited RAM should choose a disk-backed location. The ffmpeg path (used when a separate audio track exists) is unchanged; it writes directly to the destination and creates no fragment files."
           }
         }
+      },
+      {
+        "id": "ani-cli-embed-subs",
+        "title": {
+          "tr": "ani-cli — Altyazıyı MP4'e Gömme",
+          "en": "ani-cli — Embed Subtitles into MP4"
+        },
+        "description": {
+          "tr": "ani-cli ile indirilen bölümlerde altyazı ayrı bir .vtt dosyası olarak kalıyordu. İndirme bittikten sonra ffmpeg ile .vtt dosyasını .mp4 içine mov_text altyazı kanalı olarak gömen özelliği geliştirdim. Video yeniden encode edilmez (-c copy), yalnızca yeni kanal eklenir ve .vtt silinir. ffmpeg yoksa veya gömme başarısız olursa .vtt eskisi gibi videonun yanına taşınır, yani hiçbir şey kaybolmaz. Ara dosya olan .vtt artık indirme dizini yerine geçici dizine indiriliyor; böylece indirme dizinine daha az yazılıyor. Yarıda kalan bir indirme tekrar başlatıldığında -map -0:s eski altyazı kanalını düşürdüğü için çift altyazı oluşmuyor.",
+          "en": "Episodes downloaded with ani-cli kept their subtitles as a separate .vtt file. I added a step that runs after the download and uses ffmpeg to embed the .vtt into the .mp4 as a mov_text subtitle track. The video is not re-encoded (-c copy): only the new track is added, and the .vtt is deleted. If ffmpeg is missing or muxing fails, the .vtt is moved next to the video as before, so nothing is lost. The .vtt is now an intermediate file in the temp directory instead of the download directory, which means less writing to the download directory. Re-running an interrupted download does not create duplicate tracks, because -map -0:s drops any subtitle already embedded."
+        },
+        "achievements": {
+          "tr": "Pull Request upstream'e merge edildi (#2009, issue #1977), v5.2.1",
+          "en": "Pull Request merged upstream (#2009, issue #1977), v5.2.1"
+        },
+        "techStack": ["Shell", "POSIX", "ffmpeg", "yt-dlp", "GitHub"],
+        "tags": ["Open Source", "CLI", "Shell"],
+        "sourceCode": "https://github.com/pystardust/ani-cli/pull/2009",
+        "liveDemo": null,
+        "isPrivate": false,
+        "isOpenSource": true,
+        "preview": null,
+        "previews": [],
+        "flow": {
+          "steps": [
+            {
+              "kind": "step",
+              "label": {
+                "tr": "Altyazıyı indir",
+                "en": "Fetch subtitle"
+              },
+              "detail": {
+                "tr": "curl, $sub_link adresini geçici dizine indirir. İndirme başarısız olursa yarım dosya silinir.",
+                "en": "curl downloads $sub_link into the temp directory. A failed download is removed."
+              },
+              "file": "$tmp_dir/<name>.vtt"
+            },
+            {
+              "kind": "step",
+              "label": {
+                "tr": "Videoyu indir",
+                "en": "Download video"
+              },
+              "detail": {
+                "tr": "yt-dlp ile; ayrı ses kanalı varsa ffmpeg ile. İkisi de başarısız olursa .vtt silinir ve fonksiyon hata döner.",
+                "en": "With yt-dlp, or ffmpeg when there is a separate audio track. If both fail, the .vtt is removed and the function returns an error."
+              },
+              "file": "$download_dir/<name>.mp4"
+            },
+            {
+              "kind": "decision",
+              "label": {
+                "tr": ".vtt var ve ffmpeg kurulu mu?",
+                "en": ".vtt present and ffmpeg installed?"
+              },
+              "branches": [
+                {
+                  "kind": "success",
+                  "label": {
+                    "tr": "Evet: göm",
+                    "en": "Yes: embed"
+                  },
+                  "detail": {
+                    "tr": "Eski altyazı kanalları düşer, .vtt mov_text kanalı olarak eklenir. Sonuç .mp4'ün yerine geçer, .vtt silinir.",
+                    "en": "Old subtitle tracks are dropped and the .vtt is added as a mov_text track. The result replaces the .mp4 and the .vtt is deleted."
+                  },
+                  "code": "ffmpeg -i <name>.mp4 -i <name>.vtt -map 0 -map -0:s -map 1 -c copy -c:s mov_text",
+                  "file": "<name>.mp4  [video · audio · subtitle]"
+                },
+                {
+                  "kind": "fallback",
+                  "label": {
+                    "tr": "Hayır / hata: eski davranış",
+                    "en": "No / failure: old behaviour"
+                  },
+                  "detail": {
+                    "tr": ".vtt, indirme dizininde videonun yanına taşınır. Altyazı kaybolmaz.",
+                    "en": ".vtt is moved into the download directory, next to the video. The subtitle is not lost."
+                  },
+                  "file": "<name>.mp4 + <name>.vtt"
+                }
+              ]
+            },
+            {
+              "kind": "end",
+              "label": {
+                "tr": "Temizlik",
+                "en": "Cleanup"
+              },
+              "detail": {
+                "tr": "Geçici <name>.subbed.mp4 her durumda silinir.",
+                "en": "The temporary <name>.subbed.mp4 is removed in every case."
+              }
+            }
+          ]
+        }
       }
     ]
   },
