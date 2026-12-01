@@ -142,6 +142,21 @@
       "hackathon": "Hackathon",
       "openSource": "Open Source Contribution"
     },
+    "diagrams": {
+      "embedSubs": {
+        "summary": "ffmpeg embeds the downloaded .vtt subtitle into the .mp4 as a new track, without re-encoding. The result is a single .mp4 with video, audio and subtitle tracks.",
+        "downloaded": "Downloaded",
+        "result": "Result",
+        "video": "Video",
+        "audio": "Audio",
+        "subtitle": "Subtitle",
+        "new": "NEW",
+        "noReencode": "No re-encode",
+        "fallback": "No ffmpeg: .vtt kept",
+        "noDuplicate": "No duplicate subtitles",
+        "replay": "Replay animation"
+      }
+    },
     "details": {
       "galleryTitle": "Screenshots",
       "descriptionTitle": "Project Description",
