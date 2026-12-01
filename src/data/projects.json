@@ -66,6 +66,17 @@
         "isOpenSource": true,
         "preview": null,
         "previews": [],
+        "diagram": {
+          "type": "mermaid",
+          "code": {
+            "tr": "flowchart TD\n  A[\"ani-cli #quot;sorgu#quot;<br/>sonuç listesi\"] --> C{\"ANI_CLI_EXACT=1?\"}\n  C -->|Hayır| L([\"Tüm sonuçlar<br/>listelenir\"])\n  C -->|Evet| N[\"Sorgu ve başlıklar<br/>normalize edilir<br/>küçük harf · boşluk\"]:::key\n  N --> M{\"Birebir<br/>eşleşme?\"}\n  M -->|Evet| OK([\"Yalnızca eşleşen<br/>dizi kalır\"]):::ok\n  M -->|Hayır| X([\"Hata: No exact<br/>match found\"]):::fail",
+            "en": "flowchart TD\n  A[\"ani-cli #quot;query#quot;<br/>result list\"] --> C{\"ANI_CLI_EXACT=1?\"}\n  C -->|No| L([\"All results<br/>listed\"])\n  C -->|Yes| N[\"Query and titles<br/>normalized<br/>lowercase · spaces\"]:::key\n  N --> M{\"Exact<br/>match?\"}\n  M -->|Yes| OK([\"Only the matching<br/>show remains\"]):::ok\n  M -->|No| X([\"Error: No exact<br/>match found\"]):::fail"
+          },
+          "label": {
+            "tr": "Akış: ANI_CLI_EXACT=1 ise sorgu ve başlıklar küçük harfe çevrilip boşlukları normalize edilerek karşılaştırılır. Birebir eşleşen dizi kalır; yoksa hata verilir. Değişken yoksa tüm sonuçlar listelenir.",
+            "en": "Flow: with ANI_CLI_EXACT=1, the query and titles are lowercased and their spaces normalized before comparing. Only the exactly matching show remains; otherwise it exits with an error. Without the variable, all results are listed."
+          }
+        },
         "usage": {
           "language": "bash",
           "code": {
@@ -100,6 +111,17 @@
         "isOpenSource": true,
         "preview": null,
         "previews": [],
+        "diagram": {
+          "type": "mermaid",
+          "code": {
+            "tr": "flowchart TD\n  A[\"Bölüm indirilir<br/>ani-cli -d\"] --> B{\"Ayrı ses<br/>kanalı?\"}\n  B -->|Evet| F([\"ffmpeg<br/>doğrudan yazar\"])\n  B -->|Hayır| C{\"TMP_DIR<br/>tanımlı mı?\"}\n  C -->|Hayır| D[\"Fragment'lar<br/>indirme dizininde\"]\n  C -->|Evet| E[\"Fragment'lar<br/>TMP_DIR'de\"]:::key\n  D --> R([\"Biten bölüm<br/>indirme dizinine\"]):::ok\n  E --> R",
+            "en": "flowchart TD\n  A[\"Download episode<br/>ani-cli -d\"] --> B{\"Separate<br/>audio track?\"}\n  B -->|Yes| F([\"ffmpeg writes<br/>directly\"])\n  B -->|No| C{\"TMP_DIR<br/>set?\"}\n  C -->|No| D[\"Fragments in<br/>download dir\"]\n  C -->|Yes| E[\"Fragments<br/>in TMP_DIR\"]:::key\n  D --> R([\"Finished episode<br/>in download dir\"]):::ok\n  E --> R"
+          },
+          "label": {
+            "tr": "Akış: ayrı ses kanalı varsa ffmpeg doğrudan hedefe yazar. Yoksa yt-dlp kullanılır; ANI_CLI_TMP_DIR tanımlıysa fragment'lar o dizinde tutulur, değilse indirme dizininde. Her iki durumda da biten bölüm indirme dizinine düşer.",
+            "en": "Flow: with a separate audio track, ffmpeg writes straight to the destination. Otherwise yt-dlp is used; if ANI_CLI_TMP_DIR is set, fragments stay in that directory, otherwise in the download directory. Either way, the finished episode lands in the download directory."
+          }
+        },
         "usage": {
           "language": "bash",
           "code": {
@@ -109,6 +131,40 @@
           "note": {
             "tr": "ANI_CLI_TMP_DIR tanımlanmadığı sürece davranış değişmez. Değişken tmpfs üzerindeki bir konuma (ör. /tmp) yönlendirilirse indirilmekte olan bölüm tamamlanana kadar RAM'de tutulur; RAM'i kısıtlı kullanıcılar disk tabanlı bir konum seçmelidir. Ayrı ses kanalı olduğunda kullanılan ffmpeg yolu değişmedi; doğrudan hedefe yazar ve fragment dosyası oluşturmaz.",
             "en": "Behaviour is unchanged unless ANI_CLI_TMP_DIR is set. If it points to a tmpfs location (e.g. /tmp), the in-progress episode lives in RAM until it finishes, so users with limited RAM should choose a disk-backed location. The ffmpeg path (used when a separate audio track exists) is unchanged; it writes directly to the destination and creates no fragment files."
+          }
+        }
+      },
+      {
+        "id": "ani-cli-embed-subs",
+        "title": {
+          "tr": "ani-cli — Altyazıyı MP4'e Gömme",
+          "en": "ani-cli — Embed Subtitles into MP4"
+        },
+        "description": {
+          "tr": "ani-cli ile indirilen bölümlerde altyazı ayrı bir .vtt dosyası olarak kalıyordu. İndirme bittikten sonra ffmpeg ile .vtt dosyasını .mp4 içine mov_text altyazı kanalı olarak gömen özelliği geliştirdim. Video yeniden encode edilmez (-c copy), yalnızca yeni kanal eklenir ve .vtt silinir. ffmpeg yoksa veya gömme başarısız olursa .vtt eskisi gibi videonun yanına taşınır, yani hiçbir şey kaybolmaz. Ara dosya olan .vtt artık indirme dizini yerine geçici dizine indiriliyor; böylece indirme dizinine daha az yazılıyor. Yarıda kalan bir indirme tekrar başlatıldığında -map -0:s eski altyazı kanalını düşürdüğü için çift altyazı oluşmuyor.",
+          "en": "Episodes downloaded with ani-cli kept their subtitles as a separate .vtt file. I added a step that runs after the download and uses ffmpeg to embed the .vtt into the .mp4 as a mov_text subtitle track. The video is not re-encoded (-c copy): only the new track is added, and the .vtt is deleted. If ffmpeg is missing or muxing fails, the .vtt is moved next to the video as before, so nothing is lost. The .vtt is now an intermediate file in the temp directory instead of the download directory, which means less writing to the download directory. Re-running an interrupted download does not create duplicate tracks, because -map -0:s drops any subtitle already embedded."
+        },
+        "achievements": {
+          "tr": "Pull Request upstream'e merge edildi (#2009, issue #1977), v5.2.1",
+          "en": "Pull Request merged upstream (#2009, issue #1977), v5.2.1"
+        },
+        "techStack": ["Shell", "POSIX", "ffmpeg", "yt-dlp", "GitHub"],
+        "tags": ["Open Source", "CLI", "Shell"],
+        "sourceCode": "https://github.com/pystardust/ani-cli/pull/2009",
+        "liveDemo": null,
+        "isPrivate": false,
+        "isOpenSource": true,
+        "preview": null,
+        "previews": [],
+        "diagram": {
+          "type": "mermaid",
+          "code": {
+            "tr": "flowchart TD\n  A[\"Altyazı indirilir<br/>tmp_dir/ep.vtt\"]\n  A --> B[\"Video indirilir<br/>yt-dlp / ffmpeg\"]\n  B -->|başarısız| X([\"Hata: .vtt silinir\"]):::fail\n  B --> C{\".vtt + ffmpeg?\"}\n  C -->|Evet| D[\"ffmpeg ile<br/>gömülür<br/>-c copy\"]:::key\n  D -->|başarılı| OK([\"ep.mp4<br/>video + ses<br/>+ altyazı\"]):::ok\n  D -->|hata| W\n  C -->|Hayır| W([\"ep.mp4 + ep.vtt<br/>eski davranış\"]):::warn",
+            "en": "flowchart TD\n  A[\"Fetch subtitle<br/>tmp_dir/ep.vtt\"]\n  A --> B[\"Download video<br/>yt-dlp / ffmpeg\"]\n  B -->|fails| X([\"Error: .vtt removed\"]):::fail\n  B --> C{\".vtt + ffmpeg?\"}\n  C -->|Yes| D[\"Embed with<br/>ffmpeg<br/>-c copy\"]:::key\n  D -->|success| OK([\"ep.mp4<br/>video + audio<br/>+ subtitle\"]):::ok\n  D -->|fails| W\n  C -->|No| W([\"ep.mp4 + ep.vtt<br/>old behaviour\"]):::warn"
+          },
+          "label": {
+            "tr": "Akış: altyazı ve video indirilir. .vtt varsa ve ffmpeg kuruluysa altyazı .mp4 içine gömülür; yoksa veya gömme başarısız olursa .vtt videonun yanında kalır.",
+            "en": "Flow: subtitle and video are downloaded. If the .vtt exists and ffmpeg is installed, the subtitle is embedded into the .mp4; otherwise, or if embedding fails, the .vtt stays next to the video."
           }
         }
       }

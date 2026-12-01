@@ -1,5 +1,6 @@
 import { useTranslation } from '../../hooks/translation';
 import { PROJECT_CATEGORY_CONFIG } from '../../theme';
+import { isAwardedProject } from './projectAwards';
 
 export function getProjectCategoryKey(project) {
   if (project.isOpenSource) return 'openSource';
@@ -25,7 +26,7 @@ export default function ProjectListCard({ project, isSelected, onClick, groupCou
     : (PROJECT_CATEGORY_CONFIG[catKey] || DEFAULT_PROJECT_THEME);
   
   const title = tData(project.title);
-  const achievements = project.achievements ? tData(project.achievements) : null;
+  const achievements = isAwardedProject(project) ? tData(project.achievements) : null;
   const visibleTechs = (project.techStack || []).slice(0, 3);
   const extraCount = Math.max(0, (project.techStack || []).length - 3);
 

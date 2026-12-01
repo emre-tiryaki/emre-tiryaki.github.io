@@ -17,13 +17,17 @@ import {
   FiTerminal,
   FiCopy,
   FiCheck,
+  FiLayers,
+  FiGitMerge,
 } from 'react-icons/fi';
 import { useSwipe } from '../../hooks/useSwipe';
 import { useTranslation } from '../../hooks/translation';
 import { useScrollMask } from '../../hooks/useScrollMask';
-import { PROJECT_CATEGORY_CONFIG } from '../../theme';
+import { PROJECT_CATEGORY_CONFIG, THEME_COLORS } from '../../theme';
 import { getProjectCategoryKey } from './ProjectListCard';
+import { isAwardedProject } from './projectAwards';
 import ProjectEventContext from './ProjectEventContext';
+import MermaidDiagram from './MermaidDiagram';
 
 /* Yatay kaydırılabilir galeri: resim yüksekliği ekran genişliğiyle ölçeklenir,
    böylece telefonda tek bir resim galeri alanına tam sığar. */
@@ -613,6 +617,7 @@ export default function ProjectDetailView({ project }) {
   const title = tData(project.title);
   const description = tData(project.description);
   const achievements = project.achievements ? tData(project.achievements) : null;
+  const isAwarded = isAwardedProject(project);
 
   return (
     <AnimatePresence mode="wait">
@@ -686,21 +691,41 @@ export default function ProjectDetailView({ project }) {
               {/* Achievement badge */}
               {achievements && (
                 <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.4rem',
-                    padding: '0.28rem 0.75rem',
-                    borderRadius: '999px',
-                    background: 'rgba(234, 179, 8, 0.14)',
-                    border: '1px solid rgba(234, 179, 8, 0.4)',
-                    color: '#fef08a',
-                    fontSize: '0.78rem',
-                    fontWeight: 700,
-                    boxShadow: '0 0 12px rgba(234, 179, 8, 0.15)',
-                  }}
+                  style={
+                    isAwarded
+                      ? {
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.4rem',
+                          padding: '0.28rem 0.75rem',
+                          borderRadius: '999px',
+                          background: 'rgba(234, 179, 8, 0.14)',
+                          border: '1px solid rgba(234, 179, 8, 0.4)',
+                          color: '#fef08a',
+                          fontSize: '0.78rem',
+                          fontWeight: 700,
+                          boxShadow: '0 0 12px rgba(234, 179, 8, 0.15)',
+                        }
+                      : {
+                          // Ödül olmayan başarı (ör. merge edilen PR): kupa yok, sade rozet.
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.4rem',
+                          padding: '0.28rem 0.75rem',
+                          borderRadius: '999px',
+                          background: THEME_COLORS.surface.white04,
+                          border: `1px solid ${THEME_COLORS.surface.white12}`,
+                          color: THEME_COLORS.text.secondary,
+                          fontSize: '0.78rem',
+                          fontWeight: 600,
+                        }
+                  }
                 >
-                  <span style={{ fontSize: '0.85rem', lineHeight: 1 }}>🏆</span>
+                  {isAwarded ? (
+                    <span style={{ fontSize: '0.85rem', lineHeight: 1 }}>🏆</span>
+                  ) : (
+                    <FiGitMerge size={13} style={{ color: THEME_COLORS.status.successSoft }} />
+                  )}
                   <span>{achievements}</span>
                 </span>
               )}
@@ -935,6 +960,14 @@ export default function ProjectDetailView({ project }) {
           >
             <FiZap size={14} style={{ color: '#c084fc', flexShrink: 0 }} />
             <span>{t('projects.hackathonNotice')}</span>
+          </div>
+        )}
+
+        {/* ── HOW IT WORKS (visual diagram) ── */}
+        {project.diagram?.type === 'mermaid' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <SectionHeader icon={<FiLayers size={15} />} label={t('projects.details.flowTitle')} />
+            <MermaidDiagram code={tData(project.diagram.code)} label={tData(project.diagram.label)} />
           </div>
         )}
 
