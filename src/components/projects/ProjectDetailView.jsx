@@ -17,6 +17,7 @@ import {
   FiTerminal,
   FiCopy,
   FiCheck,
+  FiGitBranch,
 } from 'react-icons/fi';
 import { useSwipe } from '../../hooks/useSwipe';
 import { useTranslation } from '../../hooks/translation';
@@ -580,6 +581,181 @@ function UsageBlock({ usage, t, tData }) {
   );
 }
 
+/* ── Çalışma akışı diyagramı (kullanım örneği olmayan katkılar için) ──
+   project.flow.steps: { kind: 'step' | 'decision' | 'end', label, detail, file, branches[] }
+   branches: { kind: 'success' | 'fallback', label, detail, code, file } */
+const FLOW_BRANCH_COLORS = {
+  success: { fg: '#34d399', bg: 'rgba(16, 185, 129, 0.07)', border: 'rgba(16, 185, 129, 0.35)' },
+  fallback: { fg: '#fbbf24', bg: 'rgba(245, 158, 11, 0.07)', border: 'rgba(245, 158, 11, 0.35)' },
+};
+const FLOW_MONO = "'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+
+function FlowFileChip({ file, color = '#7dd3fc' }) {
+  if (!file) return null;
+  return (
+    <code
+      style={{
+        alignSelf: 'flex-start',
+        maxWidth: '100%',
+        overflowWrap: 'anywhere',
+        fontFamily: FLOW_MONO,
+        fontSize: '0.74rem',
+        color,
+        background: 'rgba(255, 255, 255, 0.04)',
+        border: '1px solid rgba(255, 255, 255, 0.08)',
+        borderRadius: '0.4rem',
+        padding: '0.15rem 0.45rem',
+      }}
+    >
+      {file}
+    </code>
+  );
+}
+
+function FlowMarker({ step, index }) {
+  const isDecision = step.kind === 'decision';
+  const isEnd = step.kind === 'end';
+  const color = isDecision ? '#c084fc' : isEnd ? '#94a3b8' : '#fb923c';
+  return (
+    <div
+      style={{
+        width: '1.9rem',
+        height: '1.9rem',
+        flexShrink: 0,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: isDecision ? '0.35rem' : '50%',
+        transform: isDecision ? 'rotate(45deg) scale(0.85)' : 'none',
+        background: '#090d16',
+        border: `2px solid ${color}`,
+        color,
+        fontSize: '0.78rem',
+        fontWeight: 700,
+        zIndex: 1,
+      }}
+    >
+      <span style={{ transform: isDecision ? 'rotate(-45deg)' : 'none' }}>
+        {isDecision ? '?' : isEnd ? '✓' : index + 1}
+      </span>
+    </div>
+  );
+}
+
+function FlowBlock({ flow, t, tData }) {
+  const steps = flow?.steps || [];
+  if (steps.length === 0) return null;
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      <SectionHeader icon={<FiGitBranch size={15} />} label={t('projects.details.flowTitle')} iconColor="#c084fc" />
+
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          padding: '1.1rem 1.1rem 0.4rem',
+          borderRadius: '0.9rem',
+          background: 'rgba(255, 255, 255, 0.02)',
+          border: '1px solid rgba(255, 255, 255, 0.05)',
+        }}
+      >
+        {steps.map((step, idx) => {
+          const isLast = idx === steps.length - 1;
+          return (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: idx * 0.12 }}
+              style={{ display: 'flex', gap: '0.85rem', position: 'relative' }}
+            >
+              {/* Adımlar arası bağlantı çizgisi */}
+              {!isLast && (
+                <span
+                  style={{
+                    position: 'absolute',
+                    left: 'calc(0.95rem - 1px)',
+                    top: '1.9rem',
+                    bottom: 0,
+                    width: '2px',
+                    background: 'linear-gradient(to bottom, rgba(251, 146, 60, 0.45), rgba(255, 255, 255, 0.08))',
+                  }}
+                />
+              )}
+              <FlowMarker step={step} index={idx} />
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', minWidth: 0, flex: 1, paddingBottom: '1.1rem' }}>
+                <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#f1f5f9', lineHeight: 1.9 }}>
+                  {tData(step.label)}
+                </span>
+                {step.detail && (
+                  <p style={{ margin: 0, fontSize: '0.83rem', color: '#94a3b8', lineHeight: 1.55 }}>{tData(step.detail)}</p>
+                )}
+                <FlowFileChip file={step.file} />
+
+                {step.branches?.length > 0 && (
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+                      alignItems: 'start',
+                      gap: '0.65rem',
+                      marginTop: '0.2rem',
+                    }}
+                  >
+                    {step.branches.map((branch, bIdx) => {
+                      const c = FLOW_BRANCH_COLORS[branch.kind] || FLOW_BRANCH_COLORS.fallback;
+                      return (
+                        <div
+                          key={bIdx}
+                          style={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '0.45rem',
+                            minWidth: 0,
+                            padding: '0.75rem 0.85rem',
+                            borderRadius: '0.7rem',
+                            background: c.bg,
+                            border: `1px solid ${c.border}`,
+                          }}
+                        >
+                          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: c.fg }}>{tData(branch.label)}</span>
+                          {branch.detail && (
+                            <p style={{ margin: 0, fontSize: '0.8rem', color: '#cbd5e1', lineHeight: 1.5 }}>{tData(branch.detail)}</p>
+                          )}
+                          {branch.code && (
+                            <code
+                              style={{
+                                display: 'block',
+                                fontFamily: FLOW_MONO,
+                                fontSize: '0.72rem',
+                                color: '#e2e8f0',
+                                background: '#090d16',
+                                border: '1px solid rgba(255, 255, 255, 0.07)',
+                                borderRadius: '0.45rem',
+                                padding: '0.45rem 0.55rem',
+                                overflowWrap: 'anywhere',
+                              }}
+                            >
+                              {branch.code}
+                            </code>
+                          )}
+                          <FlowFileChip file={branch.file} color={c.fg} />
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 /* ═══════════════════════════════════════════════════════
    Main Export: ProjectDetailView
 ════════════════════════════════════════════════════════ */
@@ -942,6 +1118,9 @@ export default function ProjectDetailView({ project }) {
         {project.usage && (
           <UsageBlock usage={project.usage} t={t} tData={tData} />
         )}
+
+        {/* ── HOW IT WORKS / FLOW DIAGRAM ── */}
+        {project.flow && <FlowBlock flow={project.flow} t={t} tData={tData} />}
 
         {/* ── 3. PHOTO GALLERY (Below description & usage) ── */}
         {hasImages && (
