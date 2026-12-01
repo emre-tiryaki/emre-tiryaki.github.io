@@ -53,7 +53,7 @@ const MIN_SCALE = 0.72;
 const LR_INIT = '%%{init: {"flowchart": {"rankSpacing": 16, "nodeSpacing": 14, "padding": 8}}}%%\n';
 const MAX_SCALE = 1.2;
 // Hiçbir yön okunur sığmıyorsa: biraz daha küçült, yine sığmazsa kaydır.
-const FALLBACK_MIN_SCALE = 0.65;
+const FALLBACK_MIN_SCALE = 0.62;
 
 function svgSize(svg) {
   const m = svg.match(/viewBox="[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+([\d.]+)"/);

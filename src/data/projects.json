@@ -66,6 +66,17 @@
         "isOpenSource": true,
         "preview": null,
         "previews": [],
+        "diagram": {
+          "type": "mermaid",
+          "code": {
+            "tr": "flowchart TD\n  A[\"ani-cli #quot;sorgu#quot;<br/>sonuç listesi\"] --> C{\"ANI_CLI_EXACT=1?\"}\n  C -->|Hayır| L([\"Tüm sonuçlar<br/>listelenir\"])\n  C -->|Evet| N[\"Sorgu ve başlıklar<br/>normalize edilir<br/>küçük harf · boşluk\"]:::key\n  N --> M{\"Birebir<br/>eşleşme?\"}\n  M -->|Evet| OK([\"Yalnızca eşleşen<br/>dizi kalır\"]):::ok\n  M -->|Hayır| X([\"Hata: No exact<br/>match found\"]):::fail",
+            "en": "flowchart TD\n  A[\"ani-cli #quot;query#quot;<br/>result list\"] --> C{\"ANI_CLI_EXACT=1?\"}\n  C -->|No| L([\"All results<br/>listed\"])\n  C -->|Yes| N[\"Query and titles<br/>normalized<br/>lowercase · spaces\"]:::key\n  N --> M{\"Exact<br/>match?\"}\n  M -->|Yes| OK([\"Only the matching<br/>show remains\"]):::ok\n  M -->|No| X([\"Error: No exact<br/>match found\"]):::fail"
+          },
+          "label": {
+            "tr": "Akış: ANI_CLI_EXACT=1 ise sorgu ve başlıklar küçük harfe çevrilip boşlukları normalize edilerek karşılaştırılır. Birebir eşleşen dizi kalır; yoksa hata verilir. Değişken yoksa tüm sonuçlar listelenir.",
+            "en": "Flow: with ANI_CLI_EXACT=1, the query and titles are lowercased and their spaces normalized before comparing. Only the exactly matching show remains; otherwise it exits with an error. Without the variable, all results are listed."
+          }
+        },
         "usage": {
           "language": "bash",
           "code": {
@@ -100,6 +111,17 @@
         "isOpenSource": true,
         "preview": null,
         "previews": [],
+        "diagram": {
+          "type": "mermaid",
+          "code": {
+            "tr": "flowchart TD\n  A[\"Bölüm indirilir<br/>ani-cli -d\"] --> B{\"Ayrı ses<br/>kanalı?\"}\n  B -->|Evet| F([\"ffmpeg<br/>doğrudan yazar\"])\n  B -->|Hayır| C{\"TMP_DIR<br/>tanımlı mı?\"}\n  C -->|Hayır| D[\"Fragment'lar<br/>indirme dizininde\"]\n  C -->|Evet| E[\"Fragment'lar<br/>TMP_DIR'de\"]:::key\n  D --> R([\"Biten bölüm<br/>indirme dizinine\"]):::ok\n  E --> R",
+            "en": "flowchart TD\n  A[\"Download episode<br/>ani-cli -d\"] --> B{\"Separate<br/>audio track?\"}\n  B -->|Yes| F([\"ffmpeg writes<br/>directly\"])\n  B -->|No| C{\"TMP_DIR<br/>set?\"}\n  C -->|No| D[\"Fragments in<br/>download dir\"]\n  C -->|Yes| E[\"Fragments<br/>in TMP_DIR\"]:::key\n  D --> R([\"Finished episode<br/>in download dir\"]):::ok\n  E --> R"
+          },
+          "label": {
+            "tr": "Akış: ayrı ses kanalı varsa ffmpeg doğrudan hedefe yazar. Yoksa yt-dlp kullanılır; ANI_CLI_TMP_DIR tanımlıysa fragment'lar o dizinde tutulur, değilse indirme dizininde. Her iki durumda da biten bölüm indirme dizinine düşer.",
+            "en": "Flow: with a separate audio track, ffmpeg writes straight to the destination. Otherwise yt-dlp is used; if ANI_CLI_TMP_DIR is set, fragments stay in that directory, otherwise in the download directory. Either way, the finished episode lands in the download directory."
+          }
+        },
         "usage": {
           "language": "bash",
           "code": {
