@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { LangContext } from './translation';
 
 /* Wrap your app with this provider once */
@@ -11,6 +11,11 @@ export function LangProvider({ children }) {
     localStorage.setItem('language', newLang);
     setLangState(newLang);
   }, []);
+
+  // Keep <html lang> in sync so screen readers and the browser use the right language
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   return (
     <LangContext.Provider value={{ lang, setLanguage }}>
