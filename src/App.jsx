@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
 import VisitorTracker from "./components/layout/VisitorTracker";
@@ -54,6 +54,8 @@ function AnimatedRoutes() {
         <Route path="/admin" element={<PageTransition><AdminPage /></PageTransition>} />
         {/* JSON endpoint: token ile korunur, ham JSON yanıtı döner (sayfa değil) */}
         <Route path="/json" element={<JsonEndpointPage />} />
+        {/* Unknown paths (GitHub Pages serves them via 404.html) go home instead of rendering an empty page */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </Suspense>
     </AnimatePresence>
