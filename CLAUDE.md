@@ -13,7 +13,7 @@ npm run preview   # serve the built dist/
 npm run lint      # ESLint 9 flat config (eslint.config.js)
 ```
 
-There is no test suite. `main` is protected: every change goes through a PR, and merge is blocked until CI (`.github/workflows/ci.yml`: Lint, Build, npm audit; plus Dependency review and CodeQL) passes. Run `npm run lint && npm run build` locally before pushing; fix failing checks instead of bypassing them. Deployment is automatic: pushing to `main` runs `.github/workflows/deploy.yml` (Node 22, `npm run build`, upload `dist/` to Pages). Build-time env vars come from repo secrets; see `.env.example` (`VITE_GITHUB_TOKEN` for the GitHub heatmap, `VITE_FIREBASE_*` used only by the guestbook).
+There is no test suite. `main` is protected: every change goes through a PR, and merge is blocked until CI (`.github/workflows/ci.yml`: Lint, Build; plus Dependency review and CodeQL) passes. Run `npm run lint && npm run build` locally before pushing; fix failing checks instead of bypassing them. Deployment is automatic: pushing to `main` runs `.github/workflows/deploy.yml` (Node 22, `npm run build`, upload `dist/` to Pages). Build-time env vars come from repo secrets; see `.env.example` (`VITE_GITHUB_TOKEN` for the GitHub heatmap, `VITE_FIREBASE_*` used only by the guestbook).
 
 ## Architecture
 
