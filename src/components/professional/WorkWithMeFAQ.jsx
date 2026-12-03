@@ -1,22 +1,15 @@
 import { useState } from 'react';
 import { FiPlus, FiMessageCircle } from 'react-icons/fi';
-import { useTranslation } from '../../hooks/translation';
-import { WORK_WITH_ME_DATA } from '../../data/professional';
+import { useWorkWithMeData } from './useWorkWithMeData';
 import { AnimatePresence, motion } from 'framer-motion';
 import SectionHeader from './SectionHeader';
 import Reveal from './Reveal';
-import { EASE_OUT, stagger } from './motionPresets';
+import { EASE_OUT, stagger, scrollToSection } from './motionPresets';
 
 export default function WorkWithMeFAQ() {
-  const { lang } = useTranslation();
-  const data = WORK_WITH_ME_DATA[lang] || WORK_WITH_ME_DATA.tr;
+  const { data } = useWorkWithMeData();
   const { faq } = data;
   const [openIndex, setOpenIndex] = useState(null);
-
-  const handleScrollToContact = (e) => {
-    e.preventDefault();
-    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <section id="faq" className="pwm-section border-t border-slate-200">
@@ -39,7 +32,7 @@ export default function WorkWithMeFAQ() {
               >
                 <button
                   type="button"
-                  onClick={() => setOpenIndex(isOpen ? -1 : index)}
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
                   className="w-full flex items-center justify-between gap-6 px-5 sm:px-6 py-5 text-left cursor-pointer"
                   aria-expanded={isOpen}
                   aria-controls={panelId}
@@ -92,17 +85,15 @@ export default function WorkWithMeFAQ() {
             </span>
             <div>
               <div className="font-semibold text-slate-900">
-                {lang === 'tr' ? 'Farklı bir sorunuz mu var?' : 'Have a different question?'}
+                {faq.askTitle}
               </div>
               <div className="text-sm text-slate-500">
-                {lang === 'tr'
-                  ? 'Aklınıza takılan her konuyu çekinmeden sorabilirsiniz.'
-                  : 'Feel free to reach out anytime to discuss your project.'}
+                {faq.askDesc}
               </div>
             </div>
           </div>
-          <a href="#contact" onClick={handleScrollToContact} className="pwm-btn pwm-btn--secondary pwm-btn--sm">
-            {lang === 'tr' ? 'Bana Ulaşın' : 'Get in Touch'}
+          <a href="#contact" onClick={(e) => scrollToSection(e, '#contact')} className="pwm-btn pwm-btn--secondary pwm-btn--sm">
+            {faq.askCta}
           </a>
         </Reveal>
       </div>

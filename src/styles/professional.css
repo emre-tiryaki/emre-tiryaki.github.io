@@ -16,7 +16,6 @@
   --pwm-border: #e2e8f0;
   --pwm-border-strong: #cbd5e1;
   --pwm-accent: #2563eb;
-  --pwm-accent-hover: #1d4ed8;
   --pwm-accent-soft: #eff6ff;
   --pwm-accent-ring: rgba(37, 99, 235, 0.18);
   --pwm-surface: #ffffff;
@@ -35,9 +34,6 @@
   --pwm-flow-edge: #bfdbfe;
   --pwm-btn-primary: #2563eb;
   --pwm-btn-primary-hover: #1d4ed8;
-  --pwm-btn-dark: #0f172a;
-  --pwm-btn-dark-hover: #1e293b;
-  --pwm-btn-dark-text: #ffffff;
   --pwm-header-h: 4rem;
 
   position: fixed;
@@ -294,12 +290,6 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 @media (min-width: 640px) { .pwm-card { padding: 2rem; } }
-
-.pwm-card--flush {
-  padding: 0;
-  overflow: hidden;
-}
-@media (min-width: 640px) { .pwm-card--flush { padding: 0; } }
 
 .pwm-card--form { height: auto; }
 @media (min-width: 640px) { .pwm-card--form { padding: 2.5rem; } }
@@ -648,18 +638,6 @@
   border: 1px solid var(--pwm-accent-border-soft);
 }
 
-.pwm-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.25rem 0.625rem;
-  border-radius: 0.5rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--pwm-text-2);
-  background: var(--pwm-bg-muted);
-  border: 1px solid var(--pwm-border);
-}
-
 /* ==========================================================================
    BUTTONS
    ========================================================================== */
@@ -707,12 +685,6 @@
   background: var(--pwm-bg-muted);
   border-color: var(--pwm-text-3);
 }
-
-.pwm-btn--dark {
-  background: var(--pwm-btn-dark);
-  color: var(--pwm-btn-dark-text);
-}
-.pwm-btn--dark:hover { background: var(--pwm-btn-dark-hover); }
 
 /* ==========================================================================
    FORM
@@ -858,7 +830,6 @@
   --pwm-border: #1e293b;
   --pwm-border-strong: #334155;
   --pwm-accent: #3b82f6;
-  --pwm-accent-hover: #60a5fa;
   --pwm-accent-soft: #14264d;
   --pwm-accent-ring: rgba(96, 165, 250, 0.25);
   --pwm-accent-rgb: 59, 130, 246;
@@ -872,9 +843,6 @@
   --pwm-flow-edge: #1e3a8a;
   --pwm-btn-primary: #2563eb;
   --pwm-btn-primary-hover: #1d4ed8;
-  --pwm-btn-dark: #f1f5f9;
-  --pwm-btn-dark-hover: #ffffff;
-  --pwm-btn-dark-text: #0f172a;
   color-scheme: dark;
 
   /* Tailwind palette remap (utilities read these variables) */
