@@ -8,6 +8,11 @@ import Flag from '../ui/Flag';
 import siteConfig from '../../data/siteConfig.json';
 
 const { accent, surface, text } = THEME_COLORS;
+
+// Guestbook chunk (Firebase SDK) idle prefetch'te yok; hover/focus/touch'ta önceden indirilir
+const warmRoute = (path) => {
+  if (path === '/guestbook') import('../../pages/GuestbookPage').catch(() => {});
+};
 const NAV_ITEMS = [
   { path: '/',               key: 'home'           },
   { path: '/about',          key: 'about'          },
@@ -101,6 +106,9 @@ export default function Navbar() {
               key={path}
               to={path}
               end={path === '/'}
+              onPointerEnter={() => warmRoute(path)}
+              onFocus={() => warmRoute(path)}
+              onTouchStart={() => warmRoute(path)}
               className="relative"
               style={{ textDecoration: 'none', userSelect: 'none', WebkitUserSelect: 'none' }}
             >
@@ -238,6 +246,7 @@ export default function Navbar() {
                   to={path}
                   end={path === '/'}
                   onClick={() => setMenuOpen(false)}
+                  onTouchStart={() => warmRoute(path)}
                   style={{ textDecoration: 'none', userSelect: 'none', WebkitUserSelect: 'none' }}
                 >
                   {({ isActive }) => (
