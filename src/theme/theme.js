@@ -38,14 +38,9 @@ export const THEME_COLORS = {
     a45: 'rgba(249, 115, 22, 0.45)',
     a50: 'rgba(249, 115, 22, 0.5)',
     a60: 'rgba(249, 115, 22, 0.6)',
-    a70: 'rgba(249, 115, 22, 0.7)',
-    a75: 'rgba(249, 115, 22, 0.75)',
-    a85: 'rgba(249, 115, 22, 0.85)',
-    a95: 'rgba(249, 115, 22, 0.95)',
 
     // Accent gradients (buttons / headings)
     gradient: 'linear-gradient(135deg, #f97316, #ea580c)',
-    gradientLight: 'linear-gradient(135deg, #fb923c, #f97316)',
   },
 
   // Backgrounds & Surfaces
@@ -55,9 +50,6 @@ export const THEME_COLORS = {
     tertiary: '#1a1a1a',
     card: 'rgba(255, 255, 255, 0.03)',
     glass: 'rgba(255, 255, 255, 0.03)',
-    glassHover: 'rgba(255, 255, 255, 0.06)',
-    glassBorder: 'rgba(255, 255, 255, 0.08)',
-    glassBorderHover: 'rgba(255, 255, 255, 0.15)',
   },
 
   // Typography Colors
@@ -65,19 +57,15 @@ export const THEME_COLORS = {
     primary: '#f8fafc',
     secondary: '#94a3b8',
     muted: '#71717a',
-    dim: '#52525b',
     white: '#ffffff',
   },
 
   // Functional Status Colors
   status: {
     success: '#22c55e',
-    successLight: '#4ade80',
     successSoft: '#34d399',
     successBg: 'rgba(16, 185, 129, 0.16)',
     successBorder: 'rgba(16, 185, 129, 0.4)',
-    warning: '#eab308',
-    warningLight: '#facc15',
     warningSoft: '#fcd34d',
     danger: '#ef4444',
     dangerLight: '#f87171',
@@ -85,7 +73,6 @@ export const THEME_COLORS = {
     dangerBorder: 'rgba(239, 68, 68, 0.3)',
     dangerBorderStrong: 'rgba(239, 68, 68, 0.6)',
     dangerBg: 'rgba(239, 68, 68, 0.12)',
-    dangerBgStrong: 'rgba(239, 68, 68, 0.22)',
     dangerGlow: 'rgba(239, 68, 68, 0.25)',
     info: '#3b82f6',
   },
@@ -100,21 +87,17 @@ export const THEME_COLORS = {
     white03: 'rgba(255, 255, 255, 0.03)',
     white035: 'rgba(255, 255, 255, 0.035)',
     white04: 'rgba(255, 255, 255, 0.04)',
-    white045: 'rgba(255, 255, 255, 0.045)',
     white05: 'rgba(255, 255, 255, 0.05)',
-    white055: 'rgba(255, 255, 255, 0.055)',
     white06: 'rgba(255, 255, 255, 0.06)',
     white07: 'rgba(255, 255, 255, 0.07)',
     white08: 'rgba(255, 255, 255, 0.08)',
     white09: 'rgba(255, 255, 255, 0.09)',
     white10: 'rgba(255, 255, 255, 0.1)',
     white12: 'rgba(255, 255, 255, 0.12)',
-    white14: 'rgba(255, 255, 255, 0.14)',
     white15: 'rgba(255, 255, 255, 0.15)',
     white20: 'rgba(255, 255, 255, 0.2)',
 
     black60: 'rgba(0, 0, 0, 0.6)',
-    black65: 'rgba(0, 0, 0, 0.65)',
     black70: 'rgba(0, 0, 0, 0.7)',
 
     // Navbar / overlay surfaces

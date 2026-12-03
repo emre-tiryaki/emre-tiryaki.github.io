@@ -79,13 +79,6 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   background: transparent;
 }
 
-/* ── Glassmorphism Utility ── */
-.glass-pill {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
 /* ── Photo Carousel Styles ── */
 .carousel-container {
   position: relative;
