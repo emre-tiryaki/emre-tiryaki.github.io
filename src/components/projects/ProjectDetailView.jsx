@@ -468,7 +468,7 @@ function UsageBlock({ usage, t, tData }) {
       return tData(usage.code) || '';
     }
     return String(usage.code);
-  }, [usage?.code, tData]);
+  }, [usage, tData]);
 
   const handleCopy = () => {
     if (!rawCode) return;
@@ -592,10 +592,12 @@ export default function ProjectDetailView({ project }) {
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [galleryScrollRef, galleryMaskStyle] = useScrollMask('horizontal', 24);
 
-  // Reset lightbox when project changes
-  useEffect(() => {
+  // Reset lightbox when project changes (state adjusted during render, not in an effect)
+  const [lastProjectId, setLastProjectId] = useState(project?.id);
+  if (lastProjectId !== project?.id) {
+    setLastProjectId(project?.id);
     setLightboxIndex(null);
-  }, [project?.id]);
+  }
 
   const images = useMemo(() => resolveProjectImages(project), [project]);
   const hasImages = images.length > 0;
