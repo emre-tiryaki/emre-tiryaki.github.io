@@ -25,14 +25,19 @@ const readTranslatePref = () => {
   }
 };
 
+// Oturum içi önbellek: sayfaya geri dönülünce yorumlar aynı konumda, "yükleniyor" yazısı ve
+// giriş animasyonu olmadan hemen görünür; sunucu kontrolü arka planda sessizce yapılır.
+let session = null; // { pending, comments } (decorate edilmiş)
+const still = (c) => ({ ...c, layout: { ...c.layout, still: true } });
+
 /**
  * Kaydırılmayan sayfa: ortada buton, çevresinde yorumlar. Form ve yorum detayı modalda açılır.
  */
 export default function GuestbookPage() {
   const { t, lang } = useTranslation();
-  const [comments, setComments] = useState([]);
-  const [pending, setPending] = useState([]);
-  const [loading, setLoading] = useState(isGuestbookAvailable);
+  const [comments, setComments] = useState(() => session?.comments.map(still) ?? []);
+  const [pending, setPending] = useState(() => session?.pending.map(still) ?? []);
+  const [loading, setLoading] = useState(isGuestbookAvailable && !session);
   const [error, setError] = useState(false);
   const [composing, setComposing] = useState(false);
   const [opened, setOpened] = useState(null);
@@ -50,18 +55,25 @@ export default function GuestbookPage() {
   );
 
   const load = useCallback(async ({ force = false } = {}) => {
-    setLoading(true);
+    const silent = !force && session !== null; // önbellekten gösteriliyor: durum mesajı yok
+    if (!silent) setLoading(true);
     setError(false);
     try {
       // Bekleyen yorumlar her girişte sunucuyla karşılaştırılır; onaylı liste 2 saatlik önbellekten gelir.
       // Kullanıcının bir yorumu yeni onaylandıysa önbellek atlanır ki yorum hemen listede görünsün.
       const { pending: mine, approvedCount } = await checkMine();
       const approved = await fetchApproved(20, { force: force || approvedCount > 0 });
-      setPending(mine.map(decorate));
-      setComments(approved.map(decorate));
+      // Önceden gösterilen yorumlar konumunu korur; yalnızca yeniler yerleştirilip canlandırılır
+      const prev = new Map([...(session?.pending ?? []), ...(session?.comments ?? [])].map((c) => [c.id, c]));
+      const keep = (c) => {
+        const old = prev.get(c.id);
+        return old ? still({ ...c, fallbackAvatar: old.fallbackAvatar, layout: old.layout }) : decorate(c);
+      };
+      setPending(mine.map(keep));
+      setComments(approved.map(keep));
     } catch (err) {
       console.error('guestbook load failed:', err?.code || err);
-      setError(true);
+      if (!silent) setError(true);
     } finally {
       setLoading(false);
     }
@@ -70,6 +82,10 @@ export default function GuestbookPage() {
   useEffect(() => {
     if (isGuestbookAvailable) load();
   }, [load]);
+
+  useEffect(() => {
+    if (!loading && !error) session = { pending, comments };
+  }, [loading, error, pending, comments]);
 
   // Çeviri açıkken eksik çeviriler arka planda tamamlanır; dil değişince hedef dil de değişir
   useEffect(() => {

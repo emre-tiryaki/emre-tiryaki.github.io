@@ -81,6 +81,7 @@ export default function CommentTile({ comment, pending, extra, place, dragging, 
         '--r': `${layout.rotate}deg`,
         '--z': layout.z,
         '--d': `${layout.delay}ms`,
+        animation: layout.still ? 'none' : undefined, // önceden gösterilmiş kart tekrar canlanmaz
         display: 'flex',
         flexDirection: 'column',
         gap: '0.5em',
