@@ -65,7 +65,7 @@ function AnimatedRoutes() {
         )}
         {/* Gizli yönetim sayfası: navbar'da yok, Firebase Auth + rules ile korunur */}
         <Route path="/admin" element={<PageTransition><AdminPage /></PageTransition>} />
-        {/* JSON endpoint: token ile korunur, ham JSON yanıtı döner (sayfa değil) */}
+        {/* JSON endpoint: herkese açık, ham JSON yanıtı döner (sayfa değil) */}
         <Route path="/json" element={<JsonEndpointPage />} />
         {/* Unknown paths (GitHub Pages serves them via 404.html) go home instead of rendering an empty page */}
         <Route path="*" element={<Navigate to="/" replace />} />

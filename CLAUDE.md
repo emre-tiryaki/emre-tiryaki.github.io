@@ -29,7 +29,7 @@ There is no test suite. `main` is protected: every change goes through a PR, and
 
 **JSON "endpoints".** Two mechanisms expose raw data:
 - `vite-plugin-json-dump.js` (build only) emits every `src/data/*.json` to `dist/json/<file>.json` plus an aggregated `dist/json/all.json`.
-- The `/json?token=...` route (`JsonEndpointPage`) bundles the data client-side, gated by `siteConfig.jsonEndpointToken`. It is excluded from visitor tracking.
+- The `/json` route (`JsonEndpointPage`) bundles the data client-side and renders it as raw JSON. It is public (no token: a static site cannot keep a secret), so never put private data in `src/data/`. It is excluded from visitor tracking.
 
 **Theme tokens.** `src/theme/theme.js` is the single source of truth for colors, glows, and per-type configs (`THEME_COLORS`, `PROJECT_CATEGORY_CONFIG`, `getExperienceTypeConfig`). Components should import from `src/theme` rather than hardcode `rgba`/hex. `src/index.css`'s `@theme {}` block holds only font variables (no colour tokens), so colours are changed in `theme.js` alone.
 
