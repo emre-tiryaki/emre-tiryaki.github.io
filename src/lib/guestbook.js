@@ -42,6 +42,19 @@ export function readExtras(data) {
   };
 }
 
+/** Firestore belgesini istemci yorumuna çevirir (avatar ve ortak alanlar doğrulanır). */
+export function docToComment(d) {
+  const data = d.data();
+  return {
+    id: d.id,
+    name: data.name,
+    message: data.message,
+    avatar: isSafeAvatar(data.avatar) ? data.avatar : null,
+    createdAt: data.createdAt?.toMillis?.() ?? null,
+    ...readExtras(data),
+  };
+}
+
 function readApprovedCache(max) {
   try {
     const raw = JSON.parse(localStorage.getItem(APPROVED_CACHE_KEY) || 'null');
@@ -88,17 +101,7 @@ export async function fetchApproved(max = 20, { force = false } = {}) {
     limitTo(max),
   );
   const snap = await getDocs(q);
-  const items = snap.docs.map((d) => {
-    const data = d.data();
-    return {
-      id: d.id,
-      name: data.name,
-      message: data.message,
-      avatar: isSafeAvatar(data.avatar) ? data.avatar : null,
-      createdAt: data.createdAt?.toMillis?.() ?? null,
-      ...readExtras(data),
-    };
-  });
+  const items = snap.docs.map(docToComment);
   writeApprovedCache(max, items);
   return items;
 }

@@ -7,54 +7,33 @@ import { useEffect, useRef, useCallback } from 'react';
  *
  * @param {'vertical' | 'horizontal'} direction
  * @param {number} fadeSize Fade area in px (default 24)
- * @param {React.RefObject} customRef Optional existing ref
  */
-export function useScrollMask(direction = 'vertical', fadeSize = 24, customRef = null) {
-  const innerRef = useRef(null);
-  const ref = customRef || innerRef;
+export function useScrollMask(direction = 'vertical', fadeSize = 24) {
+  const ref = useRef(null);
 
   const updateMask = useCallback((el) => {
     if (!el) return;
 
-    if (direction === 'horizontal') {
-      const { scrollLeft, scrollWidth, clientWidth } = el;
-      const isScrollable = scrollWidth > clientWidth + 1;
+    const horizontal = direction === 'horizontal';
+    const scroll = horizontal ? el.scrollLeft : el.scrollTop;
+    const total = horizontal ? el.scrollWidth : el.scrollHeight;
+    const client = horizontal ? el.clientWidth : el.clientHeight;
 
-      if (!isScrollable) {
-        el.style.maskImage = 'none';
-        el.style.webkitMaskImage = 'none';
-        return;
-      }
-
-      const isAtLeft = scrollLeft <= 2;
-      const isAtRight = scrollLeft + clientWidth >= scrollWidth - 2;
-
-      const leftStop = isAtLeft ? 'black 0px' : `transparent 0%, black ${fadeSize}px`;
-      const rightStop = isAtRight ? 'black 100%' : `black calc(100% - ${fadeSize}px), transparent 100%`;
-      const gradient = `linear-gradient(to right, ${leftStop}, ${rightStop})`;
-
-      el.style.maskImage = gradient;
-      el.style.webkitMaskImage = gradient;
-    } else {
-      const { scrollTop, scrollHeight, clientHeight } = el;
-      const isScrollable = scrollHeight > clientHeight + 1;
-
-      if (!isScrollable) {
-        el.style.maskImage = 'none';
-        el.style.webkitMaskImage = 'none';
-        return;
-      }
-
-      const isAtTop = scrollTop <= 2;
-      const isAtBottom = scrollTop + clientHeight >= scrollHeight - 2;
-
-      const topStop = isAtTop ? 'black 0px' : `transparent 0%, black ${fadeSize}px`;
-      const bottomStop = isAtBottom ? 'black 100%' : `black calc(100% - ${fadeSize}px), transparent 100%`;
-      const gradient = `linear-gradient(to bottom, ${topStop}, ${bottomStop})`;
-
-      el.style.maskImage = gradient;
-      el.style.webkitMaskImage = gradient;
+    if (total <= client + 1) {
+      el.style.maskImage = 'none';
+      el.style.webkitMaskImage = 'none';
+      return;
     }
+
+    const isAtStart = scroll <= 2;
+    const isAtEnd = scroll + client >= total - 2;
+
+    const startStop = isAtStart ? 'black 0px' : `transparent 0%, black ${fadeSize}px`;
+    const endStop = isAtEnd ? 'black 100%' : `black calc(100% - ${fadeSize}px), transparent 100%`;
+    const gradient = `linear-gradient(to ${horizontal ? 'right' : 'bottom'}, ${startStop}, ${endStop})`;
+
+    el.style.maskImage = gradient;
+    el.style.webkitMaskImage = gradient;
   }, [direction, fadeSize]);
 
   useEffect(() => {
@@ -79,9 +58,9 @@ export function useScrollMask(direction = 'vertical', fadeSize = 24, customRef =
       window.removeEventListener('resize', handleResize);
       ro.disconnect();
     };
-  }, [updateMask, ref]);
+  }, [updateMask]);
 
-  return [ref, {}, updateMask];
+  return ref;
 }
 
 export default useScrollMask;

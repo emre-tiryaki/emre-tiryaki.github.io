@@ -1,25 +1,6 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-primary: #0a0a0a;
-  --color-bg-secondary: #121212;
-  --color-bg-tertiary: #1a1a1a;
-  --color-accent: #f97316;
-  --color-accent-light: #fb923c;
-  --color-accent-dark: #ea580c;
-  --color-accent-glow: rgba(249, 115, 22, 0.25);
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #94a3b8;
-  --color-border: #262626;
-
-  --color-type-internship: #f97316;
-  --color-type-hackathon: #10b981;
-  --color-type-competition: #eab308;
-  --color-type-work: #3b82f6;
-
-  --color-cat-hackathon: #c084fc;
-  --color-cat-personal: #60a5fa;
-
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
   --font-serif: ui-serif, 'New York', Georgia, Cambria, 'Times New Roman', Times, serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -96,71 +77,6 @@ h1, h2, h3, h4, h5, h6, .font-serif {
 
 ::-webkit-scrollbar-corner {
   background: transparent;
-}
-
-/* ── Hide scrollbar for Chrome, Safari and Opera ── */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-/* ── Hide scrollbar for IE, Edge and Firefox ── */
-.no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
-}
-
-/* ── Smooth Scroll Edge Fade Mask ── */
-.scroll-mask-y,
-.scroll-mask-x,
-.scroll-mask-top {
-  /* Dynamic boundary masks managed conditionally via useScrollMask hook */
-}
-
-/* ── Glassmorphism Utility ── */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.glass-card:hover {
-  border-color: rgba(249, 115, 22, 0.4);
-  box-shadow: 0 8px 30px rgba(249, 115, 22, 0.12);
-}
-
-.glass-pill {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* ── Glow & Shimmer Effects ── */
-.glow-orange {
-  box-shadow: 0 0 25px rgba(249, 115, 22, 0.35);
-}
-
-.glow-orange-sm {
-  box-shadow: 0 0 12px rgba(249, 115, 22, 0.25);
-}
-
-.text-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-orange {
-  background: linear-gradient(135deg, #fb923c 0%, #f97316 50%, #ea580c 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 /* ── Photo Carousel Styles ── */
@@ -438,16 +354,6 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   --btn-border-hover: rgba(239, 68, 68, 0.6);
   box-shadow: 0 4px 14px rgba(239, 68, 68, 0.25);
 }
-.btn--warning {
-  --btn-bg: rgba(245, 158, 11, 0.15);
-  --btn-fg: #fbbf24;
-  --btn-border: rgba(245, 158, 11, 0.35);
-}
-.btn--warning:hover:not(:disabled) {
-  --btn-bg-hover: rgba(245, 158, 11, 0.25);
-  --btn-border-hover: rgba(245, 158, 11, 0.6);
-  --btn-fg-hover: #ffffff;
-}
 
 /* ── Help tooltip (?) ── */
 .help-tip {
@@ -496,18 +402,6 @@ h1, h2, h3, h4, h5, h6, .font-serif {
 .help-tip:focus .help-tip__bubble {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
-}
-
-.btn--link {
-  --btn-bg: transparent;
-  --btn-fg: #fb923c;
-  --btn-border: transparent;
-  padding-left: 0;
-  padding-right: 0;
-}
-.btn--link:hover:not(:disabled) {
-  --btn-bg-hover: transparent;
-  --btn-fg-hover: #fdba74;
 }
 
 @media (max-width: 1024px) {

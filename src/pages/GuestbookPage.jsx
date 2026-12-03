@@ -127,9 +127,7 @@ export default function GuestbookPage() {
           loading={loading}
           error={error}
           onRetry={() => load({ force: true })}
-          onCompose={() => {
-            setComposing(true);
-          }}
+          onCompose={() => setComposing(true)}
           onOpen={(c) => setOpened(c.id)}
           translate={{ on: translateOn, busy: translating, onToggle: toggleTranslate }}
         />

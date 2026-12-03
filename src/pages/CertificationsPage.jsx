@@ -6,26 +6,74 @@ import PdfModal from '../components/ui/PdfModal';
 import certificationsData from '../data/certifications.json';
 import { useTranslation } from '../hooks/translation';
 import { useScrollMask } from '../hooks/useScrollMask';
+import { THEME_COLORS } from '../theme';
+
+const { accent, surface } = THEME_COLORS;
+
+const HEADER_STYLES = {
+  compact: {
+    background: `linear-gradient(90deg, ${accent.a08} 0%, ${surface.white025} 80%, transparent 100%)`,
+    boxShadow: '0 4px 16px rgba(0, 0, 0, 0.3)',
+  },
+  wide: {
+    background: `linear-gradient(90deg, ${accent.bgSubtle} 0%, ${surface.white03} 70%, transparent 100%)`,
+    boxShadow: '0 4px 18px rgba(0, 0, 0, 0.35)',
+  },
+};
+
+function GroupHeader({ variant, certs }) {
+  const { t, tData } = useTranslation();
+  return (
+    <div
+      className="flex items-center justify-between gap-3 px-5 py-2.5 rounded-xl select-none"
+      style={{
+        ...HEADER_STYLES[variant],
+        border: `1px solid ${surface.white08}`,
+        marginBottom: '1rem',
+      }}
+    >
+      <h2
+        className="text-xs font-extrabold uppercase tracking-wider text-slate-100 m-0"
+        style={{ paddingLeft: '0.5rem' }}
+      >
+        {tData(certs[0].authority)}
+      </h2>
+
+      {certs.length > 1 && (
+        <span
+          style={{
+            padding: '0.25rem 0.65rem',
+            borderRadius: '0.5rem',
+            fontSize: '0.75rem',
+            fontWeight: 700,
+            background: accent.a12,
+            border: `1px solid ${accent.a35}`,
+            color: accent.light,
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {t('certifications.countLabel', { n: certs.length })}
+        </span>
+      )}
+    </div>
+  );
+}
 
 export default function CertificationsPage() {
-  const { t, tData } = useTranslation();
-  const [scrollRef, maskStyle] = useScrollMask('vertical', 24);
+  const { t } = useTranslation();
+  const scrollRef = useScrollMask('vertical', 24);
   const [activePdf, setActivePdf] = useState(null);
 
-  const grouped = useMemo(() => {
+  const { multiGroups, compactGroups } = useMemo(() => {
     const map = new Map();
     certificationsData.forEach((cert) => {
       const key = typeof cert.authority === 'object' ? cert.authority.tr : cert.authority;
       if (!map.has(key)) map.set(key, []);
       map.get(key).push(cert);
     });
-    return Array.from(map.entries());
-  }, []);
-
-  const { multiGroups, compactGroups } = useMemo(() => {
     const multi = [];
     const compact = [];
-    grouped.forEach(([key, certs]) => {
+    map.forEach((certs, key) => {
       if (certs.length <= 2) {
         compact.push([key, certs]);
       } else {
@@ -33,7 +81,7 @@ export default function CertificationsPage() {
       }
     });
     return { multiGroups: multi, compactGroups: compact };
-  }, [grouped]);
+  }, []);
 
   return (
     <PageLayout
@@ -52,7 +100,6 @@ export default function CertificationsPage() {
           paddingTop: '0.75rem',
           paddingBottom: '2.5rem',
           paddingRight: '0.35rem',
-          ...maskStyle,
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
@@ -61,39 +108,7 @@ export default function CertificationsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {compactGroups.map(([key, certs]) => (
                 <div key={key} className="flex flex-col">
-                  <div
-                    className="flex items-center justify-between gap-3 px-5 py-2.5 rounded-xl select-none"
-                    style={{
-                      background: 'linear-gradient(90deg, rgba(249, 115, 22, 0.08) 0%, rgba(255, 255, 255, 0.025) 80%, transparent 100%)',
-                      border: '1px solid rgba(255, 255, 255, 0.08)',
-                      boxShadow: '0 4px 16px rgba(0, 0, 0, 0.3)',
-                      marginBottom: '1rem',
-                    }}
-                  >
-                    <h2
-                      className="text-xs font-extrabold uppercase tracking-wider text-slate-100 m-0"
-                      style={{ paddingLeft: '0.5rem' }}
-                    >
-                      {tData(certs[0].authority)}
-                    </h2>
-
-                    {certs.length > 1 && (
-                      <span
-                        style={{
-                          padding: '0.25rem 0.65rem',
-                          borderRadius: '0.5rem',
-                          fontSize: '0.75rem',
-                          fontWeight: 700,
-                          background: 'rgba(249, 115, 22, 0.12)',
-                          border: '1px solid rgba(249, 115, 22, 0.35)',
-                          color: '#fb923c',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {t('certifications.countLabel', { n: certs.length })}
-                      </span>
-                    )}
-                  </div>
+                  <GroupHeader variant="compact" certs={certs} />
 
                   <div className="grid grid-cols-1 gap-4 flex-1">
                     {certs.map((cert) => (
@@ -108,39 +123,7 @@ export default function CertificationsPage() {
           {/* Multi-item Groups (e.g. Anthropic) */}
           {multiGroups.map(([key, certs]) => (
             <div key={key}>
-              <div
-                className="flex items-center justify-between gap-3 px-5 py-2.5 rounded-xl select-none"
-                style={{
-                  background: 'linear-gradient(90deg, rgba(249, 115, 22, 0.1) 0%, rgba(255, 255, 255, 0.03) 70%, transparent 100%)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  boxShadow: '0 4px 18px rgba(0, 0, 0, 0.35)',
-                  marginBottom: '1rem',
-                }}
-              >
-                <h2
-                  className="text-xs font-extrabold uppercase tracking-wider text-slate-100 m-0"
-                  style={{ paddingLeft: '0.5rem' }}
-                >
-                  {tData(certs[0].authority)}
-                </h2>
-
-                {certs.length > 1 && (
-                  <span
-                    style={{
-                      padding: '0.25rem 0.65rem',
-                      borderRadius: '0.5rem',
-                      fontSize: '0.75rem',
-                      fontWeight: 700,
-                      background: 'rgba(249, 115, 22, 0.12)',
-                      border: '1px solid rgba(249, 115, 22, 0.35)',
-                      color: '#fb923c',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {t('certifications.countLabel', { n: certs.length })}
-                  </span>
-                )}
-              </div>
+              <GroupHeader variant="wide" certs={certs} />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {certs.map((cert) => (

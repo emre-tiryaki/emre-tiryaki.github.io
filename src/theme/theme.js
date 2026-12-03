@@ -8,11 +8,9 @@ import { FiBriefcase, FiZap, FiAward } from 'react-icons/fi';
  * declared here exactly once. Components MUST import from this file
  * instead of hardcoding raw `rgba(...)` / hex values.
  *
- * Keeping CSS in sync: `src/index.css` `@theme {}` block duplicates a
- * small subset of these tokens for Tailwind utility classes. When you
- * change a value here, mirror it in `src/index.css` (the block carries a
- * "mirror of src/theme/theme.js" comment). The two are intentionally
- * kept identical — this file is the authoritative source.
+ * Keeping CSS in sync: `src/index.css` `@theme {}` no longer mirrors any
+ * colour tokens (only font variables live there), so this file is the only
+ * place to change a colour.
  * ─────────────────────────────────────────────────────────────
  */
 
@@ -40,14 +38,9 @@ export const THEME_COLORS = {
     a45: 'rgba(249, 115, 22, 0.45)',
     a50: 'rgba(249, 115, 22, 0.5)',
     a60: 'rgba(249, 115, 22, 0.6)',
-    a70: 'rgba(249, 115, 22, 0.7)',
-    a75: 'rgba(249, 115, 22, 0.75)',
-    a85: 'rgba(249, 115, 22, 0.85)',
-    a95: 'rgba(249, 115, 22, 0.95)',
 
     // Accent gradients (buttons / headings)
     gradient: 'linear-gradient(135deg, #f97316, #ea580c)',
-    gradientLight: 'linear-gradient(135deg, #fb923c, #f97316)',
   },
 
   // Backgrounds & Surfaces
@@ -57,9 +50,6 @@ export const THEME_COLORS = {
     tertiary: '#1a1a1a',
     card: 'rgba(255, 255, 255, 0.03)',
     glass: 'rgba(255, 255, 255, 0.03)',
-    glassHover: 'rgba(255, 255, 255, 0.06)',
-    glassBorder: 'rgba(255, 255, 255, 0.08)',
-    glassBorderHover: 'rgba(255, 255, 255, 0.15)',
   },
 
   // Typography Colors
@@ -67,19 +57,15 @@ export const THEME_COLORS = {
     primary: '#f8fafc',
     secondary: '#94a3b8',
     muted: '#71717a',
-    dim: '#52525b',
     white: '#ffffff',
   },
 
   // Functional Status Colors
   status: {
     success: '#22c55e',
-    successLight: '#4ade80',
     successSoft: '#34d399',
     successBg: 'rgba(16, 185, 129, 0.16)',
     successBorder: 'rgba(16, 185, 129, 0.4)',
-    warning: '#eab308',
-    warningLight: '#facc15',
     warningSoft: '#fcd34d',
     danger: '#ef4444',
     dangerLight: '#f87171',
@@ -87,7 +73,6 @@ export const THEME_COLORS = {
     dangerBorder: 'rgba(239, 68, 68, 0.3)',
     dangerBorderStrong: 'rgba(239, 68, 68, 0.6)',
     dangerBg: 'rgba(239, 68, 68, 0.12)',
-    dangerBgStrong: 'rgba(239, 68, 68, 0.22)',
     dangerGlow: 'rgba(239, 68, 68, 0.25)',
     info: '#3b82f6',
   },
@@ -102,21 +87,17 @@ export const THEME_COLORS = {
     white03: 'rgba(255, 255, 255, 0.03)',
     white035: 'rgba(255, 255, 255, 0.035)',
     white04: 'rgba(255, 255, 255, 0.04)',
-    white045: 'rgba(255, 255, 255, 0.045)',
     white05: 'rgba(255, 255, 255, 0.05)',
-    white055: 'rgba(255, 255, 255, 0.055)',
     white06: 'rgba(255, 255, 255, 0.06)',
     white07: 'rgba(255, 255, 255, 0.07)',
     white08: 'rgba(255, 255, 255, 0.08)',
     white09: 'rgba(255, 255, 255, 0.09)',
     white10: 'rgba(255, 255, 255, 0.1)',
     white12: 'rgba(255, 255, 255, 0.12)',
-    white14: 'rgba(255, 255, 255, 0.14)',
     white15: 'rgba(255, 255, 255, 0.15)',
     white20: 'rgba(255, 255, 255, 0.2)',
 
     black60: 'rgba(0, 0, 0, 0.6)',
-    black65: 'rgba(0, 0, 0, 0.65)',
     black70: 'rgba(0, 0, 0, 0.7)',
 
     // Navbar / overlay surfaces
@@ -281,42 +262,4 @@ export const PROJECT_CATEGORY_CONFIG = {
     borderInactive: 'rgba(16, 185, 129, 0.22)',
     glow: 'rgba(16, 185, 129, 0.25)',
   },
-};
-
-/**
- * Filter Columns Styles (Tags Violet vs Tech Orange)
- */
-export const FILTER_THEME_CONFIG = {
-  tags: {
-    headerColor: '#c4b5fd',
-    iconColor: '#a78bfa',
-    textActive: '#e9d5ff',
-    textInactive: '#a1a1aa',
-    bgActive: 'rgba(139, 92, 246, 0.16)',
-    bgInactive: 'rgba(255, 255, 255, 0.025)',
-    borderActive: 'rgba(167, 139, 250, 0.55)',
-    borderInactive: 'rgba(255, 255, 255, 0.07)',
-    glow: 'rgba(139, 92, 246, 0.2)',
-    scrollbarColor: 'rgba(139, 92, 246, 0.35)',
-  },
-  tech: {
-    headerColor: '#fed7aa',
-    iconColor: '#fb923c',
-    textActive: '#fdba74',
-    textInactive: '#a1a1aa',
-    bgActive: 'rgba(249, 115, 22, 0.16)',
-    bgInactive: 'rgba(255, 255, 255, 0.025)',
-    borderActive: 'rgba(249, 115, 22, 0.55)',
-    borderInactive: 'rgba(255, 255, 255, 0.07)',
-    glow: 'rgba(249, 115, 22, 0.2)',
-    scrollbarColor: 'rgba(249, 115, 22, 0.35)',
-  },
-};
-
-export default {
-  THEME_COLORS,
-  EXPERIENCE_TYPE_CONFIG,
-  getExperienceTypeConfig,
-  PROJECT_CATEGORY_CONFIG,
-  FILTER_THEME_CONFIG,
 };

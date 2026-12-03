@@ -15,7 +15,7 @@
  * ─────────────────────────────────────────────────────────────
  */
 
-export const MONTHS_TR = {
+const MONTHS_TR = {
   1: 'Ocak',
   2: 'Şubat',
   3: 'Mart',
@@ -30,7 +30,7 @@ export const MONTHS_TR = {
   12: 'Aralık',
 };
 
-export const MONTHS_EN = {
+const MONTHS_EN = {
   1: 'January',
   2: 'February',
   3: 'March',
@@ -49,7 +49,7 @@ export const MONTHS_EN = {
  * Format an ISO "YYYY-MM" (or "YYYY-MM-DD") string into a localized
  * "Month YYYY" label. Returns "" for falsy / unparseable input.
  */
-export function formatYearMonth(iso, lang = 'tr') {
+function formatYearMonth(iso, lang = 'tr') {
   if (!iso || typeof iso !== 'string') return '';
   const [year, month] = iso.split('-').map(Number);
   if (!year || !month) return iso; // fallback: echo raw value
@@ -80,4 +80,19 @@ export function resolveDate(value, lang = 'tr') {
   if (typeof value === 'string') return formatYearMonth(value, lang);
   if (typeof value === 'object') return value[lang] ?? value.tr ?? '';
   return String(value);
+}
+
+/**
+ * Display text + ongoing flag for an experience-like record
+ * ({ startDate, endDate, date }). A range shows "Start – End"; otherwise the
+ * single `date` is shown. Ongoing only when a range was started but not
+ * ended; single-date events (hackathons/competitions) are never ongoing.
+ */
+export function getExperienceDateInfo({ startDate, endDate, date }, lang = 'tr') {
+  const dateDisplay = startDate && endDate
+    ? formatDateRange(startDate, endDate, lang)
+    : date
+      ? resolveDate(date, lang)
+      : null;
+  return { dateDisplay, isOngoing: Boolean(startDate) && !endDate };
 }

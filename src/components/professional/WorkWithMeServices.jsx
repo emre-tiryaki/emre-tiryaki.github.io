@@ -2,8 +2,7 @@ import {
   FiLayout, FiGrid, FiDatabase, FiCpu, FiRefreshCw, FiTool,
   FiCoffee, FiUser, FiShoppingBag, FiCalendar,
 } from 'react-icons/fi';
-import { useTranslation } from '../../hooks/translation';
-import { WORK_WITH_ME_DATA } from '../../data/professional';
+import { useWorkWithMeData } from './useWorkWithMeData';
 import SectionHeader from './SectionHeader';
 import Reveal from './Reveal';
 import { stagger } from './motionPresets';
@@ -22,8 +21,7 @@ const SERVICE_ICONS = {
 };
 
 export default function WorkWithMeServices() {
-  const { lang } = useTranslation();
-  const data = WORK_WITH_ME_DATA[lang] || WORK_WITH_ME_DATA.tr;
+  const { data } = useWorkWithMeData();
   const { services } = data;
 
   return (

@@ -12,7 +12,7 @@ const PADDING_BOTTOM = 32; // 2rem
 
 export default function SkillsPage() {
   const { t, lang } = useTranslation();
-  const [scrollRef, maskStyle] = useScrollMask('vertical', 24);
+  const scrollRef = useScrollMask('vertical', 24);
   const viewportW = useWindowWidth();
 
   // Kaydırma alanının (dolgu hariç) ölçüleri
@@ -92,7 +92,6 @@ export default function SkillsPage() {
           scrollbarGutter: 'stable both-edges',
           paddingTop: PADDING_TOP,
           paddingBottom: PADDING_BOTTOM,
-          ...maskStyle,
         }}
       >
         {layout && (

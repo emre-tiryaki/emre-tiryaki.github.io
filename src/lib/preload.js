@@ -89,7 +89,7 @@ function addImage(url, priority, group) {
 }
 
 /** Bir gruptaki bekleyen görevleri öne alır (kullanıcı o sayfaya gitti/gidiyor). */
-export function boost(group) {
+function boost(group) {
   let changed = false;
   for (const t of queue) {
     if (t.group === group && t.priority < BOOST) {

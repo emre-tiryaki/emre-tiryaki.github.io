@@ -4,7 +4,7 @@ import experienceData from '../data/experience.json';
 import { FiGlobe, FiLink } from 'react-icons/fi';
 
 export const MAX_LINKS = 4;
-export const LINK_MAX_LENGTH = 200;
+const LINK_MAX_LENGTH = 200;
 
 /** Tür → ikon + (varsa) zorunlu host kuralı. Sıra form ve kart sırasıdır. firestore.rules ile aynı kurallar. */
 export const LINK_TYPES = {
@@ -32,7 +32,7 @@ export function isValidLink(type, url) {
 }
 
 /** Karşılaştırma için: küçük harf, `www.` ve sondaki `/` atılır. https dışı → null. */
-export function normalizeLink(url) {
+function normalizeLink(url) {
   if (typeof url !== 'string') return null;
   const m = url.trim().toLowerCase().match(/^https:\/\/(?:www\.)?(.+?)\/*$/);
   return m ? m[1] : null;
@@ -51,10 +51,10 @@ export function sanitizeLinks(obj) {
 }
 
 /** Linkleri team.json ile eşler; ilk eşleşen üyenin id'si, yoksa null. Yalnızca admin önerisi içindir. */
-export function matchTeamMember(links, teamData) {
+export function matchTeamMember(links) {
   const mine = new Set(Object.values(links || {}).map(normalizeLink).filter(Boolean));
   if (mine.size === 0) return null;
-  for (const [id, member] of Object.entries(teamData || {})) {
+  for (const [id, member] of Object.entries(teamData)) {
     const urls = [member.github, member.linkedin, member.portfolio];
     if (urls.some((u) => mine.has(normalizeLink(u)))) return id;
   }

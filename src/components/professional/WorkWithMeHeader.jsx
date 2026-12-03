@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FiMenu, FiX, FiArrowRight, FiMoon, FiSun } from 'react-icons/fi';
-import { EASE_OUT } from './motionPresets';
+import { EASE_OUT, scrollToSection } from './motionPresets';
 import { useTranslation } from '../../hooks/translation';
-import { WORK_WITH_ME_DATA } from '../../data/professional';
+import { useWorkWithMeData } from './useWorkWithMeData';
 
 const LANGS = ['tr', 'en'];
 
@@ -24,11 +24,11 @@ function LangToggle({ lang, setLanguage }) {
   );
 }
 
-function ThemeToggle({ theme, onToggle, lang }) {
+function ThemeToggle({ theme, onToggle, header }) {
   const isDark = theme === 'dark';
   const label = isDark
-    ? (lang === 'tr' ? 'Açık temaya geç' : 'Switch to light theme')
-    : (lang === 'tr' ? 'Koyu temaya geç' : 'Switch to dark theme');
+    ? header.themeToLight
+    : header.themeToDark;
   return (
     <button type="button" className="pwm-theme-toggle" onClick={onToggle} aria-label={label} title={label}>
       {isDark ? <FiSun size={17} aria-hidden="true" /> : <FiMoon size={17} aria-hidden="true" />}
@@ -37,12 +37,12 @@ function ThemeToggle({ theme, onToggle, lang }) {
 }
 
 export default function WorkWithMeHeader({ theme, onToggleTheme }) {
-  const { lang, setLanguage } = useTranslation();
+  const { setLanguage } = useTranslation();
+  const { lang, data } = useWorkWithMeData();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
-  const data = WORK_WITH_ME_DATA[lang] || WORK_WITH_ME_DATA.tr;
-  const { navigation, hero } = data;
+  const { navigation, hero, header } = data;
 
   // The page scrolls inside .work-with-me-page, not the window.
   useEffect(() => {
@@ -55,9 +55,8 @@ export default function WorkWithMeHeader({ theme, onToggleTheme }) {
   }, []);
 
   const handleScrollTo = (e, href) => {
-    e.preventDefault();
     setMobileMenuOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+    scrollToSection(e, href);
   };
 
   const isRaised = scrolled || mobileMenuOpen;
@@ -100,7 +99,7 @@ export default function WorkWithMeHeader({ theme, onToggleTheme }) {
         {/* Desktop actions */}
         <div className="hidden lg:flex items-center gap-3 shrink-0">
           <LangToggle lang={lang} setLanguage={setLanguage} />
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} lang={lang} />
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} header={header} />
           <a
             href="#contact"
             onClick={(e) => handleScrollTo(e, '#contact')}
@@ -114,12 +113,12 @@ export default function WorkWithMeHeader({ theme, onToggleTheme }) {
         {/* Mobile controls */}
         <div className="flex lg:hidden items-center gap-2">
           <LangToggle lang={lang} setLanguage={setLanguage} />
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} lang={lang} />
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} header={header} />
           <button
             type="button"
             onClick={() => setMobileMenuOpen((open) => !open)}
             className="w-10 h-10 flex items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
-            aria-label={lang === 'tr' ? 'Menüyü aç/kapat' : 'Toggle menu'}
+            aria-label={header.menuToggle}
             aria-expanded={mobileMenuOpen}
           >
             <AnimatePresence mode="wait" initial={false}>

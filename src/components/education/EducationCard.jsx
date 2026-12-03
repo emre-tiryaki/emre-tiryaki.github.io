@@ -216,17 +216,8 @@ export default function EducationCard({
                   {tData(school)}
                 </h2>
                 <span style={{ color: '#475569', fontWeight: 700, fontSize: '1.35rem' }}>·</span>
-                <span
-                  style={{
-                    fontSize: '1.35rem',
-                    fontWeight: 800,
-                    background: 'linear-gradient(90deg, #fb923c 0%, #f59e0b 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    letterSpacing: '-0.01em',
-                  }}
-                >
-                  {tData(degree)} — {tData(field)}
+                <span style={{ fontSize: '1.35rem', fontWeight: 800, letterSpacing: '-0.01em', ...degreeGradient }}>
+                  {degreeText}
                 </span>
               </div>
 

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { FiMail, FiSend, FiCheck, FiClock } from 'react-icons/fi';
-import { useTranslation } from '../../hooks/translation';
-import { WORK_WITH_ME_DATA } from '../../data/professional';
+import { useWorkWithMeData } from './useWorkWithMeData';
 import { AnimatePresence, motion } from 'framer-motion';
 import SectionHeader from './SectionHeader';
 import Reveal from './Reveal';
@@ -9,8 +8,7 @@ import { EASE_OUT } from './motionPresets';
 import { PORTRAIT_PHOTO } from '../../lib/media';
 
 export default function WorkWithMeCTA() {
-  const { lang } = useTranslation();
-  const data = WORK_WITH_ME_DATA[lang] || WORK_WITH_ME_DATA.tr;
+  const { data } = useWorkWithMeData();
   const { cta } = data;
 
   const [formData, setFormData] = useState({
@@ -35,11 +33,11 @@ export default function WorkWithMeCTA() {
 
     // Construct mailto link
     const subject = encodeURIComponent(
-      `[${lang === 'tr' ? 'Proje Başvurusu' : 'Project Inquiry'}] ${formData.name} - ${projectType}`
+      `[${cta.mailSubjectPrefix}] ${formData.name} - ${projectType}`
     );
 
     const bodyText = `${cta.labels.name}: ${formData.name}
-${cta.labels.company}: ${formData.company || (lang === 'tr' ? 'Belirtilmedi' : 'Not specified')}
+${cta.labels.company}: ${formData.company || cta.notSpecified}
 ${cta.labels.email}: ${formData.email}
 ${cta.labels.projectType}: ${projectType}
 ${cta.labels.budget}: ${budget}

@@ -8,7 +8,7 @@ import {
 } from 'firebase/auth';
 import { collection, deleteDoc, deleteField, doc, getDoc, getDocs, limit as limitTo, orderBy, query, updateDoc, where } from 'firebase/firestore';
 import { auth, db } from './firebase';
-import { isSafeAvatar, readExtras } from './guestbook';
+import { docToComment } from './guestbook';
 
 export const isAdminAvailable = Boolean(auth && db);
 
@@ -31,17 +31,7 @@ export async function fetchByStatus(approved, max = 50) {
     limitTo(max),
   );
   const snap = await getDocs(q);
-  return snap.docs.map((d) => {
-    const data = d.data();
-    return {
-      id: d.id,
-      name: data.name,
-      message: data.message,
-      avatar: isSafeAvatar(data.avatar) ? data.avatar : null,
-      createdAt: data.createdAt?.toMillis?.() ?? null,
-      ...readExtras(data),
-    };
-  });
+  return snap.docs.map(docToComment);
 }
 
 /** teamMemberId verilirse (null = rozeti kaldır) aynı updateDoc içinde yazılır. */

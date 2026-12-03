@@ -1,7 +1,7 @@
 import { FiCalendar, FiMapPin, FiClock, FiAward } from 'react-icons/fi';
 import { useTranslation } from '../../hooks/translation';
 import { getExperienceTypeConfig } from '../../theme';
-import { resolveDate, formatDateRange } from '../../lib/date';
+import { getExperienceDateInfo } from '../../lib/date';
 
 export default function ExperienceCard({
   company,
@@ -24,13 +24,7 @@ export default function ExperienceCard({
   const durationText = duration ? tData(duration) : null;
 
   // Format date display from ISO strings in data layer
-  const dateDisplay = startDate && endDate
-    ? formatDateRange(startDate, endDate, lang)
-    : date
-      ? resolveDate(date, lang)
-      : null;
-  // Ongoing only when a range was started but not ended; single-date events (hackathons/competitions) are never ongoing
-  const isOngoing = Boolean(startDate) && !endDate;
+  const { dateDisplay, isOngoing } = getExperienceDateInfo({ startDate, endDate, date }, lang);
 
   const idleBg = 'linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%)';
   const idleBorder = 'rgba(255, 255, 255, 0.08)';

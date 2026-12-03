@@ -27,5 +27,3 @@ export function useMediaQuery(query) {
     () => false,
   );
 }
-
-export default useMediaQuery;

@@ -1,6 +1,5 @@
 import { FiMessageSquare, FiCompass, FiCode, FiSend, FiUser, FiCheck, FiRefreshCw } from 'react-icons/fi';
-import { useTranslation } from '../../hooks/translation';
-import { WORK_WITH_ME_DATA } from '../../data/professional';
+import { useWorkWithMeData } from './useWorkWithMeData';
 import { motion } from 'framer-motion';
 import SectionHeader from './SectionHeader';
 import Reveal from './Reveal';
@@ -23,8 +22,7 @@ const WAVE_PATH =
   'M0 72 C60 72 70 36 125 36 C250 36 250 108 375 108 C500 108 500 36 625 36 C750 36 750 108 875 108 C930 108 940 72 1000 72';
 
 export default function WorkWithMeProcess() {
-  const { lang } = useTranslation();
-  const data = WORK_WITH_ME_DATA[lang] || WORK_WITH_ME_DATA.tr;
+  const { data } = useWorkWithMeData();
   const { process } = data;
 
   return (

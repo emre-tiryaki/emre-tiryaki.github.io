@@ -34,5 +34,3 @@ export function useTapTooltip(anchorRef) {
 
   return [open, { onPointerEnter, onPointerLeave, onPointerUp, onFocus, onBlur }];
 }
-
-export default useTapTooltip;

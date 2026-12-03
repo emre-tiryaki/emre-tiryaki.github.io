@@ -25,5 +25,3 @@ export function useSwipe({ onLeft, onRight, threshold = 40 }) {
     },
   };
 }
-
-export default useSwipe;

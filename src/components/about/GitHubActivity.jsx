@@ -3,13 +3,16 @@ import { createPortal } from 'react-dom';
 import { FiExternalLink } from 'react-icons/fi';
 import { useTranslation } from '../../hooks/translation';
 import { GITHUB_USERNAME, hasGithubToken, readCache, loadContributions } from '../../lib/githubContributions';
+import { THEME_COLORS } from '../../theme';
+
+const { accent, surface } = THEME_COLORS;
 
 function countToColor(n) {
-  if (n === 0)  return '#1a1a1a';
+  if (n === 0)  return THEME_COLORS.background.tertiary;
   if (n < 4)   return '#7c2d12';
   if (n < 8)   return '#c2410c';
-  if (n < 16)  return '#ea580c';
-  return '#fb923c';
+  if (n < 16)  return accent.dark;
+  return accent.light;
 }
 
 /* Derive month label positions from weeks */
@@ -56,16 +59,16 @@ function TooltipPortal({ x, y, date, count, lang, t }) {
         zIndex: 99999,
         pointerEvents: 'none',
         background: 'rgba(10,10,10,0.97)',
-        border: '1px solid rgba(249,115,22,0.5)',
+        border: `1px solid ${accent.a50}`,
         borderRadius: '0.5rem',
         padding: '0.3rem 0.65rem',
         fontSize: '0.7rem',
         color: '#e2e8f0',
         whiteSpace: 'nowrap',
-        boxShadow: '0 4px 20px rgba(0,0,0,0.7)',
+        boxShadow: `0 4px 20px ${surface.black70}`,
       }}
     >
-      <span style={{ color: '#fb923c', fontWeight: 700 }}>{text}</span>
+      <span style={{ color: accent.light, fontWeight: 700 }}>{text}</span>
       {' on '}
       <span>{dateStr}</span>
     </div>,
@@ -167,8 +170,8 @@ export default function GitHubActivity() {
   return (
     <div
       style={{
-        background: 'rgba(255,255,255,0.03)',
-        border: '1px solid rgba(255,255,255,0.08)',
+        background: surface.white03,
+        border: `1px solid ${surface.white08}`,
         borderRadius: '1rem',
         padding: '1.25rem clamp(1rem, 4vw, 1.5rem)',
       }}
@@ -178,7 +181,7 @@ export default function GitHubActivity() {
         <p style={{ fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1' }}>
           {status === 'ok' && (
             <>
-              <span style={{ color: '#fb923c', fontWeight: 700 }}>{total.toLocaleString()}</span>
+              <span style={{ color: accent.light, fontWeight: 700 }}>{total.toLocaleString()}</span>
               {' '}{t('about.githubContributionsYear')}
             </>
           )}
@@ -190,7 +193,7 @@ export default function GitHubActivity() {
           href={`https://github.com/${GITHUB_USERNAME}`}
           target="_blank" rel="noreferrer"
           style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.72rem', color: '#475569', textDecoration: 'none', minHeight: '2.25rem', paddingLeft: '0.5rem', marginTop: '-0.5rem', marginBottom: '-0.5rem' }}
-          onMouseEnter={e => e.currentTarget.style.color = '#fb923c'}
+          onMouseEnter={e => e.currentTarget.style.color = accent.light}
           onMouseLeave={e => e.currentTarget.style.color = '#475569'}
         >
           @{GITHUB_USERNAME} <FiExternalLink size={10} />
@@ -267,7 +270,7 @@ export default function GitHubActivity() {
                   height={cellH}
                   rx={2}
                   fill={countToColor(day.contributionCount)}
-                  stroke="rgba(255,255,255,0.04)"
+                  stroke={surface.white04}
                   strokeWidth={0.5}
                   style={{ cursor: 'pointer', transition: 'filter 0.1s' }}
                   onMouseEnter={e => { e.currentTarget.setAttribute('filter', 'brightness(1.5)'); handleMouseEnter(e, day); }}
@@ -292,7 +295,7 @@ export default function GitHubActivity() {
                       y={legendY}
                       width={cellW} height={cellH} rx={2}
                       fill={countToColor(n)}
-                      stroke="rgba(255,255,255,0.04)" strokeWidth={0.5}
+                      stroke={surface.white04} strokeWidth={0.5}
                     />
                   ))}
                   <text x={legendX + 28 + samples.length * (cellW + 3) + 3} y={legendY + cellH - 1} fontSize={9} fill="#374151">{t('about.githubMore')}</text>

@@ -4,10 +4,9 @@ import {
   FiArrowRight, FiCheck, FiChevronLeft, FiChevronRight, FiLayout, FiGrid, FiMessageCircle, FiZap,
   FiCoffee, FiUser, FiShoppingBag, FiCalendar,
 } from 'react-icons/fi';
-import { useTranslation } from '../../hooks/translation';
-import { WORK_WITH_ME_DATA } from '../../data/professional';
+import { useWorkWithMeData } from './useWorkWithMeData';
 import WorkWithMeMockup from './WorkWithMeMockup';
-import { EASE_OUT } from './motionPresets';
+import { EASE_OUT, scrollToSection } from './motionPresets';
 
 // Page-load entrance: each hero block rises in a little after the previous one.
 const enter = (delay) => ({
@@ -57,8 +56,7 @@ function TextRotator({ items, index, className = '' }) {
 }
 
 export default function WorkWithMeHero() {
-  const { lang } = useTranslation();
-  const data = WORK_WITH_ME_DATA[lang] || WORK_WITH_ME_DATA.tr;
+  const { lang, data } = useWorkWithMeData();
   const { hero } = data;
   const { showcases } = hero;
 
@@ -104,11 +102,6 @@ export default function WorkWithMeHero() {
 
   const goNext = () => setActive((i) => (i + 1) % showcases.length);
 
-  const handleScrollTo = (e, href) => {
-    e.preventDefault();
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section id="top" className="pwm-section pwm-section--hero overflow-hidden">
       {/* Soft ambient glow */}
@@ -149,7 +142,7 @@ export default function WorkWithMeHero() {
             <div className="flex flex-col sm:flex-row gap-3 mt-7">
               <a
                 href="#contact"
-                onClick={(e) => handleScrollTo(e, '#contact')}
+                onClick={(e) => scrollToSection(e, '#contact')}
                 className="pwm-btn pwm-btn--primary"
               >
                 <span>{hero.primaryCta}</span>
@@ -157,7 +150,7 @@ export default function WorkWithMeHero() {
               </a>
               <a
                 href="#services"
-                onClick={(e) => handleScrollTo(e, '#services')}
+                onClick={(e) => scrollToSection(e, '#services')}
                 className="pwm-btn pwm-btn--secondary"
               >
                 {hero.secondaryCta}

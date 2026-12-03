@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { useTranslation } from '../hooks/translation';
-import { WORK_WITH_ME_DATA } from '../data/professional';
+import { useWorkWithMeData } from '../components/professional/useWorkWithMeData';
 import WorkWithMeHeader from '../components/professional/WorkWithMeHeader';
 import WorkWithMeHero from '../components/professional/WorkWithMeHero';
 import WorkWithMeServices from '../components/professional/WorkWithMeServices';
@@ -14,8 +13,7 @@ import { usePwmTheme } from '../components/professional/usePwmTheme';
 import '../styles/professional.css';
 
 export default function WorkWithMePage() {
-  const { lang } = useTranslation();
-  const data = WORK_WITH_ME_DATA[lang] || WORK_WITH_ME_DATA.tr;
+  const { lang, data } = useWorkWithMeData();
   const { meta } = data;
   const { theme, toggleTheme } = usePwmTheme();
 

@@ -2,8 +2,6 @@ import { useState, useMemo, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  FiBriefcase,
-  FiZap,
   FiAward,
   FiCalendar,
   FiMapPin,
@@ -28,7 +26,7 @@ import { useSwipe } from '../../hooks/useSwipe';
 import { useTranslation } from '../../hooks/translation';
 import { useScrollMask } from '../../hooks/useScrollMask';
 import { getExperienceTypeConfig, THEME_COLORS } from '../../theme';
-import { resolveDate, formatDateRange } from '../../lib/date';
+import { getExperienceDateInfo } from '../../lib/date';
 import teamData from '../../data/team.json';
 import PdfModal from '../ui/PdfModal';
 import { getCertDocument } from '../../lib/media';
@@ -170,7 +168,7 @@ function resolveProjectImages(project) {
 function GalleryLightbox({ images, activeIndex, onClose, onSelectIndex, title }) {
   const { t } = useTranslation();
   const total = images.length;
-  const [[page, _direction], setPage] = useState([activeIndex, 0]);
+  const [[page], setPage] = useState([activeIndex, 0]);
 
   // Üst bileşenin state'i updater fonksiyonu içinde değil, olay anında güncellenir
   // (render sırasında başka bileşeni güncelleme uyarısını önler).
@@ -191,7 +189,7 @@ function GalleryLightbox({ images, activeIndex, onClose, onSelectIndex, title })
     [page, onSelectIndex]
   );
 
-const swipeHandlers = useSwipe({ onLeft: () => paginate(1), onRight: () => paginate(-1) });
+  const swipeHandlers = useSwipe({ onLeft: () => paginate(1), onRight: () => paginate(-1) });
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -798,11 +796,118 @@ function EmbeddedProjectCard({ project }) {
   );
 }
 
+// Team-member link button tones: idle + hover colors per link type.
+const TEAM_LINK_TONES = {
+  portfolio: {
+    bg: 'rgba(249, 115, 22, 0.12)',
+    border: 'rgba(249, 115, 22, 0.3)',
+    color: '#fb923c',
+    hoverBg: 'rgba(249, 115, 22, 0.25)',
+    hoverBorder: 'rgba(249, 115, 22, 0.65)',
+    hoverShadow: '0 0 10px rgba(249, 115, 22, 0.4)',
+  },
+  linkedin: {
+    bg: 'rgba(10, 102, 194, 0.15)',
+    border: 'rgba(10, 102, 194, 0.35)',
+    color: '#60a5fa',
+    hoverBg: 'rgba(10, 102, 194, 0.3)',
+    hoverBorder: 'rgba(59, 130, 246, 0.7)',
+    hoverShadow: '0 0 10px rgba(59, 130, 246, 0.45)',
+  },
+  github: {
+    bg: 'rgba(255, 255, 255, 0.08)',
+    border: 'rgba(255, 255, 255, 0.18)',
+    color: '#e2e8f0',
+    hoverBg: 'rgba(255, 255, 255, 0.2)',
+    hoverBorder: 'rgba(255, 255, 255, 0.5)',
+    hoverShadow: '0 0 10px rgba(255, 255, 255, 0.3)',
+  },
+};
+
+function TeamLinkButton({ tone, href, label, name, icon }) {
+  if (!href) return null;
+  const c = TEAM_LINK_TONES[tone];
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={label}
+      aria-label={`${name} ${label}`}
+      style={{
+        width: '1.6rem',
+        height: '1.6rem',
+        borderRadius: '0.45rem',
+        background: c.bg,
+        border: `1px solid ${c.border}`,
+        color: c.color,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textDecoration: 'none',
+        cursor: 'pointer',
+        transition: 'all 0.15s ease',
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.background = c.hoverBg;
+        e.currentTarget.style.borderColor = c.hoverBorder;
+        e.currentTarget.style.boxShadow = c.hoverShadow;
+        e.currentTarget.style.color = '#fff';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.background = c.bg;
+        e.currentTarget.style.borderColor = c.border;
+        e.currentTarget.style.boxShadow = 'none';
+        e.currentTarget.style.color = c.color;
+      }}
+    >
+      {icon}
+    </a>
+  );
+}
+
+// Section header: icon + uppercase title + optional count pill / extra children.
+function SectionHeader({ icon, title, count, gap = '0.55rem', children }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap }}>
+      {icon}
+      <h3
+        style={{
+          margin: 0,
+          fontSize: '0.9rem',
+          fontWeight: 700,
+          textTransform: 'uppercase',
+          letterSpacing: '0.06em',
+          color: '#94a3b8',
+        }}
+      >
+        {title}
+      </h3>
+      {count != null && (
+        <span
+          style={{
+            fontSize: '0.72rem',
+            padding: '0.15rem 0.5rem',
+            borderRadius: '999px',
+            background: 'rgba(249, 115, 22, 0.15)',
+            border: '1px solid rgba(249, 115, 22, 0.35)',
+            color: '#fb923c',
+            fontWeight: 700,
+          }}
+        >
+          {count}
+        </span>
+      )}
+      {children}
+    </div>
+  );
+}
+
 export default function ExperienceDetailView({ experience, projectsData = [] }) {
   const { t, lang, tData } = useTranslation();
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [certPdfModal, setCertPdfModal] = useState(null);
-  const [galleryScrollRef, galleryMaskStyle] = useScrollMask('horizontal', 24);
+  const galleryScrollRef = useScrollMask('horizontal', 24);
 
   const scrollGallery = (direction) => {
     if (galleryScrollRef.current) {
@@ -843,7 +948,7 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
     return null;
   }
 
-  const theme = TYPE_CONFIG_THEME(experience.type);
+  const theme = getExperienceTypeConfig(experience.type);
   const Icon = theme.icon;
 
   const titleText = tData(experience.title);
@@ -852,15 +957,7 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
   const teamNameText = experience.teamName ? tData(experience.teamName) : null;
   const storyText = experience.story ? tData(experience.story) : null;
   const durationText = experience.duration ? tData(experience.duration) : null;
-  // Ongoing only when a range was started but not ended; single-date events (hackathons/competitions) are never ongoing
-  const isOngoing = Boolean(experience.startDate) && !experience.endDate;
-
-  const dateDisplay =
-    experience.startDate && experience.endDate
-      ? formatDateRange(experience.startDate, experience.endDate, lang)
-      : experience.date
-        ? resolveDate(experience.date, lang)
-        : null;
+  const { dateDisplay, isOngoing } = getExperienceDateInfo(experience, lang);
 
   return (
     <AnimatePresence mode="wait">
@@ -1116,21 +1213,11 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
         {/* ── 2. MODULAR SECTION: STORY / OVERVIEW ── */}
         {storyText && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <span style={{ color: '#fb923c', fontSize: '0.9rem' }}>✦</span>
-              <h3
-                style={{
-                  margin: 0,
-                  fontSize: '0.9rem',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.06em',
-                  color: '#94a3b8',
-                }}
-              >
-                {t('experience.details.overviewTitle')}
-              </h3>
-            </div>
+            <SectionHeader
+              gap="0.5rem"
+              icon={<span style={{ color: '#fb923c', fontSize: '0.9rem' }}>✦</span>}
+              title={t('experience.details.overviewTitle')}
+            />
             <p
               style={{
                 margin: 0,
@@ -1151,34 +1238,11 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
         {/* ── 3. MODULAR SECTION: RELATED PROJECTS (Referenced from projects.json) ── */}
         {relatedProjects.length > 0 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-              <FiFolder size={15} style={{ color: '#fb923c' }} />
-              <h3
-                style={{
-                  margin: 0,
-                  fontSize: '0.9rem',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.06em',
-                  color: '#94a3b8',
-                }}
-              >
-                {t('experience.details.projectsTitle')}
-              </h3>
-              <span
-                style={{
-                  fontSize: '0.72rem',
-                  padding: '0.15rem 0.5rem',
-                  borderRadius: '999px',
-                  background: 'rgba(249, 115, 22, 0.15)',
-                  border: '1px solid rgba(249, 115, 22, 0.35)',
-                  color: '#fb923c',
-                  fontWeight: 700,
-                }}
-              >
-                {relatedProjects.length}
-              </span>
-            </div>
+            <SectionHeader
+              icon={<FiFolder size={15} style={{ color: '#fb923c' }} />}
+              title={t('experience.details.projectsTitle')}
+              count={relatedProjects.length}
+            />
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               {relatedProjects.map((project) => (
@@ -1189,36 +1253,13 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
         )}
 
         {/* ── MODULAR SECTION: TEAM MEMBERS / TEŞEKKÜR & KİŞİLER ── */}
-        {Array.isArray(experience.team) && experience.team.length > 0 && (
+        {teamMembers.length > 0 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-              <FiUsers size={15} style={{ color: '#fb923c' }} />
-              <h3
-                style={{
-                  margin: 0,
-                  fontSize: '0.9rem',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.06em',
-                  color: '#94a3b8',
-                }}
-              >
-                {t('experience.details.teamTitle')}
-              </h3>
-              <span
-                style={{
-                  fontSize: '0.72rem',
-                  padding: '0.15rem 0.5rem',
-                  borderRadius: '999px',
-                  background: 'rgba(249, 115, 22, 0.15)',
-                  border: '1px solid rgba(249, 115, 22, 0.35)',
-                  color: '#fb923c',
-                  fontWeight: 700,
-                }}
-              >
-                {teamMembers.length}
-              </span>
-            </div>
+            <SectionHeader
+              icon={<FiUsers size={15} style={{ color: '#fb923c' }} />}
+              title={t('experience.details.teamTitle')}
+              count={teamMembers.length}
+            />
 
             <div
               style={{
@@ -1281,122 +1322,9 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
                     {/* Action Link Icons: Portfolio, LinkedIn, GitHub */}
                     {hasAnyLink && (
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                        {/* Portfolio Button */}
-                        {portfolioUrl && (
-                          <a
-                            href={portfolioUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={t('experience.portfolioLink')}
-                            aria-label={`${member.name} ${t('experience.portfolioLink')}`}
-                            style={{
-                              width: '1.6rem',
-                              height: '1.6rem',
-                              borderRadius: '0.45rem',
-                              background: 'rgba(249, 115, 22, 0.12)',
-                              border: '1px solid rgba(249, 115, 22, 0.3)',
-                              color: '#fb923c',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              textDecoration: 'none',
-                              cursor: 'pointer',
-                              transition: 'all 0.15s ease',
-                            }}
-                            onMouseEnter={(e) => {
-                              e.currentTarget.style.background = 'rgba(249, 115, 22, 0.25)';
-                              e.currentTarget.style.borderColor = 'rgba(249, 115, 22, 0.65)';
-                              e.currentTarget.style.boxShadow = '0 0 10px rgba(249, 115, 22, 0.4)';
-                              e.currentTarget.style.color = '#fff';
-                            }}
-                            onMouseLeave={(e) => {
-                              e.currentTarget.style.background = 'rgba(249, 115, 22, 0.12)';
-                              e.currentTarget.style.borderColor = 'rgba(249, 115, 22, 0.3)';
-                              e.currentTarget.style.boxShadow = 'none';
-                              e.currentTarget.style.color = '#fb923c';
-                            }}
-                          >
-                            <FiGlobe size={11} />
-                          </a>
-                        )}
-
-                        {/* LinkedIn Button */}
-                        {linkedinUrl && (
-                          <a
-                            href={linkedinUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={t('experience.linkedinProfile')}
-                            aria-label={`${member.name} ${t('experience.linkedinProfile')}`}
-                            style={{
-                              width: '1.6rem',
-                              height: '1.6rem',
-                              borderRadius: '0.45rem',
-                              background: 'rgba(10, 102, 194, 0.15)',
-                              border: '1px solid rgba(10, 102, 194, 0.35)',
-                              color: '#60a5fa',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              textDecoration: 'none',
-                              cursor: 'pointer',
-                              transition: 'all 0.15s ease',
-                            }}
-                            onMouseEnter={(e) => {
-                              e.currentTarget.style.background = 'rgba(10, 102, 194, 0.3)';
-                              e.currentTarget.style.borderColor = 'rgba(59, 130, 246, 0.7)';
-                              e.currentTarget.style.boxShadow = '0 0 10px rgba(59, 130, 246, 0.45)';
-                              e.currentTarget.style.color = '#fff';
-                            }}
-                            onMouseLeave={(e) => {
-                              e.currentTarget.style.background = 'rgba(10, 102, 194, 0.15)';
-                              e.currentTarget.style.borderColor = 'rgba(10, 102, 194, 0.35)';
-                              e.currentTarget.style.boxShadow = 'none';
-                              e.currentTarget.style.color = '#60a5fa';
-                            }}
-                          >
-                            <FiLinkedin size={11} />
-                          </a>
-                        )}
-
-                        {/* GitHub Button */}
-                        {githubUrl && (
-                          <a
-                            href={githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={t('experience.githubProfile')}
-                            aria-label={`${member.name} ${t('experience.githubProfile')}`}
-                            style={{
-                              width: '1.6rem',
-                              height: '1.6rem',
-                              borderRadius: '0.45rem',
-                              background: 'rgba(255, 255, 255, 0.08)',
-                              border: '1px solid rgba(255, 255, 255, 0.18)',
-                              color: '#e2e8f0',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              textDecoration: 'none',
-                              cursor: 'pointer',
-                              transition: 'all 0.15s ease',
-                            }}
-                            onMouseEnter={(e) => {
-                              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.2)';
-                              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.5)';
-                              e.currentTarget.style.boxShadow = '0 0 10px rgba(255, 255, 255, 0.3)';
-                              e.currentTarget.style.color = '#fff';
-                            }}
-                            onMouseLeave={(e) => {
-                              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
-                              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.18)';
-                              e.currentTarget.style.boxShadow = 'none';
-                              e.currentTarget.style.color = '#e2e8f0';
-                            }}
-                          >
-                            <FiGithub size={11} />
-                          </a>
-                        )}
+                        <TeamLinkButton tone="portfolio" href={portfolioUrl} label={t('experience.portfolioLink')} name={member.name} icon={<FiGlobe size={11} />} />
+                        <TeamLinkButton tone="linkedin" href={linkedinUrl} label={t('experience.linkedinProfile')} name={member.name} icon={<FiLinkedin size={11} />} />
+                        <TeamLinkButton tone="github" href={githubUrl} label={t('experience.githubProfile')} name={member.name} icon={<FiGithub size={11} />} />
                       </div>
                     )}
                   </div>
@@ -1410,20 +1338,10 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
         {photos.length > 0 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                <FiImage size={15} style={{ color: '#fb923c' }} />
-                <h3
-                  style={{
-                    margin: 0,
-                    fontSize: '0.9rem',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.06em',
-                    color: '#94a3b8',
-                  }}
-                >
-                  {t('experience.details.galleryTitle')}
-                </h3>
+              <SectionHeader
+                icon={<FiImage size={15} style={{ color: '#fb923c' }} />}
+                title={t('experience.details.galleryTitle')}
+              >
                 <span
                   style={{
                     fontSize: '0.72rem',
@@ -1436,7 +1354,7 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
                 >
                   {photos.length}
                 </span>
-              </div>
+              </SectionHeader>
 
               {/* Navigation Scroll Buttons */}
               {photos.length > 1 && (
@@ -1519,7 +1437,6 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
                 paddingTop: '0.25rem',
                 scrollbarWidth: 'thin',
                 scrollbarColor: 'rgba(249, 115, 22, 0.35) transparent',
-                ...galleryMaskStyle,
               }}
             >
               {photos.map((src, index) => (
@@ -1610,21 +1527,11 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
 
             return (
               <div key={sec.id || secTitle} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <SecIcon size={SecIcon === FiAward ? 15 : 14} style={{ color: accent.light }} />
-                  <h3
-                    style={{
-                      margin: 0,
-                      fontSize: '0.9rem',
-                      fontWeight: 700,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.06em',
-                      color: '#94a3b8',
-                    }}
-                  >
-                    {secTitle}
-                  </h3>
-                </div>
+                <SectionHeader
+                  gap="0.5rem"
+                  icon={<SecIcon size={SecIcon === FiAward ? 15 : 14} style={{ color: accent.light }} />}
+                  title={secTitle}
+                />
 
                 {items && (
                   <ul
@@ -1687,8 +1594,4 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
       </motion.div>
     </AnimatePresence>
   );
-}
-
-function TYPE_CONFIG_THEME(type) {
-  return getExperienceTypeConfig(type);
 }

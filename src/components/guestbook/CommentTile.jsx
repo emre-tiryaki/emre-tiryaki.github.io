@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { FiClock } from 'react-icons/fi';
 import { THEME_COLORS } from '../../theme';
 import { useTranslation } from '../../hooks/translation';
-import { isSafeAvatar } from '../../lib/guestbook';
+import CommentAvatar from './CommentAvatar';
 import TeamBadge from './TeamBadge';
 
 const { accent, text, status, surface } = THEME_COLORS;
@@ -62,8 +62,6 @@ export default function CommentTile({ comment, pending, extra, place, dragging, 
     onOpen(comment);
   };
 
-  const src = isSafeAvatar(comment.avatar) ? comment.avatar : comment.fallbackAvatar;
-
   return (
     <button
       type="button"
@@ -98,36 +96,14 @@ export default function CommentTile({ comment, pending, extra, place, dragging, 
       }}
     >
       <span style={{ display: 'flex', alignItems: 'center', gap: '0.6em', minWidth: 0 }}>
-        {src ? (
-          <img
-            src={src}
-            alt=""
-            width={28}
-            height={28}
-            loading="lazy"
-            decoding="async"
-            style={{ width: '2.4em', height: '2.4em', borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }}
-          />
-        ) : (
-          <span
-            aria-hidden="true"
-            style={{
-              width: '2.4em',
-              height: '2.4em',
-              borderRadius: '50%',
-              flexShrink: 0,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              background: accent.a15,
-              color: accent.light,
-              fontSize: '1em',
-              fontWeight: 700,
-            }}
-          >
-            {comment.name.trim().charAt(0).toUpperCase()}
-          </span>
-        )}
+        <CommentAvatar
+          avatar={comment.avatar}
+          fallback={comment.fallbackAvatar}
+          name={comment.name}
+          imgSize={28}
+          style={{ width: '2.4em', height: '2.4em' }}
+          letterStyle={{ fontSize: '1em' }}
+        />
         <strong
           style={{
             color: text.primary,

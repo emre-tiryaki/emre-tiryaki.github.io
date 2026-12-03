@@ -6,7 +6,7 @@ import { useScrollMask } from '../hooks/useScrollMask';
 
 export default function EducationPage() {
   const { t } = useTranslation();
-  const [scrollRef, maskStyle] = useScrollMask('vertical', 24);
+  const scrollRef = useScrollMask('vertical', 24);
 
   return (
     <PageLayout
@@ -27,7 +27,6 @@ export default function EducationPage() {
           display: 'flex',
           flexDirection: 'column',
           paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom))',
-          ...maskStyle,
         }}
       >
         <div style={{ width: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', margin: 'auto 0' }}>

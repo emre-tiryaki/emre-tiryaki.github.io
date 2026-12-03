@@ -262,7 +262,6 @@ export const WORK_WITH_ME_DATA = {
       title: "Size ne geliştirebilirim?",
       subtitle:
         "Bir kafenin QR menüsünden bir kliniğin randevu sistemine, kişisel sitenizden online mağazanıza kadar; işinizi kolaylaştıracak ve büyütecek dijital çözümü birlikte tasarlayalım.",
-      badge: "Özel Geliştirme",
       items: [
         {
           id: "websites",
@@ -372,7 +371,6 @@ export const WORK_WITH_ME_DATA = {
       title: "Nasıl çalışıyoruz?",
       subtitle:
         "Karmaşık teknik terimler olmadan, şeffaf ve adım adım ilerleyen rahat bir çalışma süreci.",
-      stepLabel: "Aşama",
       clientLabel: "Sizden beklenen",
       deliverablesLabel: "Elinize geçen",
       steps: [
@@ -411,40 +409,16 @@ export const WORK_WITH_ME_DATA = {
       ],
     },
 
-    selectedWork: {
-      tag: "Gerçek Projeler",
-      title: "Neler geliştirdim?",
-      subtitle: "Daha önce hayata geçirdiğim projelerden bazı örnekler ve sağladığı somut faydalar.",
-      problemLabel: "Sağlanan Çözüm & Sonuç:",
-      techLabel: "Kullanılan Teknolojiler:",
-      projectBadge: "Geliştirilmiş Ürün",
-      items: [
-        {
-          id: "clearsky",
-          title: "ClearSky — Canlı Takip & Analiz Platformu",
-          category: "Web Uygulaması",
-          clientSummary:
-            "Binlerce anlık uçuş verisini harita üzerinde saniyeler içinde görselleştiren, yüksek performanslı ve akıcı bir canlı izleme platformu.",
-          outcome:
-            "Karmaşık ve yoğun verileri herkesin tek bakışta anlayabileceği modern bir harita paneline dönüştürdü.",
-          tags: ["Modern Web Arayüzü", "Canlı Veri Akışı", "Harita Entegrasyonu", "Hızlı Altyapı"],
-          alt: "ClearSky Platform Görünümü",
-        },
-        {
-          id: "okur",
-          title: "OKUR — Yapay Zekâ Destekli Doküman Analiz Sistemi",
-          category: "Yapay Zekâ & Otomasyon",
-          clientSummary:
-            "Kamera veya tarayıcıdan yüklenen yazılı evrakları yapay zekâ ile otomatik okuyup değerlendiren akıllı yazılım çözümü.",
-          outcome:
-            "Günler süren elle evrak kontrolü işini dakikalar içinde hatasız tamamlayan otonom bir sistem sağladı.",
-          tags: ["Yapay Zekâ", "Görüntü İşleme", "Otomasyon", "Veri Analizi"],
-          alt: "OKUR Akıllı Değerlendirme Sistemi",
-        },
-      ],
+    header: {
+      themeToLight: "Açık temaya geç",
+      themeToDark: "Koyu temaya geç",
+      menuToggle: "Menüyü aç/kapat",
     },
 
     faq: {
+      askTitle: "Farklı bir sorunuz mu var?",
+      askDesc: "Aklınıza takılan her konuyu çekinmeden sorabilirsiniz.",
+      askCta: "Bana Ulaşın",
       tag: "Sıkça Sorulan Sorular",
       title: "Merak edilenler",
       subtitle: "Aklınıza takılan sorular ve iş birliği süreci hakkında bilmek istedikleriniz.",
@@ -493,6 +467,8 @@ export const WORK_WITH_ME_DATA = {
     },
 
     cta: {
+      mailSubjectPrefix: "Proje Başvurusu",
+      notSpecified: "Belirtilmedi",
       tag: "İletişim & Proje Başlangıcı",
       title: "Aklınızda bir proje mi var?",
       subtitle:
@@ -555,6 +531,7 @@ export const WORK_WITH_ME_DATA = {
     },
 
     footer: {
+      emailLabel: "E-posta",
       brand: "Emre Tiryaki",
       title: "Yazılım Mühendisi",
       tagline: "İşletmeler ve kişiler için güvenilir, modern ve değer üreten dijital çözümler geliştiriyorum.",
@@ -820,7 +797,6 @@ export const WORK_WITH_ME_DATA = {
       title: "What can I build for you?",
       subtitle:
         "From a café's QR menu to a clinic's booking system, from your personal site to your online store — let's build the digital tool that makes your day-to-day easier and helps you grow.",
-      badge: "Custom Tailored",
       items: [
         {
           id: "websites",
@@ -930,7 +906,6 @@ export const WORK_WITH_ME_DATA = {
       title: "A simple, stress-free process",
       subtitle:
         "No confusing tech jargon. Just a clear, step-by-step roadmap from initial chat to live product.",
-      stepLabel: "Step",
       clientLabel: "What you do",
       deliverablesLabel: "What you get",
       steps: [
@@ -969,40 +944,16 @@ export const WORK_WITH_ME_DATA = {
       ],
     },
 
-    selectedWork: {
-      tag: "Real Projects",
-      title: "What I have built?",
-      subtitle: "A few real-world software products and the tangible value they delivered.",
-      problemLabel: "Solution & Outcome:",
-      techLabel: "Capabilities Delivered:",
-      projectBadge: "Production Software",
-      items: [
-        {
-          id: "clearsky",
-          title: "ClearSky — Live Telemetry & Tracking Platform",
-          category: "Web Application",
-          clientSummary:
-            "A high-speed live flight monitoring platform transforming massive live tracking streams into an intuitive, responsive map interface.",
-          outcome:
-            "Made complex high-velocity flight data effortless to monitor in real-time for any team member.",
-          tags: ["Real-time Maps", "Instant Live Updates", "Mobile Responsive", "High-Speed Backend"],
-          alt: "ClearSky Platform Preview",
-        },
-        {
-          id: "okur",
-          title: "OKUR — Intelligent Document & Paper Evaluation",
-          category: "AI & Automation",
-          clientSummary:
-            "An autonomous AI system that scans handwritten paper documents and evaluates answers automatically via computer vision.",
-          outcome:
-            "Reduced days of repetitive manual grading and paper handling into just minutes of automated processing.",
-          tags: ["AI Vision", "Automated Reading", "High Accuracy", "Paperless Workflow"],
-          alt: "OKUR Intelligent Exam Evaluation System",
-        },
-      ],
+    header: {
+      themeToLight: "Switch to light theme",
+      themeToDark: "Switch to dark theme",
+      menuToggle: "Toggle menu",
     },
 
     faq: {
+      askTitle: "Have a different question?",
+      askDesc: "Feel free to reach out anytime to discuss your project.",
+      askCta: "Get in Touch",
       tag: "Got Questions?",
       title: "Frequently Asked Questions",
       subtitle: "Everything you need to know about starting a project and working together.",
@@ -1051,6 +1002,8 @@ export const WORK_WITH_ME_DATA = {
     },
 
     cta: {
+      mailSubjectPrefix: "Project Inquiry",
+      notSpecified: "Not specified",
       tag: "Let's Get Started",
       title: "Have an idea in mind?",
       subtitle:
@@ -1113,6 +1066,7 @@ export const WORK_WITH_ME_DATA = {
     },
 
     footer: {
+      emailLabel: "Email",
       brand: "Emre Tiryaki",
       title: "Software Engineer",
       tagline: "Building reliable, modern, and high-impact digital solutions for businesses and individuals.",

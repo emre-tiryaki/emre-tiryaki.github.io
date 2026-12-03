@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
 import { FiBriefcase, FiArrowUpRight } from 'react-icons/fi';
 import { useTranslation } from '../../hooks/translation';
+import { THEME_COLORS } from '../../theme';
+
+const { accent, surface } = THEME_COLORS;
 
 export default function WorkWithMeCard() {
   const { t } = useTranslation();
@@ -11,17 +14,17 @@ export default function WorkWithMeCard() {
       className="group relative w-full flex-1 inline-flex items-center justify-between gap-3.5 rounded-2xl select-none cursor-pointer transition-all duration-300 active:scale-95 whitespace-nowrap shrink-0 overflow-hidden"
       style={{
         padding: '0.75rem 1.25rem',
-        background: 'rgba(255, 255, 255, 0.03)',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: surface.white03,
+        border: `1px solid ${surface.white08}`,
         borderRadius: '1rem',
         textDecoration: 'none',
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = 'rgba(249, 115, 22, 0.45)';
+        e.currentTarget.style.borderColor = accent.a45;
         e.currentTarget.style.boxShadow = '0 0 25px rgba(249, 115, 22, 0.18)';
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+        e.currentTarget.style.borderColor = surface.white08;
         e.currentTarget.style.boxShadow = 'none';
       }}
     >

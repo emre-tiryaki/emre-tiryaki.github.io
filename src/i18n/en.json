@@ -1,6 +1,5 @@
 {
   "common": {
-    "verifiedAccount": "Verified Account",
     "close": "Close",
     "maximize": "Maximize",
     "minimize": "Minimize",
@@ -31,11 +30,9 @@
     "cvTitle": "CV",
     "workWithMeTitle": "Work With Me!",
     "workWithMeSub": "Software Services",
-    "viewCv": "View CV",
     "downloadCv": "Download",
     "cvViewerTitle": "CV Document Viewer",
     "contactTitle": "Contact",
-    "email": "tiryakiemre18@gmail.com",
     "languages": "Languages",
     "noPhotos": "No photos found",
     "photoAlt": "Emre Tiryaki — Photo {n}",
@@ -44,18 +41,12 @@
     "carouselPhotoN": "Photo {n}",
     "githubActivity": "GitHub Activity",
     "githubError": "My GitHub commit history was here, but an error occurred.",
-    "githubEmpty": "No commits found in the last 30 days.",
-    "githubLoading": "Loading commits...",
     "githubNoContributions": "No contributions",
     "githubContributionSingle": "{n} contribution",
     "githubContributionMultiple": "{n} contributions",
     "githubContributionsYear": "contributions in the last year",
     "githubLess": "Less",
-    "githubMore": "More",
-    "languageNames": {
-      "Türkçe": "Turkish",
-      "İngilizce": "English"
-    }
+    "githubMore": "More"
   },
   "skills": {
     "title": "Skills",
@@ -64,20 +55,11 @@
   "education": {
     "title": "Education",
     "subtitle": "My academic background",
-    "gpa": "GPA",
-    "degree": "Degree",
-    "field": "Field of Study"
+    "gpa": "GPA"
   },
   "experience": {
     "title": "Experience",
     "subtitle": "Professional internships and technical events",
-    "hireMeTitle": "You could be my next experience",
-    "hireMeTitle2": "You could be in this field too",
-    "hireMeTitle3": "Want to hire me?",
-    "hireMeSub": "Reach out",
-    "hireMeSub2": "Hire me",
-    "hireMeSub3": "Get in touch",
-    "hireMeSub4": "Let's talk",
     "ongoing": "Ongoing",
     "filter": "Filter",
     "portfolioLink": "Portfolio / Website",
@@ -97,10 +79,7 @@
       "projectsTitle": "Projects Developed",
       "teamName": "Team",
       "teamTitle": "Teammates",
-      "galleryTitle": "Photos & Moments",
-      "highlightsTitle": "Highlights & Learnings",
-      "selectPrompt": "Select an experience from the left to view details.",
-      "noProjects": "No linked projects for this experience."
+      "galleryTitle": "Photos & Moments"
     }
   },
   "projects": {
@@ -110,30 +89,11 @@
     "liveDemo": "Live Demo",
     "private": "Source code is private",
     "privateRepo": "Source code is private",
-    "techStack": "Tech Stack",
-    "tags": "Tags",
-    "prev": "Previous",
-    "next": "Next",
-    "filterAll": "All",
     "contributionCount": "{count} contributions",
     "noResults": "No projects match the selected criteria.",
-    "filterLabel": "Filter by Tech",
     "filterSelected": "{n} selected",
-    "filterTitle": "Filter by Technology",
-    "filterTagsLabel": "Filter by Tag",
-    "filterTagsSelected": "{n} tags selected",
-    "filterTagsTitle": "Filter by Tag",
-    "filterTechLabel": "Filter by Tech",
-    "filterTechSelected": "{n} techs selected",
-    "filterTechTitle": "Filter by Technology",
-    "filterClear": "Clear",
-    "enlargeImage": "Enlarge image",
-    "projectN": "Project {n}",
     "hackathonBadge": "Hackathon Project",
     "hackathonNotice": "This project is a rapid concept/prototype built under time constraints during a hackathon event.",
-    "filterHackathon": "Hackathon Projects",
-    "filterPersonal": "Personal Projects",
-    "categoryTitle": "Category",
     "selectPrompt": "Select a project from the left to view details.",
     "filter": "Filter",
     "categories": {
@@ -163,7 +123,6 @@
     "subtitle": "Leave a note and say hi.",
     "open": "Leave a comment",
     "detailTitle": "Comment",
-    "linksTitle": "Links",
     "experienceTitle": "Worked together",
     "viewExperience": "See our shared experience",
     "commentsTitle": "Comments",
@@ -199,8 +158,6 @@
       "avatarRandomHint": "Pick an avatar (random if left empty)",
       "avatarRandom": "Random avatar",
       "avatarN": "Avatar {n}",
-      "photoChange": "Change photo",
-      "photoRemove": "Remove",
       "photoPreview": "Selected photo preview",
       "photoHelp": "Leave it on random and a daily avatar is picked. Or upload your own photo and crop it into a circle.",
       "submit": "Send",
@@ -288,9 +245,6 @@
     "teammate": "Teammate",
     "teammateNone": "No badge",
     "teammateSuggest": "May be a teammate: {name}",
-    "teammateBadge": "Badge",
-    "links": "Links",
-    "publicEmail": "Public email",
-    "badgeError": "Could not save badge."
+    "teammateBadge": "Badge"
   }
 }

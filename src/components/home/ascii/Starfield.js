@@ -2,6 +2,8 @@
  * ASCII Starfield Animation with Multi-Spectral Celestial Colors
  */
 
+import { gridToHtml } from './render';
+
 const STAR_THEMES = {
   'multi-spectral': [
     { ch: '.', color: '#94a3b8' },
@@ -93,27 +95,7 @@ export function createStarfield(preElement, themeId = 'multi-spectral') {
       }
     }
 
-    let html = '';
-    for (let r = 0; r < ROWS; r++) {
-      let curColor = null;
-      let curText = '';
-      for (let c = 0; c < COLS; c++) {
-        const cell = grid[r][c];
-        if (cell.color !== curColor) {
-          if (curText) {
-            html += curColor ? `<span style="color:${curColor}">${curText}</span>` : curText;
-            curText = '';
-          }
-          curColor = cell.color;
-        }
-        curText += cell.ch;
-      }
-      if (curText) {
-        html += curColor ? `<span style="color:${curColor}">${curText}</span>` : curText;
-      }
-      html += '\n';
-    }
-    preElement.innerHTML = html;
+    preElement.innerHTML = gridToHtml(grid);
 
     animFrameId = requestAnimationFrame(frame);
   }
