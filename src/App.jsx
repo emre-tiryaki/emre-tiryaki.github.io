@@ -45,7 +45,8 @@ function AnimatedRoutes() {
 
   useEffect(() => {
     const key = location.pathname.replace(/^\/|\/$/g, '');
-    document.title = TITLED_PAGES.includes(key) ? `${t(`nav.${key}`)} — Emre Tiryaki` : DEFAULT_TITLE;
+    if (key === '') document.title = `Emre Tiryaki — ${t('home.role')}`;
+    else document.title = TITLED_PAGES.includes(key) ? `${t(`nav.${key}`)} — Emre Tiryaki` : DEFAULT_TITLE;
   }, [location.pathname, t]);
 
   return (
@@ -100,7 +101,7 @@ function MainLayout() {
 
 function AppContent() {
   const location = useLocation();
-  const isWorkWithMe = location.pathname === '/work-with-me';
+  const isWorkWithMe = location.pathname.replace(/\/$/, '') === '/work-with-me';
 
   // Görselleri ve GitHub verisini arka planda, öncelik sırasıyla ön yükle
   useEffect(() => {
