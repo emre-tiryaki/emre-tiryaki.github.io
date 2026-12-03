@@ -1,10 +1,10 @@
-## Güncellenen içerik
+## Updated content
 
-<!-- Hangi dosya / kayıt: experience, projects, skills, education, certifications, professional.js -->
+<!-- Which file / entry: experience, projects, skills, education, certifications, professional.js -->
 
-## Kontrol listesi
+## Checklist
 
-- [ ] Alanlar `{ tr, en }` biçiminde, ikisi de dolu
-- [ ] Yeni ikon/logo `src/lib/media.js` içinde kayıtlı
-- [ ] JSON geçerli, `npm run build` geçti
-- [ ] Sayfada gözle kontrol edildi (TR ve EN)
+- [ ] Fields use `{ tr, en }` and both languages are filled
+- [ ] New icons/logos registered in `src/lib/media.js`
+- [ ] JSON is valid and `npm run build` passes
+- [ ] Checked visually on the page (TR and EN)

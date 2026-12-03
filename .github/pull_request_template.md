@@ -1,18 +1,18 @@
-## Ne değişti?
+## What changed?
 
-<!-- Kısa özet. İlgili issue: Closes #... -->
+<!-- Short summary. Related issue: Closes #... -->
 
-## Tür
+## Type
 
-- [ ] Özellik
-- [ ] Hata düzeltme
-- [ ] İçerik (`src/data/*`)
-- [ ] CI / bağımlılık / chore
+- [ ] Feature
+- [ ] Bug fix
+- [ ] Content (`src/data/*`)
+- [ ] CI / dependency / chore
 
-## Kontrol listesi
+## Checklist
 
-- [ ] `npm run lint` ve `npm run build` yerelde geçti
-- [ ] Yeni UI metinleri `src/i18n/tr.json` ve `en.json` dosyalarının ikisine de eklendi
-- [ ] Görsel değişiklik varsa ekran görüntüsü ekledim
+- [ ] `npm run lint` and `npm run build` pass locally
+- [ ] New UI strings added to both `src/i18n/tr.json` and `en.json`
+- [ ] Screenshots attached for visual changes
 
-> Merge için PR check'leri (Lint, Build, Dependency review, CodeQL) geçmeli.
+> PR checks (Lint, Build, Dependency review, CodeQL) must pass before merge.

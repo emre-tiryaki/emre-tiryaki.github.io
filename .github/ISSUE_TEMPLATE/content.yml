@@ -1,18 +1,18 @@
-name: İçerik güncellemesi
-description: Proje, deneyim, yetenek, sertifika veya çeviri düzeltmesi (src/data/*)
+name: Content update
+description: Fix or update a project, experience, skill, certification, or translation (src/data/*)
 labels: ["content"]
 body:
   - type: dropdown
     id: area
     attributes:
-      label: Alan
-      options: [Deneyim, Proje, Yetenek, Eğitim, Sertifika, /work-with-me, Çeviri (i18n), Diğer]
+      label: Area
+      options: [Experience, Project, Skill, Education, Certification, /work-with-me, Translation (i18n), Other]
     validations:
       required: true
   - type: textarea
     id: change
     attributes:
-      label: Ne değişmeli?
-      description: Mevcut ve istenen metin. TR ve EN karşılıklarını ekle.
+      label: What should change?
+      description: Current and desired text. Include both TR and EN versions.
     validations:
       required: true

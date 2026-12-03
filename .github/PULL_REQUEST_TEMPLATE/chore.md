@@ -1,9 +1,9 @@
-## Ne ve neden?
+## What and why?
 
-<!-- CI, bağımlılık, yapılandırma veya refactor -->
+<!-- CI, dependency, config, or refactor -->
 
-## Kontrol listesi
+## Checklist
 
-- [ ] Davranış değişikliği yok (varsa açıkla)
-- [ ] `npm run lint` ve `npm run build` geçti
-- [ ] Workflow değiştiyse zorunlu check adları (Lint, Build, Dependency review, CodeQL) korundu
+- [ ] No behavior change (explain if there is one)
+- [ ] `npm run lint` and `npm run build` pass
+- [ ] If a workflow changed, required check names (Lint, Build, Dependency review, CodeQL) are preserved

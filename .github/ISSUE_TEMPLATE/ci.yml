@@ -1,15 +1,15 @@
-name: CI / build / bağımlılık
-description: Workflow, build, deploy veya bağımlılık sorunu
+name: CI / build / dependency
+description: Workflow, build, deploy, or dependency problem
 labels: ["chore"]
 body:
   - type: textarea
     id: what
     attributes:
-      label: Sorun
-      description: Başarısız workflow/run linki ve ilgili log satırı.
+      label: Problem
+      description: Link to the failing workflow run and the relevant log line.
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Önerilen çözüm
+      label: Proposed fix

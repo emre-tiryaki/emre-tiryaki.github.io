@@ -1,11 +1,11 @@
-## Hata
+## Bug
 
-<!-- Closes #... Ne bozuktu, kök neden neydi? -->
+<!-- Closes #... What was broken, and what was the root cause? -->
 
-## Düzeltme
+## Fix
 
-## Doğrulama
+## Verification
 
-- [ ] Hata düzeltmeden önce tekrarlandı, sonra gitti
-- [ ] `npm run lint` ve `npm run build` geçti
-- [ ] Mobil ve masaüstünde kontrol edildi (UI ise)
+- [ ] Reproduced the bug before the fix, gone after
+- [ ] `npm run lint` and `npm run build` pass
+- [ ] Checked on mobile and desktop (if UI)

@@ -1,38 +1,38 @@
-name: Hata bildirimi
-description: Sitede bozuk veya beklenmedik bir davranış
+name: Bug report
+description: Something on the site is broken or behaves unexpectedly
 labels: ["bug"]
 body:
   - type: textarea
     id: what
     attributes:
-      label: Ne oluyor?
-      description: Beklenen ve gerçekleşen davranış.
+      label: What happens?
+      description: Expected vs. actual behavior.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Nasıl tekrarlanır?
-      placeholder: "1. /projects sayfasını aç\n2. ..."
+      label: Steps to reproduce
+      placeholder: "1. Open /projects\n2. ..."
     validations:
       required: true
   - type: input
     id: url
     attributes:
-      label: Sayfa / URL
+      label: Page / URL
       placeholder: /guestbook
   - type: dropdown
     id: lang
     attributes:
-      label: Dil
-      options: [TR, EN, Her ikisi]
+      label: Language
+      options: [TR, EN, Both]
   - type: input
     id: env
     attributes:
-      label: Tarayıcı / cihaz
+      label: Browser / device
       placeholder: Firefox 130, Android 15
   - type: textarea
     id: extra
     attributes:
-      label: Ek bilgi
-      description: Konsol hatası, ekran görüntüsü vb.
+      label: Additional info
+      description: Console errors, screenshots, etc.
