@@ -16,7 +16,7 @@ const MAX_UNIT = 115;  // px — bir birimin en geniş hali (kartlar ~70–100px
 const MAX_PERMUTATION_GROUPS = 8; // bu sayıya kadar tüm sıralamalar denenir
 
 /** Bir grubun alabileceği genişlikler (birim). 4 beceri 3 sütunda 3+1 kaldığı için denenmez. */
-export function getSpanOptions(count) {
+function getSpanOptions(count) {
   if (count <= 1) return [1];
   if (count === 4) return [1, 2];
   return Array.from({ length: Math.min(3, count) }, (_, i) => i + 1);
@@ -30,7 +30,7 @@ export function getInnerColumns(count) {
 }
 
 /** Grubun iç sütunları arasındaki boşluk — SkillGroup'taki clamp(0.5rem, 2vw, 0.75rem) ile aynı. */
-export function innerGap(viewportWidth) {
+function innerGap(viewportWidth) {
   return Math.min(12, Math.max(8, viewportWidth * 0.02));
 }
 
@@ -41,7 +41,7 @@ export const GROUP_PADDING = 16;
  * Ölçüm yapılamadığında kullanılan yükseklik tahmini (px).
  * Gerçek yükseklik DOM'dan ölçülünce bu değer yerini ölçüme bırakır.
  */
-export function estimateGroupHeight(group, groupWidth, viewportWidth, cols = getInnerColumns(group.items.length)) {
+function estimateGroupHeight(group, groupWidth, viewportWidth, cols = getInnerColumns(group.items.length)) {
   const pad = GROUP_PADDING;
   const gap = innerGap(viewportWidth);
   const cardWidth = (groupWidth - pad * 2 - gap * (cols - 1)) / cols;

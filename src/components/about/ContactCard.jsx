@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { FiGithub, FiLinkedin, FiMail, FiShare2 } from 'react-icons/fi';
 import { useTranslation } from '../../hooks/translation';
+import { THEME_COLORS } from '../../theme';
+
+const { surface } = THEME_COLORS;
 
 const SOCIAL_LINKS = [
   {
@@ -36,8 +39,8 @@ export default function ContactCard() {
       style={{
         padding: '0.85rem 1rem',
         gap: '14px',
-        background: 'rgba(255, 255, 255, 0.03)',
-        border: '1px solid rgba(255, 255, 255, 0.08)',
+        background: surface.white03,
+        border: `1px solid ${surface.white08}`,
         borderRadius: '1rem',
       }}
     >
@@ -77,7 +80,7 @@ export default function ContactCard() {
               className="absolute bottom-full mb-1 left-1/2 px-2.5 py-0.5 rounded-lg text-xs font-semibold text-neutral-200 whitespace-nowrap pointer-events-none transition-all duration-150 z-30 shadow-lg"
               style={{
                 background: 'rgba(10, 10, 10, 0.95)',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
+                border: `1px solid ${surface.white15}`,
                 opacity: hoveredSocial === item.id ? 1 : 0,
                 transform: `translateX(-50%) translateY(${hoveredSocial === item.id ? '0px' : '2px'})`,
               }}

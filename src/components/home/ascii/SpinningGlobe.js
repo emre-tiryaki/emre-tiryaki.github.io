@@ -3,6 +3,8 @@
  * Features Earth, Mars, Jupiter, Neptune, Venus, Kepler-186f, and Cybertron!
  */
 
+import { gridToHtml } from './render';
+
 const W = 64;
 const H = 22;
 const DENSITY = '.:-=+*#%@';
@@ -176,27 +178,7 @@ export function createSpinningGlobe(preElement, planetId = 'earth') {
       }
     }
 
-    let html = '';
-    for (let y = 0; y < H; y++) {
-      let curColor = null;
-      let curText = '';
-      for (let x = 0; x < W; x++) {
-        const cell = grid[y][x];
-        if (cell.color !== curColor) {
-          if (curText) {
-            html += curColor ? `<span style="color:${curColor}">${curText}</span>` : curText;
-            curText = '';
-          }
-          curColor = cell.color;
-        }
-        curText += cell.ch;
-      }
-      if (curText) {
-        html += curColor ? `<span style="color:${curColor}">${curText}</span>` : curText;
-      }
-      html += '\n';
-    }
-    preElement.innerHTML = html;
+    preElement.innerHTML = gridToHtml(grid);
 
     angle += 0.035;
     animFrameId = requestAnimationFrame(frame);

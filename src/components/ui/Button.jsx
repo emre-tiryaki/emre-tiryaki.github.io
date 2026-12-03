@@ -10,7 +10,7 @@
 // Stiller index.css'te `.btn` / `.btn--*` sınıflarıyla tanımlıdır (Tailwind
 // --spacing bug'ından etkilenmemesi için saf CSS ile yazıldı).
 
-const VARIANTS = ['primary', 'secondary', 'ghost', 'success', 'danger', 'warning', 'link'];
+const VARIANTS = ['primary', 'secondary', 'ghost', 'success', 'danger'];
 const SIZES = ['sm', 'md', 'lg'];
 
 export default function Button({

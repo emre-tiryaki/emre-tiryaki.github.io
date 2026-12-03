@@ -31,14 +31,14 @@ There is no test suite. `main` is protected: every change goes through a PR, and
 - `vite-plugin-json-dump.js` (build only) emits every `src/data/*.json` to `dist/json/<file>.json` plus an aggregated `dist/json/all.json`.
 - The `/json?token=...` route (`JsonEndpointPage`) bundles the data client-side, gated by `siteConfig.jsonEndpointToken`. It is excluded from visitor tracking.
 
-**Theme tokens.** `src/theme/theme.js` is the single source of truth for colors, glows, and per-type configs (`THEME_COLORS`, `PROJECT_CATEGORY_CONFIG`, `getExperienceTypeConfig`). Components should import from `src/theme` rather than hardcode `rgba`/hex. `src/index.css`'s `@theme {}` block mirrors a subset for Tailwind utilities; when changing a value in `theme.js`, update the mirror too.
+**Theme tokens.** `src/theme/theme.js` is the single source of truth for colors, glows, and per-type configs (`THEME_COLORS`, `PROJECT_CATEGORY_CONFIG`, `getExperienceTypeConfig`). Components should import from `src/theme` rather than hardcode `rgba`/hex. `src/index.css`'s `@theme {}` block holds only font variables (no colour tokens), so colours are changed in `theme.js` alone.
 
 **Asset registry.** `src/lib/media.js` centralizes asset URLs (`new URL(..., import.meta.url)` / `import.meta.glob`) and the Devicon CDN base. Data files refer to icons by key: `custom:*` keys in skills/education JSON map to local assets here, other keys fall back to `${DEVICON_BASE}${icon}.svg`. Certification logos resolve via `authorityKey`. Register new local icons/logos in this file instead of importing them in components.
 
 **External services (client-side).**
 - `VisitorTracker` POSTs once per session (prod only) to a Cloudflare Worker (`portfolio-visitor-notifier...workers.dev`); disabled when `localStorage['portfolio-notifications-disabled'] === '1'`.
 - `GitHubActivity` queries the GitHub GraphQL API with `VITE_GITHUB_TOKEN`, caches daily in localStorage, and shows a fallback with no API call when the token is missing.
-- `src/lib/translate.js` provides keyless TR↔EN auto-translation (Google Translate client endpoint, MyMemory fallback).
+- `src/lib/commentTranslate.js` translates guestbook comments into the site language (source auto-detected; keyless Google Translate `gtx` endpoint with MyMemory fallback). One request per comment, a few in parallel; results are cached in `localStorage['guestbook-translations']` keyed `id|targetLang` (capped at 300 entries).
 
 **Guestbook (`/guestbook`, Firebase Firestore).** Visitors post comments that stay hidden until the owner sets `approved=true` in the Firebase Console. `src/lib/firebase.js` initializes Firestore (`db = null` when env is missing); `src/lib/guestbook.js` holds reads/writes, avatar resizing (canvas → 96px WebP data URL) and the localStorage "pending" list (`guestbook-my-comments`). Optional emails go to the write-only `guestbookPrivate` collection. Security lives in `firestore.rules` + `firestore.indexes.json` (deploy manually: `npx firebase-tools deploy --only firestore`; nothing deploys them automatically). The Firebase SDK loads only with the guestbook page chunk (excluded from idle prefetch in `App.jsx`). Fallback avatars: `src/assets/comment_pfps/`, exposed as `COMMENT_FALLBACK_AVATARS` in `media.js`. Toggle with `siteConfig.showGuestbook`.
 

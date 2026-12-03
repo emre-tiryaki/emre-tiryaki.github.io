@@ -2,6 +2,8 @@
  * Rotating 3D Cube ASCII Animation with Multi-Color Holographic Edges
  */
 
+import { gridToHtml } from './render';
+
 const W = 60;
 const H = 22;
 
@@ -143,27 +145,7 @@ export function createRotatingCube(preElement, themeId = 'cyber') {
     });
 
     // Render HTML with colored spans
-    let html = '';
-    for (let y = 0; y < H; y++) {
-      let curColor = null;
-      let curText = '';
-      for (let x = 0; x < W; x++) {
-        const cell = grid[y][x];
-        if (cell.color !== curColor) {
-          if (curText) {
-            html += curColor ? `<span style="color:${curColor}">${curText}</span>` : curText;
-            curText = '';
-          }
-          curColor = cell.color;
-        }
-        curText += cell.ch;
-      }
-      if (curText) {
-        html += curColor ? `<span style="color:${curColor}">${curText}</span>` : curText;
-      }
-      html += '\n';
-    }
-    preElement.innerHTML = html;
+    preElement.innerHTML = gridToHtml(grid);
 
     rx += 0.025;
     ry += 0.04;

@@ -2,6 +2,8 @@
  * ASCII Fireworks Animation with Vibrant Multi-Color Explosion Palettes
  */
 
+import { gridToHtml } from './render';
+
 const SPARK = '.*#+';
 
 const FIREWORKS_PALETTES = {
@@ -101,27 +103,7 @@ export function createFireworks(preElement, themeId = 'fire') {
       if (p.life <= 0) particles.splice(i, 1);
     }
 
-    let html = '';
-    for (let r = 0; r < ROWS; r++) {
-      let curColor = null;
-      let curText = '';
-      for (let c = 0; c < COLS; c++) {
-        const cell = grid[r][c];
-        if (cell.color !== curColor) {
-          if (curText) {
-            html += curColor ? `<span style="color:${curColor}">${curText}</span>` : curText;
-            curText = '';
-          }
-          curColor = cell.color;
-        }
-        curText += cell.ch;
-      }
-      if (curText) {
-        html += curColor ? `<span style="color:${curColor}">${curText}</span>` : curText;
-      }
-      html += '\n';
-    }
-    preElement.innerHTML = html;
+    preElement.innerHTML = gridToHtml(grid);
 
     animFrameId = requestAnimationFrame(frame);
   }

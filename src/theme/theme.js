@@ -8,11 +8,9 @@ import { FiBriefcase, FiZap, FiAward } from 'react-icons/fi';
  * declared here exactly once. Components MUST import from this file
  * instead of hardcoding raw `rgba(...)` / hex values.
  *
- * Keeping CSS in sync: `src/index.css` `@theme {}` block duplicates a
- * small subset of these tokens for Tailwind utility classes. When you
- * change a value here, mirror it in `src/index.css` (the block carries a
- * "mirror of src/theme/theme.js" comment). The two are intentionally
- * kept identical — this file is the authoritative source.
+ * Keeping CSS in sync: `src/index.css` `@theme {}` no longer mirrors any
+ * colour tokens (only font variables live there), so this file is the only
+ * place to change a colour.
  * ─────────────────────────────────────────────────────────────
  */
 
@@ -281,42 +279,4 @@ export const PROJECT_CATEGORY_CONFIG = {
     borderInactive: 'rgba(16, 185, 129, 0.22)',
     glow: 'rgba(16, 185, 129, 0.25)',
   },
-};
-
-/**
- * Filter Columns Styles (Tags Violet vs Tech Orange)
- */
-export const FILTER_THEME_CONFIG = {
-  tags: {
-    headerColor: '#c4b5fd',
-    iconColor: '#a78bfa',
-    textActive: '#e9d5ff',
-    textInactive: '#a1a1aa',
-    bgActive: 'rgba(139, 92, 246, 0.16)',
-    bgInactive: 'rgba(255, 255, 255, 0.025)',
-    borderActive: 'rgba(167, 139, 250, 0.55)',
-    borderInactive: 'rgba(255, 255, 255, 0.07)',
-    glow: 'rgba(139, 92, 246, 0.2)',
-    scrollbarColor: 'rgba(139, 92, 246, 0.35)',
-  },
-  tech: {
-    headerColor: '#fed7aa',
-    iconColor: '#fb923c',
-    textActive: '#fdba74',
-    textInactive: '#a1a1aa',
-    bgActive: 'rgba(249, 115, 22, 0.16)',
-    bgInactive: 'rgba(255, 255, 255, 0.025)',
-    borderActive: 'rgba(249, 115, 22, 0.55)',
-    borderInactive: 'rgba(255, 255, 255, 0.07)',
-    glow: 'rgba(249, 115, 22, 0.2)',
-    scrollbarColor: 'rgba(249, 115, 22, 0.35)',
-  },
-};
-
-export default {
-  THEME_COLORS,
-  EXPERIENCE_TYPE_CONFIG,
-  getExperienceTypeConfig,
-  PROJECT_CATEGORY_CONFIG,
-  FILTER_THEME_CONFIG,
 };

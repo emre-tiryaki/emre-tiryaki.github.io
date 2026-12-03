@@ -130,7 +130,7 @@ const FormField = forwardRef(function FormField(
 export default FormField;
 
 // Hover'da açılan "?" yardım baloncuğu.
-export function HelpTooltip({ text }) {
+function HelpTooltip({ text }) {
   return (
     <span className="help-tip" tabIndex={0} aria-label={text}>
       ?

@@ -109,8 +109,8 @@ function AppContent() {
     startBackgroundPreload(location.pathname);
     // Tarayıcı boştayken diğer sayfaların kodunu önceden indir (gezinme anında gecikme olmasın)
     const prefetch = () => {
-      const { workWithMe, json, guestbook, admin, ...pages } = pageLoaders; // eslint-disable-line no-unused-vars
-      Object.values(pages).forEach((load) => load().catch(() => {}));
+      const { about, skills, education, experience, projects, certifications } = pageLoaders;
+      [about, skills, education, experience, projects, certifications].forEach((load) => load().catch(() => {}));
     };
     const id = typeof requestIdleCallback === 'function'
       ? requestIdleCallback(prefetch, { timeout: 4000 })

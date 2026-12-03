@@ -19,17 +19,16 @@
 import { FiCode, FiLayers, FiCpu, FiGlobe, FiBookOpen, FiTerminal, FiDatabase } from 'react-icons/fi';
 
 // Devicon CDN base — shared by SkillGroup and SkillCard.
-export const DEVICON_BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/';
+const DEVICON_BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/';
 
 // ── Certification authority logos (keyed by cert.authorityKey) ──
 const anthropicLogo = new URL('../assets/certification_icons/antrophic_certification_logo.jpeg', import.meta.url).href;
 const inonuLogo = new URL('../assets/education/inonu_university_logo.png', import.meta.url).href;
-const tuaLogo = new URL('../assets/education/inonu_university_logo.png', import.meta.url).href; // TÜBİTAK/UA fallback (no dedicated asset yet)
 
 export const AUTHORITY_LOGOS = {
   anthropic: anthropicLogo,
   inonu: inonuLogo,
-  tua: tuaLogo,
+  tua: inonuLogo, // TÜBİTAK/UA fallback (no dedicated asset yet)
 };
 
 // ── Education course-category icons (keyed by education courseCategories `icon` string) ──
@@ -119,7 +118,7 @@ export const AGENT_ICONS = Object.entries(agentIconModules)
   .map(([, url]) => url);
 
 // ── Certificate documents (keyed by the `document` field in certifications/experience JSON) ──
-export const CERT_DOCUMENTS = {
+const CERT_DOCUMENTS = {
   'nasa-space-apps': new URL('../assets/NASA Space Apps Challenge.pdf', import.meta.url).href,
 };
 
@@ -162,21 +161,3 @@ const commentAvatarModules = import.meta.glob('../assets/comment_pfps/*.{jpg,jpe
 
 /** Klasöre dosya ekleyip silerek değiştirilir. */
 export const COMMENT_FALLBACK_AVATARS = Object.values(commentAvatarModules);
-
-export default {
-  DEVICON_BASE,
-  COMMENT_FALLBACK_AVATARS,
-  PORTRAIT_PHOTO,
-  PERSONAL_PHOTOS,
-  AUTHORITY_LOGOS,
-  CERT_DOCUMENTS,
-  EDUCATION_LOGOS,
-  CATEGORY_ICONS,
-  SKILL_CUSTOM_ICONS,
-  AGENT_ICONS,
-  getAuthorityLogo,
-  getCertDocument,
-  getEducationLogo,
-  getCategoryIconSrc,
-  getSkillIconSrc,
-};

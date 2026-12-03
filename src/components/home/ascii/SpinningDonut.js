@@ -2,6 +2,8 @@
  * Spinning Donut ASCII Animation with Dynamic Multi-Color 3D Shading
  */
 
+import { gridToHtml } from './render';
+
 const W = 70;
 const H = 24;
 const CHARS = '.,-~:;=!*#$@';
@@ -87,27 +89,7 @@ export function createSpinningDonut(preElement, themeId = 'cyberpunk') {
       }
     }
 
-    let html = '';
-    for (let y = 0; y < H; y++) {
-      let curColor = null;
-      let curText = '';
-      for (let x = 0; x < W; x++) {
-        const cell = output[y][x];
-        if (cell.color !== curColor) {
-          if (curText) {
-            html += curColor ? `<span style="color:${curColor}">${curText}</span>` : curText;
-            curText = '';
-          }
-          curColor = cell.color;
-        }
-        curText += cell.ch;
-      }
-      if (curText) {
-        html += curColor ? `<span style="color:${curColor}">${curText}</span>` : curText;
-      }
-      html += '\n';
-    }
-    preElement.innerHTML = html;
+    preElement.innerHTML = gridToHtml(output);
 
     A += 0.07;
     B += 0.03;

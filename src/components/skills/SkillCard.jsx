@@ -2,23 +2,28 @@ import { useState, useRef, useLayoutEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from '../../hooks/translation';
 import { useTapTooltip } from '../../hooks/useTapTooltip';
-import { SKILL_CUSTOM_ICONS, AGENT_ICONS, getSkillIconSrc } from '../../lib/media';
+import { AGENT_ICONS, getSkillIconSrc } from '../../lib/media';
+import { THEME_COLORS } from '../../theme';
 
-const ollamaIcon = SKILL_CUSTOM_ICONS['custom:ollama'];
-const tokioIcon = SKILL_CUSTOM_ICONS['custom:tokio'];
-const websocketIcon = SKILL_CUSTOM_ICONS['custom:websocket'];
+const { accent, surface } = THEME_COLORS;
+
+// Gizli/özel ikonlar: lazy yükleme ve onError uygulanmaz
+const PLAIN_CUSTOM_ICONS = new Set(['custom:ollama', 'custom:tokio', 'custom:websocket']);
+const AGENT_ICON_KEYS = ['custom:hermes', 'custom:agent', 'custom:ai-agents'];
 
 function SkillIcon({ icon, name, activeAgentIcon }) {
-  if (icon === 'custom:ollama') {
-    return <img src={ollamaIcon} alt={name} width={40} height={40} style={{ objectFit: 'contain', borderRadius: '0.375rem' }} />;
+  if (PLAIN_CUSTOM_ICONS.has(icon)) {
+    return (
+      <img
+        src={getSkillIconSrc(icon)}
+        alt={name}
+        width={40}
+        height={40}
+        style={icon === 'custom:ollama' ? { objectFit: 'contain', borderRadius: '0.375rem' } : { objectFit: 'contain' }}
+      />
+    );
   }
-  if (icon === 'custom:tokio') {
-    return <img src={tokioIcon} alt={name} width={40} height={40} style={{ objectFit: 'contain' }} />;
-  }
-  if (icon === 'custom:websocket') {
-    return <img src={websocketIcon} alt={name} width={40} height={40} style={{ objectFit: 'contain' }} />;
-  }
-  if (icon === 'custom:hermes' || icon === 'custom:agent' || icon === 'custom:ai-agents') {
+  if (AGENT_ICON_KEYS.includes(icon)) {
     const currentSrc = activeAgentIcon || (AGENT_ICONS.length > 0 ? AGENT_ICONS[0] : null);
     if (currentSrc) {
       return (
@@ -50,8 +55,8 @@ function SkillIcon({ icon, name, activeAgentIcon }) {
     <div style={{
       width: 40, height: 40, borderRadius: '0.5rem',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      fontWeight: 700, fontSize: '1rem', color: '#f97316',
-      background: 'rgba(249,115,22,0.12)', border: '1px solid rgba(249,115,22,0.2)',
+      fontWeight: 700, fontSize: '1rem', color: accent.primary,
+      background: accent.a12, border: `1px solid ${accent.a20}`,
     }}>
       {name.charAt(0).toUpperCase()}
     </div>
@@ -85,8 +90,8 @@ export function TooltipPortal({ anchorRef, name, text }) {
   }, [anchorRef]);
 
   const arrowStyle = pos.showBelow
-    ? { borderLeft: '5px solid transparent', borderRight: '5px solid transparent', borderBottom: '5px solid rgba(249,115,22,0.5)', bottom: '100%', marginBottom: 0 }
-    : { borderLeft: '5px solid transparent', borderRight: '5px solid transparent', borderTop:  '5px solid rgba(249,115,22,0.5)', top: '100%' };
+    ? { borderLeft: '5px solid transparent', borderRight: '5px solid transparent', borderBottom: `5px solid ${accent.a50}`, bottom: '100%', marginBottom: 0 }
+    : { borderLeft: '5px solid transparent', borderRight: '5px solid transparent', borderTop:  `5px solid ${accent.a50}`, top: '100%' };
 
   return createPortal(
     <div
@@ -109,10 +114,10 @@ export function TooltipPortal({ anchorRef, name, text }) {
         color: '#e2e8f0',
         lineHeight: 1.5,
         background: 'rgba(12,12,12,0.98)',
-        border: '1px solid rgba(249,115,22,0.5)',
-        boxShadow: '0 8px 32px rgba(0,0,0,0.7), 0 0 0 1px rgba(249,115,22,0.1)',
+        border: `1px solid ${accent.a50}`,
+        boxShadow: `0 8px 32px ${surface.black70}, 0 0 0 1px ${accent.bgSubtle}`,
       }}>
-        <div style={{ fontWeight: 700, color: '#fb923c', marginBottom: '0.3rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+        <div style={{ fontWeight: 700, color: accent.light, marginBottom: '0.3rem', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
           💬 <span>{name}</span>
         </div>
         {text}
@@ -137,7 +142,7 @@ export default function SkillCard({ name, icon, comment }) {
   const { tData } = useTranslation();
   const commentText = comment ? tData(comment) : null;
 
-  const isAgent = icon === 'custom:hermes' || icon === 'custom:agent' || icon === 'custom:ai-agents' || name === 'AI Agents';
+  const isAgent = AGENT_ICON_KEYS.includes(icon) || name === 'AI Agents';
 
   const randomizeAgentIcon = () => {
     if (isAgent) {
@@ -165,8 +170,8 @@ export default function SkillCard({ name, icon, comment }) {
         cursor: commentText ? 'pointer' : 'default',
         userSelect: 'none',
         minWidth: 0,
-        background: 'rgba(255,255,255,0.03)',
-        border: '1px solid rgba(255,255,255,0.06)',
+        background: surface.white03,
+        border: `1px solid ${surface.white06}`,
         transition: 'all 0.18s ease',
       }}
       {...(commentText ? {
@@ -181,12 +186,12 @@ export default function SkillCard({ name, icon, comment }) {
         e.currentTarget.style.borderColor = 'rgba(249,115,22,0.55)';
         e.currentTarget.style.background   = 'rgba(249,115,22,0.07)';
         e.currentTarget.style.transform    = 'scale(1.05) translateY(-2px)';
-        e.currentTarget.style.boxShadow    = '0 6px 20px rgba(249,115,22,0.15)';
+        e.currentTarget.style.boxShadow    = `0 6px 20px ${accent.a15}`;
       }}
       onMouseLeave={e => {
         randomizeAgentIcon();
-        e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)';
-        e.currentTarget.style.background   = 'rgba(255,255,255,0.03)';
+        e.currentTarget.style.borderColor = surface.white06;
+        e.currentTarget.style.background   = surface.white03;
         e.currentTarget.style.transform    = '';
         e.currentTarget.style.boxShadow    = '';
       }}

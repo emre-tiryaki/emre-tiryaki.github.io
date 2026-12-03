@@ -4,6 +4,9 @@ import { useTranslation } from '../../hooks/translation';
 import { useTapTooltip } from '../../hooks/useTapTooltip';
 import { getCategoryIconSrc } from '../../lib/media';
 import { getInnerColumns } from '../../lib/skillsLayout';
+import { THEME_COLORS } from '../../theme';
+
+const { accent, surface } = THEME_COLORS;
 
 export default function SkillGroup({ category, categoryIcon, categoryComment, comment, items, columns }) {
   const { tData } = useTranslation();
@@ -16,21 +19,21 @@ export default function SkillGroup({ category, categoryIcon, categoryComment, co
   return (
     <div
       style={{
-        background: 'rgba(255,255,255,0.035)',
-        border: '1px solid rgba(255,255,255,0.08)',
+        background: surface.white035,
+        border: `1px solid ${surface.white08}`,
         borderRadius: '1rem',
         padding: '1rem',                               /* skillsLayout.GROUP_PADDING ile aynı olmalı */
         transition: 'border-color 0.25s',
       }}
-      onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(249,115,22,0.4)'}
-      onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'}
+      onMouseEnter={e => e.currentTarget.style.borderColor = accent.a40}
+      onMouseLeave={e => e.currentTarget.style.borderColor = surface.white08}
     >
       {/* Category header */}
       <div style={{
         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem',
         paddingBottom: '1rem',
         marginBottom: '1rem',
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
+        borderBottom: `1px solid ${surface.white06}`,
         userSelect: 'none',
         cursor: 'default',
       }}>
