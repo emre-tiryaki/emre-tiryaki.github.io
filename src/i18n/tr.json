@@ -1,6 +1,5 @@
 {
   "common": {
-    "verifiedAccount": "Doğrulanmış Hesap",
     "close": "Kapat",
     "maximize": "Tam Ekran",
     "minimize": "Küçült",
@@ -31,11 +30,9 @@
     "cvTitle": "CV",
     "workWithMeTitle": "Benimle Çalışın!",
     "workWithMeSub": "Yazılım Hizmetleri",
-    "viewCv": "CV Görüntüle",
     "downloadCv": "İndir",
     "cvViewerTitle": "CV Belge Görüntüleyici",
     "contactTitle": "İletişim",
-    "email": "tiryakiemre18@gmail.com",
     "languages": "Diller",
     "noPhotos": "Fotoğraf bulunamadı",
     "photoAlt": "Emre Tiryaki — Fotoğraf {n}",
@@ -44,18 +41,12 @@
     "carouselPhotoN": "Fotoğraf {n}",
     "githubActivity": "GitHub Aktivitesi",
     "githubError": "Burada GitHub commit geçmişim vardı ama şu an bir hata oluştu.",
-    "githubEmpty": "Son 30 günde commit bulunamadı.",
-    "githubLoading": "Commitler yükleniyor...",
     "githubNoContributions": "Katkı yok",
     "githubContributionSingle": "{n} katkı",
     "githubContributionMultiple": "{n} katkı",
     "githubContributionsYear": "katkı – son 1 yıl",
     "githubLess": "Az",
-    "githubMore": "Çok",
-    "languageNames": {
-      "Türkçe": "Türkçe",
-      "İngilizce": "İngilizce"
-    }
+    "githubMore": "Çok"
   },
   "skills": {
     "title": "Yetenekler",
@@ -64,20 +55,11 @@
   "education": {
     "title": "Eğitim",
     "subtitle": "Akademik geçmişim",
-    "gpa": "GPA",
-    "degree": "Derece",
-    "field": "Bölüm"
+    "gpa": "GPA"
   },
   "experience": {
     "title": "Deneyim",
     "subtitle": "Profesyonel stajlar ve teknik etkinlikler",
-    "hireMeTitle": "Sıradaki deneyimim siz olabilirsiniz",
-    "hireMeTitle2": "Bu alanda sizde bulunabilirsiniz",
-    "hireMeTitle3": "Beni işe mi almak istiyorsunuz?",
-    "hireMeSub": "Bana ulaşın",
-    "hireMeSub2": "Beni işe alın",
-    "hireMeSub3": "İletişime geçin",
-    "hireMeSub4": "Konuşalım",
     "ongoing": "Devam ediyor",
     "filter": "Filtrele",
     "portfolioLink": "Portfolyo / Web Sitesi",
@@ -97,10 +79,7 @@
       "projectsTitle": "Geliştirilen Projeler",
       "teamName": "Takım",
       "teamTitle": "Takım Arkadaşlarım",
-      "galleryTitle": "Fotoğraflar & Anlar",
-      "highlightsTitle": "Öne Çıkanlar & Kazanımlar",
-      "selectPrompt": "Detayları görüntülemek için sol taraftan bir deneyim seçin.",
-      "noProjects": "Bu deneyime bağlı kayıtlı proje bulunmuyor."
+      "galleryTitle": "Fotoğraflar & Anlar"
     }
   },
   "projects": {
@@ -110,30 +89,11 @@
     "liveDemo": "Canlı Demo",
     "private": "Kaynak kodlar gizlidir",
     "privateRepo": "Kaynak kodlar gizlidir",
-    "techStack": "Teknoloji Yığını",
-    "tags": "Etiketler",
-    "prev": "Önceki",
-    "next": "Sonraki",
-    "filterAll": "Tümü",
     "contributionCount": "{count} katkı",
     "noResults": "Seçilen kriterlerle eşleşen proje bulunamadı.",
-    "filterLabel": "Teknoloji Filtrele",
     "filterSelected": "{n} teknoloji seçili",
-    "filterTitle": "Teknoloji Filtrele",
-    "filterTagsLabel": "Etiket Filtrele",
-    "filterTagsSelected": "{n} etiket seçili",
-    "filterTagsTitle": "Etiket Filtrele",
-    "filterTechLabel": "Teknoloji Filtrele",
-    "filterTechSelected": "{n} teknoloji seçili",
-    "filterTechTitle": "Teknoloji Filtrele",
-    "filterClear": "Temizle",
-    "enlargeImage": "Resmi büyüt",
-    "projectN": "Proje {n}",
     "hackathonBadge": "Hackathon Projesi",
     "hackathonNotice": "Bu proje, kısıtlı süre ve şartlar altında bir hackathon etkinliği kapsamında geliştirilmiş konsept/prototip bir çalışmadır.",
-    "filterHackathon": "Hackathon Projeleri",
-    "filterPersonal": "Kişisel Projeler",
-    "categoryTitle": "Kategori",
     "selectPrompt": "Detayları görüntülemek için sol taraftan bir proje seçin.",
     "filter": "Filtrele",
     "categories": {
@@ -163,7 +123,6 @@
     "subtitle": "Bir not bırak, selam ver.",
     "open": "Yorum bırak",
     "detailTitle": "Yorum",
-    "linksTitle": "Bağlantılar",
     "experienceTitle": "Birlikte çalıştık",
     "viewExperience": "Ortak deneyimimizi gör",
     "commentsTitle": "Yorumlar",
@@ -199,8 +158,6 @@
       "avatarRandomHint": "Avatar seç (boşsa rastgele atanır)",
       "avatarRandom": "Rastgele avatar",
       "avatarN": "Avatar {n}",
-      "photoChange": "Fotoğrafı değiştir",
-      "photoRemove": "Kaldır",
       "photoPreview": "Seçilen fotoğraf önizlemesi",
       "photoHelp": "Rastgele bırakırsan günlük bir avatar atanır. Kendi fotoğrafını yükleyip yuvarlak kırpabilirsin.",
       "submit": "Gönder",
@@ -288,9 +245,6 @@
     "teammate": "Takım arkadaşı",
     "teammateNone": "Rozet yok",
     "teammateSuggest": "Takım arkadaşı olabilir: {name}",
-    "teammateBadge": "Rozet",
-    "links": "Bağlantılar",
-    "publicEmail": "Herkese açık e-posta",
-    "badgeError": "Rozet kaydedilemedi."
+    "teammateBadge": "Rozet"
   }
 }
