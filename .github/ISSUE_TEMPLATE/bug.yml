@@ -1,0 +1,38 @@
+name: Bug report
+description: Something on the site is broken or behaves unexpectedly
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: Expected vs. actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open /projects\n2. ..."
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page / URL
+      placeholder: /guestbook
+  - type: dropdown
+    id: lang
+    attributes:
+      label: Language
+      options: [TR, EN, Both]
+  - type: input
+    id: env
+    attributes:
+      label: Browser / device
+      placeholder: Firefox 130, Android 15
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional info
+      description: Console errors, screenshots, etc.
