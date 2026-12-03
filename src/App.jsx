@@ -6,6 +6,7 @@ import VisitorTracker from "./components/layout/VisitorTracker";
 import PageTransition from './components/layout/PageTransition';
 import HomePage from './pages/HomePage';
 import siteConfig from './data/siteConfig.json';
+import { useTranslation } from './hooks/translation';
 
 // Sayfalar ve ağır bileşenler (three.js, framer-motion sayfaları) ilk pakette değil, ihtiyaç anında yüklenir
 const pageLoaders = {
@@ -34,8 +35,20 @@ const StarfieldBackground = lazy(() => import('./components/layout/StarfieldBack
 
 import { startBackgroundPreload, boostRoute } from './lib/preload';
 
+const DEFAULT_TITLE = document.title;
+// Paths whose tab title uses the matching navbar label (nav.<key>)
+const TITLED_PAGES = ['about', 'skills', 'education', 'experience', 'projects', 'certifications', 'guestbook'];
+
 function AnimatedRoutes() {
   const location = useLocation();
+  const { t } = useTranslation();
+
+  useEffect(() => {
+    const key = location.pathname.replace(/^\/|\/$/g, '');
+    if (key === '') document.title = `Emre Tiryaki — ${t('home.role')}`;
+    else document.title = TITLED_PAGES.includes(key) ? `${t(`nav.${key}`)} — Emre Tiryaki` : DEFAULT_TITLE;
+  }, [location.pathname, t]);
+
   return (
     <AnimatePresence mode="wait">
       <Suspense fallback={null}>
@@ -88,7 +101,7 @@ function MainLayout() {
 
 function AppContent() {
   const location = useLocation();
-  const isWorkWithMe = location.pathname === '/work-with-me';
+  const isWorkWithMe = location.pathname.replace(/\/$/, '') === '/work-with-me';
 
   // Görselleri ve GitHub verisini arka planda, öncelik sırasıyla ön yükle
   useEffect(() => {
