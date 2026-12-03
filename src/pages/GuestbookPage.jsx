@@ -54,29 +54,28 @@ export default function GuestbookPage() {
     [],
   );
 
-  const load = useCallback(async ({ force = false } = {}) => {
+  // Durum sıfırlama (yükleniyor/hata) çağıranda yapılır; state yalnızca promise geri çağrılarında yazılır
+  const load = useCallback(({ force = false } = {}) => {
     const silent = !force && session !== null; // önbellekten gösteriliyor: durum mesajı yok
-    if (!silent) setLoading(true);
-    setError(false);
-    try {
-      // Bekleyen yorumlar her girişte sunucuyla karşılaştırılır; onaylı liste 2 saatlik önbellekten gelir.
-      // Kullanıcının bir yorumu yeni onaylandıysa önbellek atlanır ki yorum hemen listede görünsün.
-      const { pending: mine, approvedCount } = await checkMine();
-      const approved = await fetchApproved(20, { force: force || approvedCount > 0 });
-      // Önceden gösterilen yorumlar konumunu korur; yalnızca yeniler yerleştirilip canlandırılır
-      const prev = new Map([...(session?.pending ?? []), ...(session?.comments ?? [])].map((c) => [c.id, c]));
-      const keep = (c) => {
-        const old = prev.get(c.id);
-        return old ? still({ ...c, fallbackAvatar: old.fallbackAvatar, layout: old.layout }) : decorate(c);
-      };
-      setPending(mine.map(keep));
-      setComments(approved.map(keep));
-    } catch (err) {
-      console.error('guestbook load failed:', err?.code || err);
-      if (!silent) setError(true);
-    } finally {
-      setLoading(false);
-    }
+    // Bekleyen yorumlar her girişte sunucuyla karşılaştırılır; onaylı liste 2 saatlik önbellekten gelir.
+    // Kullanıcının bir yorumu yeni onaylandıysa önbellek atlanır ki yorum hemen listede görünsün.
+    return checkMine()
+      .then(async ({ pending: mine, approvedCount }) => {
+        const approved = await fetchApproved(20, { force: force || approvedCount > 0 });
+        // Önceden gösterilen yorumlar konumunu korur; yalnızca yeniler yerleştirilip canlandırılır
+        const prev = new Map([...(session?.pending ?? []), ...(session?.comments ?? [])].map((c) => [c.id, c]));
+        const keep = (c) => {
+          const old = prev.get(c.id);
+          return old ? still({ ...c, fallbackAvatar: old.fallbackAvatar, layout: old.layout }) : decorate(c);
+        };
+        setPending(mine.map(keep));
+        setComments(approved.map(keep));
+      })
+      .catch((err) => {
+        console.error('guestbook load failed:', err?.code || err);
+        if (!silent) setError(true);
+      })
+      .finally(() => setLoading(false));
   }, [decorate]);
 
   useEffect(() => {
@@ -142,7 +141,11 @@ export default function GuestbookPage() {
           comments={shownComments}
           loading={loading}
           error={error}
-          onRetry={() => load({ force: true })}
+          onRetry={() => {
+            setLoading(true);
+            setError(false);
+            load({ force: true });
+          }}
           onCompose={() => setComposing(true)}
           onOpen={(c) => setOpened(c.id)}
           translate={{ on: translateOn, busy: translating, onToggle: toggleTranslate }}

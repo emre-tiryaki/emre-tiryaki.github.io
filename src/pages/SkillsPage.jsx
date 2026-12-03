@@ -1,4 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import PageLayout from '../components/layout/PageLayout';
 import SkillGroup from '../components/skills/SkillGroup';
 import skillsData from '../data/skills.json';
@@ -18,8 +19,7 @@ export default function SkillsPage() {
   // Kaydırma alanının (dolgu hariç) ölçüleri
   const [size, setSize] = useState({ w: 0, h: 0 });
   // DOM'dan ölçülmüş grup yükseklikleri: `${id}|${genişlik}|${dil}` → px
-  const measuredRef = useRef(new Map());
-  const [measureVersion, setMeasureVersion] = useState(0);
+  const [heights, setHeights] = useState(() => new Map());
   const groupRefs = useRef(new Map());
 
   useLayoutEffect(() => {
@@ -42,34 +42,35 @@ export default function SkillsPage() {
   // Dil değişince başlıklar farklı uzunlukta olur → ölçümler geçersiz
   const measured = useMemo(() => {
     const map = new Map();
-    for (const [key, value] of measuredRef.current) {
+    for (const [key, value] of heights) {
       if (key.endsWith(`|${lang}`)) map.set(key.slice(0, -(lang.length + 1)), value);
     }
     return map;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang, measureVersion]);
+  }, [heights, lang]);
 
   const layout = useMemo(
     () => computeSkillsLayout(skillsData, Math.floor(size.w), size.h, viewportW, measured),
     [size.w, size.h, viewportW, measured],
   );
 
-  // Yerleşim sonrası gerçek yükseklikleri ölç; tahminden farklıysa yeniden yerleştir
+  // Yerleşim sonrası gerçek yükseklikleri ölç; tahminden farklıysa yeniden yerleştir.
+  // ResizeObserver ilk gözlemi boyamadan önce bildirir; flushSync düzeltmeyi aynı karede uygular.
   useLayoutEffect(() => {
-    if (!layout) return;
-    let changed = false;
-    for (const item of layout.items) {
-      const node = groupRefs.current.get(item.id);
-      if (!node) continue;
-      const height = node.offsetHeight;
-      const key = `${item.id}|${Math.round(item.width)}|${lang}`;
-      if (measuredRef.current.get(key) !== height) {
-        measuredRef.current.set(key, height);
-        changed = true;
+    if (!layout) return undefined;
+    const ro = new ResizeObserver((entries) => flushSync(() => setHeights((prev) => {
+      let next = prev;
+      for (const { target } of entries) {
+        const { measureKey } = target.dataset;
+        if (prev.get(measureKey) !== target.offsetHeight) {
+          if (next === prev) next = new Map(prev);
+          next.set(measureKey, target.offsetHeight);
+        }
       }
-    }
-    if (changed) setMeasureVersion((v) => v + 1);
-  }, [layout, lang]);
+      return next; // değişiklik yoksa aynı Map → yeniden çizim yok
+    })));
+    for (const node of groupRefs.current.values()) ro.observe(node);
+    return () => ro.disconnect();
+  }, [layout]);
 
   const byId = useMemo(() => new Map(skillsData.map((g) => [g.id, g])), []);
 
@@ -106,6 +107,7 @@ export default function SkillsPage() {
             {layout.items.map((item) => (
               <div
                 key={item.id}
+                data-measure-key={`${item.id}|${Math.round(item.width)}|${lang}`}
                 ref={(node) => {
                   if (node) groupRefs.current.set(item.id, node);
                   else groupRefs.current.delete(item.id);

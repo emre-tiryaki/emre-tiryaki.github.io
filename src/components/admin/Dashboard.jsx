@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FiInbox, FiLogOut } from 'react-icons/fi';
 import AdminCard from './AdminCard';
 import Modal from '../ui/Modal';
@@ -30,24 +30,36 @@ export default function Dashboard() {
   const [actionError, setActionError] = useState(false);
   const [busyId, setBusyId] = useState(null);
   const [toDelete, setToDelete] = useState(null);
+  const [reloadKey, setReloadKey] = useState(0);
   const approved = tab === 'approved';
 
-  const load = useCallback(async () => {
+  // Yükleniyor/hata durumu sekme değişiminde sıfırlanır (switchTab); eski sekmenin geç gelen yanıtı yok sayılır
+  useEffect(() => {
+    let current = true;
+    fetchByStatus(approved, 50)
+      .then((list) => current && setItems(list))
+      .catch((err) => {
+        console.error('admin load failed:', err?.code || err);
+        if (current) setError(true);
+      })
+      .finally(() => current && setLoading(false));
+    return () => {
+      current = false;
+    };
+  }, [approved, reloadKey]);
+
+  const reload = () => {
     setLoading(true);
     setError(false);
-    try {
-      setItems(await fetchByStatus(approved, 50));
-    } catch (err) {
-      console.error('admin load failed:', err?.code || err);
-      setError(true);
-    } finally {
-      setLoading(false);
-    }
-  }, [approved]);
+    setReloadKey((k) => k + 1);
+  };
 
-  useEffect(() => {
-    load();
-  }, [load]);
+  const switchTab = (key) => {
+    if (key === tab) return;
+    setTab(key);
+    setLoading(true);
+    setError(false);
+  };
 
   // İyimser güncelleme: kart hemen listeden düşer, hata olursa geri gelir
   const run = async (comment, action) => {
@@ -99,7 +111,7 @@ export default function Dashboard() {
                 type="button"
                 className="admin-tab"
                 aria-pressed={active}
-                onClick={() => setTab(key)}
+                onClick={() => switchTab(key)}
               >
                 {t(`admin.tabs.${key}`)}
                 {active && !loading && !error && <span className="admin-tab__count">{items.length}</span>}
@@ -124,7 +136,7 @@ export default function Dashboard() {
       ) : error ? (
         <div role="alert" style={{ ...notice(status.dangerSoft, status.dangerBg, status.dangerBorder), display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
           <span>{t('admin.loadError')}</span>
-          <Button size="sm" onClick={load}>{t('admin.retry')}</Button>
+          <Button size="sm" onClick={reload}>{t('admin.retry')}</Button>
         </div>
       ) : items.length === 0 ? (
         <div role="status" style={{ display: 'grid', justifyItems: 'center', gap: '0.6rem', padding: '3rem 1rem', color: text.muted, borderRadius: '1.1rem', border: `1px dashed ${card.border}` }}>
