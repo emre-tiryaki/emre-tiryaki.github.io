@@ -35,8 +35,8 @@ export default function ProjectsPage() {
   const [selectedId, setSelectedId] = useState(null);
   const [expandedIds, setExpandedIds] = useState(() => new Set());
 
-  const [listRef, listMaskStyle]     = useScrollMask('vertical', 24);
-  const [detailRef, detailMaskStyle] = useScrollMask('vertical', 28);
+  const listRef = useScrollMask('vertical', 24);
+  const detailRef = useScrollMask('vertical', 28);
 
   /* ── Filtered project list ── */
   const filtered = useMemo(() => {
@@ -162,7 +162,6 @@ export default function ProjectsPage() {
             flexDirection: 'column',
             gap: '1rem',
             userSelect: 'none',
-            ...listMaskStyle,
           }}
         >
           {projectList}
@@ -222,7 +221,6 @@ export default function ProjectsPage() {
               gap: '1rem',
               scrollbarWidth: 'thin',
               scrollbarColor: 'rgba(249, 115, 22, 0.3) transparent',
-              ...listMaskStyle,
             }}
           >
             {projectList}
@@ -245,7 +243,6 @@ export default function ProjectsPage() {
             boxSizing: 'border-box',
             scrollbarWidth: 'thin',
             scrollbarColor: 'rgba(249, 115, 22, 0.35) transparent',
-            ...detailMaskStyle,
           }}
         >
           <ProjectDetailView project={activeProject} />

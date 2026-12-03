@@ -15,7 +15,7 @@ const colorOf = (type) => EXPERIENCE_TYPE_CONFIG[type]?.dotColor || FALLBACK_COL
 /** Deneyim sayfasındaki zaman çizelgesinin yatay, kaydırılabilir hali (guestbook detay görünümü). */
 export default function ExperienceTimeline({ experiences = [] }) {
   const { t } = useTranslation();
-  const [scrollRef] = useScrollMask('horizontal', 24);
+  const scrollRef = useScrollMask('horizontal', 24);
   if (experiences.length === 0) return null;
 
   return (

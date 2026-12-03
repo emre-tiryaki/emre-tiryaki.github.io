@@ -61,7 +61,7 @@ function GroupHeader({ variant, certs }) {
 
 export default function CertificationsPage() {
   const { t } = useTranslation();
-  const [scrollRef, maskStyle] = useScrollMask('vertical', 24);
+  const scrollRef = useScrollMask('vertical', 24);
   const [activePdf, setActivePdf] = useState(null);
 
   const { multiGroups, compactGroups } = useMemo(() => {
@@ -100,7 +100,6 @@ export default function CertificationsPage() {
           paddingTop: '0.75rem',
           paddingBottom: '2.5rem',
           paddingRight: '0.35rem',
-          ...maskStyle,
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>

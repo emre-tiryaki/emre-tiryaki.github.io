@@ -599,7 +599,7 @@ function UsageBlock({ usage }) {
 export default function ProjectDetailView({ project }) {
   const { t, tData } = useTranslation();
   const [lightboxIndex, setLightboxIndex] = useState(null);
-  const [galleryScrollRef, galleryMaskStyle] = useScrollMask('horizontal', 24);
+  const galleryScrollRef = useScrollMask('horizontal', 24);
 
   // Reset lightbox when project changes (state adjusted during render, not in an effect)
   const [lastProjectId, setLastProjectId] = useState(project?.id);
@@ -1032,7 +1032,6 @@ export default function ProjectDetailView({ project }) {
                 paddingTop: '0.25rem',
                 scrollbarWidth: 'thin',
                 scrollbarColor: 'rgba(249, 115, 22, 0.35) transparent',
-                ...galleryMaskStyle,
               }}
             >
               {images.map((src, idx) => (

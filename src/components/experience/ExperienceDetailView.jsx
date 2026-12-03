@@ -907,7 +907,7 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
   const { t, lang, tData } = useTranslation();
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [certPdfModal, setCertPdfModal] = useState(null);
-  const [galleryScrollRef, galleryMaskStyle] = useScrollMask('horizontal', 24);
+  const galleryScrollRef = useScrollMask('horizontal', 24);
 
   const scrollGallery = (direction) => {
     if (galleryScrollRef.current) {
@@ -1437,7 +1437,6 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
                 paddingTop: '0.25rem',
                 scrollbarWidth: 'thin',
                 scrollbarColor: 'rgba(249, 115, 22, 0.35) transparent',
-                ...galleryMaskStyle,
               }}
             >
               {photos.map((src, index) => (

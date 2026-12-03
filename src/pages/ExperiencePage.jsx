@@ -35,8 +35,8 @@ export default function ExperiencePage() {
   const [searchParams] = useSearchParams();
   const [selectedId, setSelectedId] = useState(() => searchParams.get('exp'));
 
-  const [timelineRef, timelineMaskStyle] = useScrollMask('vertical', 24);
-  const [detailRef, detailMaskStyle] = useScrollMask('vertical', 28);
+  const timelineRef = useScrollMask('vertical', 24);
+  const detailRef = useScrollMask('vertical', 28);
 
   const sorted = useMemo(
     () => [...experienceData].sort((a, b) => getSortValue(b) - getSortValue(a)),
@@ -165,7 +165,6 @@ export default function ExperiencePage() {
             flexDirection: 'column',
             gap: '1rem',
             userSelect: 'none',
-            ...timelineMaskStyle,
           }}
         >
           {timelineItems}
@@ -224,7 +223,6 @@ export default function ExperiencePage() {
               position: 'relative',
               scrollbarWidth: 'thin',
               scrollbarColor: 'rgba(249, 115, 22, 0.3) transparent',
-              ...timelineMaskStyle,
             }}
           >
             {timelineItems}
@@ -244,7 +242,6 @@ export default function ExperiencePage() {
             paddingBottom: '2.5rem',
             scrollbarWidth: 'thin',
             scrollbarColor: 'rgba(249, 115, 22, 0.35) transparent',
-            ...detailMaskStyle,
           }}
         >
           <ExperienceDetailView
