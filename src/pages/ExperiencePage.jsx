@@ -14,31 +14,18 @@ import FilterChips from '../components/ui/FilterChips';
 import MobileSheet from '../components/ui/MobileSheet';
 import { useMediaQuery, MEDIA } from '../hooks/useMediaQuery';
 
-const MONTHS = {
-  ocak: 0, subat: 1, şubat: 1, mart: 2, nisan: 3, mayis: 4, mayıs: 4,
-  haziran: 5, temmuz: 6, agustos: 7, ağustos: 7, eylul: 8, eylül: 8,
-  ekim: 9, kasim: 10, kasım: 10, aralik: 11, aralık: 11,
-  january: 0, february: 1, march: 2, april: 3, may: 4, june: 5,
-  july: 6, august: 7, september: 8, october: 9, november: 10, december: 11,
-};
-
-function normalizeText(val) {
-  if (!val) return '';
-  return String(val).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
-}
-
+// Data dates are ISO 'YYYY-MM' / 'YYYY'; only the year is used for ordering (month ignored)
 function getSortValue(item) {
-  const raw = typeof item.startDate === 'object' ? item.startDate.tr : (item.startDate || item.date?.tr || item.date || '');
-  const n = normalizeText(raw);
-  const parts = n.split(/\s+/);
-  let year = null; let month = 0;
-  for (const p of parts) {
-    const num = parseInt(p, 10);
-    if (num > 1900 && num < 2100) year = num;
-    if (MONTHS[p] !== undefined) month = MONTHS[p];
-  }
-  return year ? year * 100 + month : 0;
+  const raw = item.startDate || item.date || '';
+  const year = parseInt(raw, 10);
+  return year > 1900 && year < 2100 ? year * 100 : 0;
 }
+
+const TYPE_DOT_COLOR = Object.fromEntries(
+  Object.entries(EXPERIENCE_TYPE_CONFIG).map(([type, cfg]) => [type, cfg.dotColor])
+);
+
+const availableTypes = ['all', ...Object.keys(EXPERIENCE_TYPE_CONFIG)];
 
 export default function ExperiencePage() {
   const { t } = useTranslation();
@@ -50,21 +37,6 @@ export default function ExperiencePage() {
 
   const [timelineRef, timelineMaskStyle] = useScrollMask('vertical', 24);
   const [detailRef, detailMaskStyle] = useScrollMask('vertical', 28);
-
-  const TYPE_DOT_COLOR = useMemo(
-    () => ({
-      internship: EXPERIENCE_TYPE_CONFIG.internship.dotColor,
-      hackathon: EXPERIENCE_TYPE_CONFIG.hackathon.dotColor,
-      competition: EXPERIENCE_TYPE_CONFIG.competition.dotColor,
-      work: EXPERIENCE_TYPE_CONFIG.work.dotColor,
-    }),
-    []
-  );
-
-  const availableTypes = useMemo(
-    () => ['all', 'internship', 'hackathon', 'competition', 'work'],
-    []
-  );
 
   const sorted = useMemo(
     () => [...experienceData].sort((a, b) => getSortValue(b) - getSortValue(a)),
