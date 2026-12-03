@@ -14,13 +14,6 @@ import FilterChips from '../components/ui/FilterChips';
 import MobileSheet from '../components/ui/MobileSheet';
 import { useMediaQuery, MEDIA } from '../hooks/useMediaQuery';
 
-// Data dates are ISO 'YYYY-MM' / 'YYYY'; only the year is used for ordering (month ignored)
-function getSortValue(item) {
-  const raw = item.startDate || item.date || '';
-  const year = parseInt(raw, 10);
-  return year > 1900 && year < 2100 ? year * 100 : 0;
-}
-
 const TYPE_DOT_COLOR = Object.fromEntries(
   Object.entries(EXPERIENCE_TYPE_CONFIG).map(([type, cfg]) => [type, cfg.dotColor])
 );
@@ -39,7 +32,7 @@ export default function ExperiencePage() {
   const detailRef = useScrollMask('vertical', 28);
 
   const sorted = useMemo(
-    () => [...experienceData].sort((a, b) => getSortValue(b) - getSortValue(a)),
+    () => [...experienceData].sort((a, b) => (b.startDate || b.date || '').localeCompare(a.startDate || a.date || '')),
     []
   );
 

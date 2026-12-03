@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FiAlertTriangle, FiGlobe, FiMessageSquare } from 'react-icons/fi';
 import { THEME_COLORS } from '../../theme';
 import { useTranslation } from '../../hooks/translation';
+import AsciiSpinner from '../ui/AsciiSpinner';
 import Button from '../ui/Button';
 import CommentTile from './CommentTile';
 import { packTiles } from '../../lib/guestbookLayout';
@@ -134,7 +135,12 @@ export default function CommentOrbit({ pending, comments, loading, error, onRetr
             padding: loading || error || showEmpty ? '0.4rem 0.75rem' : 0,
           }}
         >
-          {loading && t('guestbook.loading')}
+          {loading && (
+            <>
+              <AsciiSpinner style={{ fontSize: '1.4rem', lineHeight: 1, color: THEME_COLORS.accent.primary }} />
+              {t('guestbook.loading')}
+            </>
+          )}
           {error && (
             <>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>

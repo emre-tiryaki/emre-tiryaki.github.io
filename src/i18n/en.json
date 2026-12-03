@@ -45,6 +45,7 @@
     "githubContributionSingle": "{n} contribution",
     "githubContributionMultiple": "{n} contributions",
     "githubContributionsYear": "contributions in the last year",
+    "githubTooltipOn": " on ",
     "githubLess": "Less",
     "githubMore": "More"
   },
