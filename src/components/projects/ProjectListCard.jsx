@@ -1,13 +1,8 @@
 import { useTranslation } from '../../hooks/translation';
 import { PROJECT_CATEGORY_CONFIG } from '../../theme';
-import { isAwardedProject } from './projectAwards';
+import { isAwardedProject, getProjectCategoryKey } from './projectAwards';
 
-export function getProjectCategoryKey(project) {
-  if (project.isOpenSource) return 'openSource';
-  if (project.isCompetition) return 'competition';
-  if (project.isHackathon) return 'hackathon';
-  return 'project';
-}
+const MAX_VISIBLE_TECHS = 3;
 
 const DEFAULT_PROJECT_THEME = {
   color: '#f97316',
@@ -27,8 +22,9 @@ export default function ProjectListCard({ project, isSelected, onClick, groupCou
   
   const title = tData(project.title);
   const achievements = isAwardedProject(project) ? tData(project.achievements) : null;
-  const visibleTechs = (project.techStack || []).slice(0, 3);
-  const extraCount = Math.max(0, (project.techStack || []).length - 3);
+  const techStack = project.techStack || [];
+  const visibleTechs = techStack.slice(0, MAX_VISIBLE_TECHS);
+  const extraCount = Math.max(0, techStack.length - MAX_VISIBLE_TECHS);
 
   const idleBg = 'linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%)';
   const idleBorder = 'rgba(255, 255, 255, 0.08)';

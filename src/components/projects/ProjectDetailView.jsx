@@ -24,8 +24,7 @@ import { useSwipe } from '../../hooks/useSwipe';
 import { useTranslation } from '../../hooks/translation';
 import { useScrollMask } from '../../hooks/useScrollMask';
 import { PROJECT_CATEGORY_CONFIG, THEME_COLORS } from '../../theme';
-import { getProjectCategoryKey } from './ProjectListCard';
-import { isAwardedProject } from './projectAwards';
+import { isAwardedProject, getProjectCategoryKey } from './projectAwards';
 import ProjectEventContext from './ProjectEventContext';
 import MermaidDiagram from './MermaidDiagram';
 
@@ -33,7 +32,7 @@ import MermaidDiagram from './MermaidDiagram';
    böylece telefonda tek bir resim galeri alanına tam sığar. */
 const GALLERY_TILE_HEIGHT = 'clamp(100px, 33vw, 240px)';
 
-/* ── Asset resolution (copied from ProjectCard / ExperienceDetailView) ── */
+/* ── Asset resolution ── */
 const previewModules = import.meta.glob(
   '../../assets/project_previews/**/*.{jpg,jpeg,png,webp,PNG,JPG,JPEG,gif,GIF,avif,AVIF,svg,SVG}',
   { eager: true, import: 'default' }
@@ -65,6 +64,14 @@ function resolveProjectImages(project) {
 }
 
 /* ── Fullscreen Gallery Lightbox ── */
+const LIGHTBOX_ARROW_STYLE = {
+  position: 'absolute',
+  width: 'clamp(2.75rem, 8vw, 3.25rem)', height: 'clamp(2.75rem, 8vw, 3.25rem)',
+  borderRadius: '50%', background: 'rgba(0, 0, 0, 0.65)', border: '1px solid rgba(255, 255, 255, 0.2)',
+  color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
+  cursor: 'pointer', zIndex: 20, transition: 'all 0.18s ease',
+};
+
 function GalleryLightbox({ images, activeIndex, onClose, onSelectIndex, title }) {
   const { t } = useTranslation();
   const total = images.length;
@@ -89,7 +96,7 @@ function GalleryLightbox({ images, activeIndex, onClose, onSelectIndex, title })
     [page, onSelectIndex]
   );
 
-const swipeHandlers = useSwipe({ onLeft: () => paginate(1), onRight: () => paginate(-1) });
+  const swipeHandlers = useSwipe({ onLeft: () => paginate(1), onRight: () => paginate(-1) });
 
   useEffect(() => {
     const onKey = (e) => {
@@ -174,7 +181,7 @@ const swipeHandlers = useSwipe({ onLeft: () => paginate(1), onRight: () => pagin
           <button
             onClick={() => paginate(-1)}
             aria-label={t('about.carouselPrev')}
-            style={{ position: 'absolute', left: 'clamp(0.25rem, 2vw, 1.5rem)', width: 'clamp(2.75rem, 8vw, 3.25rem)', height: 'clamp(2.75rem, 8vw, 3.25rem)', borderRadius: '50%', background: 'rgba(0, 0, 0, 0.65)', border: '1px solid rgba(255, 255, 255, 0.2)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 20, transition: 'all 0.18s ease' }}
+            style={{ ...LIGHTBOX_ARROW_STYLE, left: 'clamp(0.25rem, 2vw, 1.5rem)' }}
           >
             <FiChevronLeft size={26} />
           </button>
@@ -192,7 +199,7 @@ const swipeHandlers = useSwipe({ onLeft: () => paginate(1), onRight: () => pagin
           <button
             onClick={() => paginate(1)}
             aria-label={t('about.carouselNext')}
-            style={{ position: 'absolute', right: 'clamp(0.25rem, 2vw, 1.5rem)', width: 'clamp(2.75rem, 8vw, 3.25rem)', height: 'clamp(2.75rem, 8vw, 3.25rem)', borderRadius: '50%', background: 'rgba(0, 0, 0, 0.65)', border: '1px solid rgba(255, 255, 255, 0.2)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', zIndex: 20, transition: 'all 0.18s ease' }}
+            style={{ ...LIGHTBOX_ARROW_STYLE, right: 'clamp(0.25rem, 2vw, 1.5rem)' }}
           >
             <FiChevronRight size={26} />
           </button>
@@ -260,7 +267,8 @@ function SectionHeader({ icon, label, count, iconColor = '#fb923c' }) {
 }
 
 /* ── Empty state ── */
-function EmptyState({ t }) {
+function EmptyState() {
+  const { t } = useTranslation();
   return (
     <div
       style={{
@@ -458,7 +466,8 @@ function renderBashLine(line, lineIndex) {
 }
 
 /* ── Code / Usage Example Block ── */
-function UsageBlock({ usage, t, tData }) {
+function UsageBlock({ usage }) {
+  const { t, tData } = useTranslation();
   const [copied, setCopied] = useState(false);
 
   // Multilingual code resolution
@@ -611,7 +620,7 @@ export default function ProjectDetailView({ project }) {
   };
 
   if (!project) {
-    return <EmptyState t={t} />;
+    return <EmptyState />;
   }
 
   const catKey = getProjectCategoryKey(project);
@@ -975,7 +984,7 @@ export default function ProjectDetailView({ project }) {
 
         {/* ── USAGE / COMMAND EXAMPLE ── */}
         {project.usage && (
-          <UsageBlock usage={project.usage} t={t} tData={tData} />
+          <UsageBlock usage={project.usage} />
         )}
 
         {/* ── 3. PHOTO GALLERY (Below description & usage) ── */}
@@ -990,9 +999,9 @@ export default function ProjectDetailView({ project }) {
               {images.length > 1 && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   {[
-                    { dir: -1, Icon: FiChevronLeft },
-                    { dir: 1, Icon: FiChevronRight },
-                  ].map(({ dir, Icon }) => (
+                    { dir: -1, icon: <FiChevronLeft size={14} /> },
+                    { dir: 1, icon: <FiChevronRight size={14} /> },
+                  ].map(({ dir, icon }) => (
                     <button
                       key={dir}
                       onClick={() => scrollGallery(dir)}
@@ -1000,7 +1009,7 @@ export default function ProjectDetailView({ project }) {
                       onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(249, 115, 22, 0.15)'; e.currentTarget.style.borderColor = 'rgba(249, 115, 22, 0.4)'; e.currentTarget.style.color = '#fb923c'; }}
                       onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)'; e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.12)'; e.currentTarget.style.color = '#cbd5e1'; }}
                     >
-                      <Icon size={14} />
+                      {icon}
                     </button>
                   ))}
                 </div>

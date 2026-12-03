@@ -2,3 +2,10 @@
 export function isAwardedProject(project) {
   return Boolean(project.achievements && (project.isCompetition || project.isHackathon));
 }
+
+export function getProjectCategoryKey(project) {
+  if (project.isOpenSource) return 'openSource';
+  if (project.isCompetition) return 'competition';
+  if (project.isHackathon) return 'hackathon';
+  return 'project';
+}

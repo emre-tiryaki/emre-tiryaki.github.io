@@ -19,6 +19,13 @@ const CATEGORY_DOT_COLOR = {
   openSource:  PROJECT_CATEGORY_CONFIG.openSource.color,
 };
 
+/* Category key → project flag used for filtering */
+const CATEGORY_FLAG = {
+  competition: 'isCompetition',
+  hackathon:   'isHackathon',
+  openSource:  'isOpenSource',
+};
+
 const AVAILABLE_CATEGORIES = ['all', 'competition', 'hackathon', 'openSource'];
 
 export default function ProjectsPage() {
@@ -33,12 +40,8 @@ export default function ProjectsPage() {
 
   /* ── Filtered project list ── */
   const filtered = useMemo(() => {
-    switch (activeCategory) {
-      case 'competition': return projectsData.filter((p) => p.isCompetition);
-      case 'hackathon':   return projectsData.filter((p) => p.isHackathon);
-      case 'openSource':  return projectsData.filter((p) => p.isOpenSource);
-      default:            return projectsData;
-    }
+    const flag = CATEGORY_FLAG[activeCategory];
+    return flag ? projectsData.filter((p) => p[flag]) : projectsData;
   }, [activeCategory]);
 
   /* ── Active project (persists selection if still visible after filter change) ── */
@@ -59,12 +62,6 @@ export default function ProjectsPage() {
       else next.add(id);
       return next;
     });
-  };
-
-  const handleCategoryChange = (cat) => {
-    setActiveCategory(cat);
-    // keep selected project only if it is still in the filtered list
-    // (the activeProject memo handles deselection automatically)
   };
 
   const projectList = (
@@ -148,7 +145,7 @@ export default function ProjectsPage() {
           label={t('projects.filter')}
           options={categoryChipOptions}
           active={activeCategory}
-          onChange={handleCategoryChange}
+          onChange={setActiveCategory}
         />
         <div
           ref={listRef}
@@ -286,7 +283,7 @@ export default function ProjectsPage() {
               <Button
                 key={cat}
                 variant="secondary"
-                onClick={() => handleCategoryChange(cat)}
+                onClick={() => setActiveCategory(cat)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
