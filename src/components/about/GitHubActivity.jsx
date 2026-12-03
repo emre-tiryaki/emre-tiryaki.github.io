@@ -68,9 +68,9 @@ function TooltipPortal({ x, y, date, count, lang, t }) {
         boxShadow: `0 4px 20px ${surface.black70}`,
       }}
     >
+      {lang === 'tr' && <><span>{dateStr}</span>{t('about.githubTooltipOn')}</>}
       <span style={{ color: accent.light, fontWeight: 700 }}>{text}</span>
-      {' on '}
-      <span>{dateStr}</span>
+      {lang !== 'tr' && <>{t('about.githubTooltipOn')}<span>{dateStr}</span></>}
     </div>,
     document.body
   );

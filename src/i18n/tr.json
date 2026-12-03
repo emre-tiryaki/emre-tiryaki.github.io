@@ -45,6 +45,7 @@
     "githubContributionSingle": "{n} katkı",
     "githubContributionMultiple": "{n} katkı",
     "githubContributionsYear": "katkı – son 1 yıl",
+    "githubTooltipOn": ": ",
     "githubLess": "Az",
     "githubMore": "Çok"
   },
