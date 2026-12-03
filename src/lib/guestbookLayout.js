@@ -5,8 +5,8 @@
  * konumlar kullanılır. Kullanıcının sabitlediği kartlar (`pinned`) olduğu yerde kalır, diğerleri
  * onların etrafına yerleşir.
  */
-export const MAX_SCALE = 1;
-export const MIN_SCALE = 0.4;
+const MAX_SCALE = 1;
+const MIN_SCALE = 0.4;
 const STEP = 0.05;
 const CANDIDATES = 80;
 const GAP_REM = 0.5; // kartlar arası asgari boşluk

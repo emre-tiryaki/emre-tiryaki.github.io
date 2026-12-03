@@ -3,9 +3,9 @@ import { FiCheck, FiClock, FiMail, FiRotateCcw, FiTrash2 } from 'react-icons/fi'
 import Button from '../ui/Button';
 import { useTranslation } from '../../hooks/translation';
 import { THEME_COLORS } from '../../theme';
-import { isSafeAvatar } from '../../lib/guestbook';
 import { fetchPrivateEmail } from '../../lib/admin';
 import { matchTeamMember } from '../../lib/guestbookLinks';
+import CommentAvatar from '../guestbook/CommentAvatar';
 import CommentLinks from '../guestbook/CommentLinks';
 import TeamBadge from '../guestbook/TeamBadge';
 import teamData from '../../data/team.json';
@@ -18,7 +18,7 @@ const AVATAR = '2.75rem';
 export default function AdminCard({ comment, approved, busy, onToggle, onDelete, onBadge }) {
   const { t, lang } = useTranslation();
   const [email, setEmail] = useState(null);
-  const suggested = matchTeamMember(comment.links, teamData);
+  const suggested = matchTeamMember(comment.links);
   // Bekleyende yorumda seçim onayla birlikte yazılır; onaylıda dropdown anında kaydeder.
   const [badge, setBadge] = useState(comment.teamMemberId || '');
 
@@ -30,7 +30,6 @@ export default function AdminCard({ comment, approved, busy, onToggle, onDelete,
     };
   }, [comment.id]);
 
-  const src = isSafeAvatar(comment.avatar) ? comment.avatar : comment.fallbackAvatar;
   const date = comment.createdAt
     ? new Date(comment.createdAt).toLocaleString(lang === 'en' ? 'en-GB' : 'tr-TR', {
         day: 'numeric',
@@ -40,14 +39,6 @@ export default function AdminCard({ comment, approved, busy, onToggle, onDelete,
         minute: '2-digit',
       })
     : null;
-
-  const avatarBox = {
-    width: AVATAR,
-    height: AVATAR,
-    borderRadius: '50%',
-    flexShrink: 0,
-    border: `1px solid ${surface.white10}`,
-  };
 
   return (
     <article
@@ -64,24 +55,13 @@ export default function AdminCard({ comment, approved, busy, onToggle, onDelete,
       }}
     >
       <div style={{ display: 'flex', gap: '0.9rem', padding: '1rem 1.15rem' }}>
-        {src ? (
-          <img src={src} alt="" width={44} height={44} loading="lazy" decoding="async" style={{ ...avatarBox, objectFit: 'cover' }} />
-        ) : (
-          <span
-            aria-hidden="true"
-            style={{
-              ...avatarBox,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontWeight: 700,
-              color: accent.light,
-              background: accent.a15,
-            }}
-          >
-            {comment.name.trim().charAt(0).toUpperCase()}
-          </span>
-        )}
+        <CommentAvatar
+          avatar={comment.avatar}
+          fallback={comment.fallbackAvatar}
+          name={comment.name}
+          imgSize={44}
+          style={{ width: AVATAR, height: AVATAR, border: `1px solid ${surface.white10}` }}
+        />
 
         <div style={{ minWidth: 0, flex: 1 }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '0.15rem 0.7rem' }}>

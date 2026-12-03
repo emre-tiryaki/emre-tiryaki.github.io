@@ -2,14 +2,16 @@ import { useState } from 'react';
 import { FiClock, FiGlobe } from 'react-icons/fi';
 import { THEME_COLORS } from '../../theme';
 import { useTranslation } from '../../hooks/translation';
-import { isSafeAvatar } from '../../lib/guestbook';
 import { cachedTranslations, translateComments } from '../../lib/commentTranslate';
 import { teamExperiences, teamLinks } from '../../lib/guestbookLinks';
+import CommentAvatar from './CommentAvatar';
 import CommentLinks from './CommentLinks';
 import TeamBadge from './TeamBadge';
 import Button from '../ui/Button';
 
 const { accent, surface, text, status } = THEME_COLORS;
+
+const LABEL_KEYS = ['single', 'busy', 'retry', 'showOriginal', 'showTranslation'];
 
 /**
  * Tek yorum kartı. İçerik düz metin olarak render edilir (HTML yorumlanmaz).
@@ -33,22 +35,17 @@ export default function CommentCard({ comment, pending = false, large = false })
   const sameLang = !translated && (local?.text === null || cachedTranslations([comment], lang)[comment.id]?.text === null);
   const canTranslate = !translated && !sameLang && !!comment.message?.trim();
   const showButton = large && (translated || canTranslate);
-  const buttonLabels = [
-    t('guestbook.translate.single'),
-    t('guestbook.translate.busy'),
-    t('guestbook.translate.retry'),
-    t('guestbook.translate.showOriginal'),
-    t('guestbook.translate.showTranslation'),
-  ];
-  const buttonLabel = translated
+  const labelKey = translated
     ? showOriginal
-      ? t('guestbook.translate.showTranslation')
-      : t('guestbook.translate.showOriginal')
+      ? 'showTranslation'
+      : 'showOriginal'
     : singleBusy
-      ? t('guestbook.translate.busy')
+      ? 'busy'
       : local?.failed
-        ? t('guestbook.translate.retry')
-        : t('guestbook.translate.single');
+        ? 'retry'
+        : 'single';
+  const buttonLabel = t(`guestbook.translate.${labelKey}`);
+  const buttonLabels = LABEL_KEYS.map((k) => t(`guestbook.translate.${k}`));
 
   const translateSingle = async () => {
     setSingleBusy(true);
@@ -58,7 +55,6 @@ export default function CommentCard({ comment, pending = false, large = false })
     setShowOriginal(false);
     setSingleBusy(false);
   };
-  const src = isSafeAvatar(comment.avatar) ? comment.avatar : comment.fallbackAvatar;
   const date = comment.createdAt
     ? new Date(comment.createdAt).toLocaleDateString(lang === 'en' ? 'en-GB' : 'tr-TR', {
         day: 'numeric',
@@ -86,43 +82,15 @@ export default function CommentCard({ comment, pending = false, large = false })
       }}
     >
       <div style={{ display: 'flex', gap: large ? '1.25rem' : '0.9rem', minWidth: 0, flex: 1 }}>
-      {src ? (
-        <img
-          src={src}
-          alt=""
-          width={avatar}
-          height={avatar}
-          loading="lazy"
-          decoding="async"
-          style={{
-            width: `${avatar / 16}rem`,
-            height: `${avatar / 16}rem`,
-            borderRadius: '50%',
-            objectFit: 'cover',
-            flexShrink: 0,
-            border: `1px solid ${surface.white10}`,
-          }}
-        />
-      ) : (
-        <span
-          aria-hidden="true"
-          style={{
-            width: `${avatar / 16}rem`,
-            height: `${avatar / 16}rem`,
-            borderRadius: '50%',
-            flexShrink: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: accent.a15,
-            color: accent.light,
-            fontWeight: 700,
-            fontSize: large ? '1.5rem' : undefined,
-          }}
-        >
-          {comment.name.trim().charAt(0).toUpperCase()}
-        </span>
-      )}
+      <CommentAvatar
+        avatar={comment.avatar}
+        fallback={comment.fallbackAvatar}
+        name={comment.name}
+        imgSize={avatar}
+        style={{ width: `${avatar / 16}rem`, height: `${avatar / 16}rem` }}
+        imgStyle={{ border: `1px solid ${surface.white10}` }}
+        letterStyle={{ fontSize: large ? '1.5rem' : undefined }}
+      />
 
       <div style={{ minWidth: 0, flex: 1 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.25rem 0.6rem' }}>
