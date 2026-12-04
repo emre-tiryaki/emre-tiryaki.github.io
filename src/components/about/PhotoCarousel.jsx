@@ -17,6 +17,7 @@ export default function PhotoCarousel() {
   const total = photos.length;
   const handlePrev = () => setIndex((p) => (p - 1 + total) % total);
   const handleNext = () => setIndex((p) => (p + 1) % total);
+  const containerRef = useRef(null);
   const stageRef = useRef(null);
   const drag = useRef(null);
 
@@ -70,6 +71,73 @@ export default function PhotoCarousel() {
     localStorage.setItem(CAROUSEL_KEY, String(index));
   }, [index]);
 
+  // Fare tekerleği / touchpad ile gezinme.
+  // - Yatay kaydırma (touchpad iki parmak, Shift+tekerlek): sahne parmağı 1:1 takip eder,
+  //   hareket bitince (kısa sessizlik) mesafe yeterliyse sayfa çevrilir, değilse geri döner.
+  // - Dikey: fare tekerleğinde her tık bir fotoğraf (en sık 250ms'de bir); touchpad'de
+  //   her hamle bir fotoğraf — ataletle gelen olaylar hamle bitene kadar yok sayılır.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || total < 2) return undefined;
+    const LINE = 16;
+    const VERTICAL_STEP = 40;
+    let accX = 0;
+    let accY = 0;
+    let locked = false;
+    let idle = null;
+    let unlock = null;
+
+    const end = () => {
+      const width = stageRef.current?.offsetWidth || 300;
+      if (!locked && Math.abs(accX) > width * 0.3) {
+        if (accX > 0) handleNext(); else handlePrev();
+      }
+      setDrag(0, false);
+      accX = 0;
+      accY = 0;
+      locked = false;
+    };
+
+    const onWheel = (e) => {
+      const unit = e.deltaMode === 1 ? LINE : e.deltaMode === 2 ? el.offsetHeight : 1;
+      const dx = (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * unit;
+      const dy = e.shiftKey ? 0 : e.deltaY * unit;
+      if (!dx && !dy) return;
+      e.preventDefault();
+      clearTimeout(idle);
+      idle = setTimeout(end, 140);
+      if (locked) return;
+
+      if (Math.abs(dx) >= Math.abs(dy)) {
+        accX += dx;
+        const width = stageRef.current?.offsetWidth || 300;
+        // Sahne kaydırmayı takip eder; genişliğin yarısından sonra direnç artar
+        const limit = width * 0.6;
+        const shown = Math.sign(accX) * Math.min(Math.abs(accX), limit + (Math.abs(accX) - limit) * 0.2 * (Math.abs(accX) > limit));
+        setDrag(-shown, true);
+      } else {
+        accY += dy;
+        if (Math.abs(accY) >= VERTICAL_STEP) {
+          if (accY > 0) handleNext(); else handlePrev();
+          locked = true;
+          accY = 0;
+          // Fare tekerleği tıkları büyük ve ayrık gelir: kısa bir aralıktan sonra yeni tık yeniden çevirir
+          if (Math.abs(dy) >= 50) {
+            clearTimeout(unlock);
+            unlock = setTimeout(() => { locked = false; }, 250);
+          }
+        }
+      }
+    };
+
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => {
+      el.removeEventListener('wheel', onWheel);
+      clearTimeout(idle);
+      clearTimeout(unlock);
+    };
+  }, [total]); // eslint-disable-line react-hooks/exhaustive-deps
+
   if (total === 0) {
     return (
       <div className="carousel-container flex items-center justify-center">
@@ -90,6 +158,7 @@ export default function PhotoCarousel() {
 
   return (
     <div
+      ref={containerRef}
       className="carousel-container"
       id="photo-carousel"
       {...(total > 1 ? swipeHandlers : {})}
