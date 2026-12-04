@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '../../hooks/translation';
 import { PERSONAL_PHOTOS } from '../../lib/media';
-import { project, releaseVelocity } from '../../lib/gesture';
 
 const CAROUSEL_KEY = 'portfolio-carousel-index';
 
@@ -18,115 +17,66 @@ export default function PhotoCarousel() {
   const handlePrev = () => setIndex((p) => (p - 1 + total) % total);
   const handleNext = () => setIndex((p) => (p + 1) % total);
   const containerRef = useRef(null);
-  const stageRef = useRef(null);
-  const drag = useRef(null);
+  const swipe = useRef(null);
 
-  // Parmakla 1:1 sürükleme. ~10px'lik eşikten sonra yön belli olur; dikeyse sayfa kayar.
-  // Bırakınca hız ile varış noktası tahmin edilir: hızlı küçük bir fiske de sayfa çevirir.
-  const setDrag = (px, live) => {
-    const el = stageRef.current;
-    if (!el) return;
-    el.style.setProperty('--drag', `${px}px`);
-    el.classList.toggle('carousel-stage--dragging', live);
-  };
+  // Kaydırma: fotoğraflar parmağı takip etmez. Yatay hareket 30px'i geçtiği anda
+  // tek bir fotoğraf geçilir; aynı hamle bir daha çevirmez. Dikey hareket sayfaya kalır.
+  const SWIPE_DISTANCE = 30;
   const swipeHandlers = {
     onPointerDown: (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target.closest('button')) return;
-      drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId, axis: null, history: [{ x: e.clientX, t: e.timeStamp }] };
+      swipe.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
     },
     onPointerMove: (e) => {
-      const d = drag.current;
+      const d = swipe.current;
       if (!d || d.id !== e.pointerId) return;
       const dx = e.clientX - d.x;
       const dy = e.clientY - d.y;
-      if (!d.axis) {
-        if (Math.hypot(dx, dy) < 10) return;
-        d.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-        if (d.axis === 'y') { drag.current = null; return; }
-        e.currentTarget.setPointerCapture(e.pointerId);
-      }
-      d.history.push({ x: e.clientX, t: e.timeStamp });
-      if (d.history.length > 6) d.history.shift();
-      setDrag(dx, true);
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) { swipe.current = null; return; }
+      if (Math.abs(dx) < SWIPE_DISTANCE) return;
+      swipe.current = null;
+      if (dx < 0) handleNext(); else handlePrev();
     },
-    onPointerUp: (e) => {
-      const d = drag.current;
-      drag.current = null;
-      if (!d?.axis) return;
-      const dx = e.clientX - d.x;
-      const landing = dx + project(releaseVelocity(d.history), 0.99);
-      const width = stageRef.current?.offsetWidth || 300;
-      setDrag(0, false);
-      if (landing < -width * 0.3) handleNext();
-      else if (landing > width * 0.3) handlePrev();
-    },
-    onPointerCancel: () => {
-      drag.current = null;
-      setDrag(0, false);
-    },
+    onPointerUp: () => { swipe.current = null; },
+    onPointerCancel: () => { swipe.current = null; },
   };
 
   useEffect(() => {
     localStorage.setItem(CAROUSEL_KEY, String(index));
   }, [index]);
 
-  // Fare tekerleği / touchpad ile gezinme.
-  // - Yatay kaydırma (touchpad iki parmak, Shift+tekerlek): sahne parmağı 1:1 takip eder,
-  //   hareket bitince (kısa sessizlik) mesafe yeterliyse sayfa çevrilir, değilse geri döner.
-  // - Dikey: fare tekerleğinde her tık bir fotoğraf (en sık 250ms'de bir); touchpad'de
-  //   her hamle bir fotoğraf — ataletle gelen olaylar hamle bitene kadar yok sayılır.
+  // Fare tekerleği / touchpad: ilk belirgin kaydırmada hemen tek fotoğraf geçilir.
+  // Fare tekerleğinde her tık bir fotoğraf (en sık 250ms'de bir). Touchpad hamlesi
+  // ataletle uzun sürer; hamle bitene (kısa sessizlik) kadar yeni geçiş yapılmaz.
   useEffect(() => {
     const el = containerRef.current;
     if (!el || total < 2) return undefined;
     const LINE = 16;
-    const VERTICAL_STEP = 40;
-    let accX = 0;
-    let accY = 0;
+    const STEP = 30;
+    let acc = 0;
     let locked = false;
     let idle = null;
     let unlock = null;
 
-    const end = () => {
-      const width = stageRef.current?.offsetWidth || 300;
-      if (!locked && Math.abs(accX) > width * 0.3) {
-        if (accX > 0) handleNext(); else handlePrev();
-      }
-      setDrag(0, false);
-      accX = 0;
-      accY = 0;
-      locked = false;
-    };
-
     const onWheel = (e) => {
       const unit = e.deltaMode === 1 ? LINE : e.deltaMode === 2 ? el.offsetHeight : 1;
-      const dx = (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * unit;
-      const dy = e.shiftKey ? 0 : e.deltaY * unit;
-      if (!dx && !dy) return;
+      const dx = e.deltaX * unit;
+      const dy = e.deltaY * unit;
+      const delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+      if (!delta) return;
       e.preventDefault();
       clearTimeout(idle);
-      idle = setTimeout(end, 140);
+      idle = setTimeout(() => { locked = false; acc = 0; }, 160);
       if (locked) return;
-
-      if (Math.abs(dx) >= Math.abs(dy)) {
-        accX += dx;
-        const width = stageRef.current?.offsetWidth || 300;
-        // Sahne kaydırmayı takip eder; genişliğin yarısından sonra direnç artar
-        const limit = width * 0.6;
-        const shown = Math.sign(accX) * Math.min(Math.abs(accX), limit + (Math.abs(accX) - limit) * 0.2 * (Math.abs(accX) > limit));
-        setDrag(-shown, true);
-      } else {
-        accY += dy;
-        if (Math.abs(accY) >= VERTICAL_STEP) {
-          if (accY > 0) handleNext(); else handlePrev();
-          locked = true;
-          accY = 0;
-          // Fare tekerleği tıkları büyük ve ayrık gelir: kısa bir aralıktan sonra yeni tık yeniden çevirir
-          if (Math.abs(dy) >= 50) {
-            clearTimeout(unlock);
-            unlock = setTimeout(() => { locked = false; }, 250);
-          }
-        }
+      acc += delta;
+      if (Math.abs(acc) < STEP) return;
+      if (acc > 0) handleNext(); else handlePrev();
+      locked = true;
+      acc = 0;
+      if (Math.abs(delta) >= 50) {
+        clearTimeout(unlock);
+        unlock = setTimeout(() => { locked = false; }, 250);
       }
     };
 
@@ -163,7 +113,7 @@ export default function PhotoCarousel() {
       id="photo-carousel"
       {...(total > 1 ? swipeHandlers : {})}
     >
-      <div className="carousel-stage" ref={stageRef}>
+      <div className="carousel-stage">
         {photos.map((photo, i) => {
           const slot = getSlot(i);
           return (

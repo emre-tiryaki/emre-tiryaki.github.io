@@ -96,13 +96,6 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   width: 100%;
   height: 100%;
   perspective: 1200px;
-  /* Sürüklerken parmağı takip eder (--drag), bırakınca yerine döner */
-  translate: var(--drag, 0px) 0;
-  transition: translate 450ms cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-.carousel-stage--dragging { transition: none; }
-@media (prefers-reduced-motion: reduce) {
-  .carousel-stage { translate: none; }
 }
 
 .carousel-slide {
