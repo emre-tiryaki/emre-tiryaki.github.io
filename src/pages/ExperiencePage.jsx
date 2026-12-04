@@ -9,7 +9,7 @@ import projectsData from '../data/projects.json';
 import { useTranslation } from '../hooks/translation';
 import { useScrollMask } from '../hooks/useScrollMask';
 import { EXPERIENCE_TYPE_CONFIG } from '../theme';
-import Button from '../components/ui/Button';
+import FilterSidebar from '../components/ui/FilterSidebar';
 import FilterChips from '../components/ui/FilterChips';
 import MobileSheet from '../components/ui/MobileSheet';
 import { useMediaQuery, MEDIA } from '../hooks/useMediaQuery';
@@ -253,36 +253,12 @@ export default function ExperiencePage() {
           gap: '0.5rem',
           minHeight: 0,
         }}>
-          <p style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>
-            {t('experience.filter')}
-          </p>
-          {availableTypes.map((type) => {
-            const isActive = activeType === type;
-            const dotColor = TYPE_DOT_COLOR[type] || null;
-            return (
-              <Button
-                key={type}
-                variant="secondary"
-                onClick={() => setActiveType(type)}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: '0.6rem',
-                  justifyContent: 'flex-start', width: '100%',
-                  background: isActive ? (dotColor ? `${dotColor}20` : 'rgba(249,115,22,0.15)') : 'rgba(255,255,255,0.04)',
-                  boxShadow: isActive && dotColor ? `inset 0 0 0 1px ${dotColor}60` : 'inset 0 0 0 1px rgba(255,255,255,0.08)',
-                  color: isActive ? (dotColor || '#f97316') : '#94a3b8',
-                }}
-              >
-                {dotColor && (
-                  <span style={{
-                    width: '0.55rem', height: '0.55rem', borderRadius: '50%', flexShrink: 0,
-                    background: dotColor,
-                    boxShadow: isActive ? `0 0 8px ${dotColor}` : 'none',
-                  }} />
-                )}
-                {t(`experience.types.${type}`)}
-              </Button>
-            );
-          })}
+          <FilterSidebar
+            label={t('experience.filter')}
+            options={typeChipOptions}
+            active={activeType}
+            onChange={setActiveType}
+          />
         </div>
       </div>
     </PageLayout>

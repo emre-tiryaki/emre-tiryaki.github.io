@@ -6,7 +6,7 @@ import projectsData from '../data/projects.json';
 import { useTranslation } from '../hooks/translation';
 import { useScrollMask } from '../hooks/useScrollMask';
 import { PROJECT_CATEGORY_CONFIG } from '../theme';
-import Button from '../components/ui/Button';
+import FilterSidebar from '../components/ui/FilterSidebar';
 import FilterChips from '../components/ui/FilterChips';
 import MobileSheet from '../components/ui/MobileSheet';
 import { useMediaQuery, MEDIA } from '../hooks/useMediaQuery';
@@ -260,66 +260,12 @@ export default function ProjectsPage() {
             minHeight: 0,
           }}
         >
-          <p
-            style={{
-              fontSize: '0.7rem',
-              fontWeight: 700,
-              color: '#64748b',
-              textTransform: 'uppercase',
-              letterSpacing: '0.1em',
-              marginBottom: '0.5rem',
-            }}
-          >
-            {t('projects.filter')}
-          </p>
-
-          {AVAILABLE_CATEGORIES.map((cat) => {
-            const isActive = activeCategory === cat;
-            const dotColor = CATEGORY_DOT_COLOR[cat] || null;
-            return (
-              <Button
-                key={cat}
-                variant="secondary"
-                onClick={() => setActiveCategory(cat)}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.6rem',
-                  justifyContent: 'flex-start',
-                  width: '100%',
-                  padding: '0.45rem 0.75rem',
-                  borderRadius: '0.65rem',
-                  background: isActive
-                    ? dotColor
-                      ? `${dotColor}20`
-                      : 'rgba(249, 115, 22, 0.15)'
-                    : 'rgba(255, 255, 255, 0.04)',
-                  boxShadow:
-                    isActive && dotColor
-                      ? `inset 0 0 0 1.5px ${dotColor}70, 0 0 12px ${dotColor}25`
-                      : 'inset 0 0 0 1px rgba(255, 255, 255, 0.08)',
-                  color: isActive ? dotColor || '#f97316' : '#94a3b8',
-                  transition: 'all 0.18s ease',
-                }}
-              >
-                {dotColor && (
-                  <span
-                    style={{
-                      width: '0.55rem',
-                      height: '0.55rem',
-                      borderRadius: '50%',
-                      flexShrink: 0,
-                      background: dotColor,
-                      boxShadow: isActive ? `0 0 8px ${dotColor}` : 'none',
-                    }}
-                  />
-                )}
-                <span style={{ fontWeight: isActive ? 700 : 500, fontSize: '0.82rem' }}>
-                  {t(`projects.categories.${cat}`)}
-                </span>
-              </Button>
-            );
-          })}
+          <FilterSidebar
+            label={t('projects.filter')}
+            options={categoryChipOptions}
+            active={activeCategory}
+            onChange={setActiveCategory}
+          />
         </div>
       </div>
     </PageLayout>
