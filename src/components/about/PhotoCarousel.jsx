@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '../../hooks/translation';
-import { useSwipe } from '../../hooks/useSwipe';
 import { PERSONAL_PHOTOS } from '../../lib/media';
+import { project, releaseVelocity } from '../../lib/gesture';
 
 const CAROUSEL_KEY = 'portfolio-carousel-index';
 
@@ -17,7 +17,54 @@ export default function PhotoCarousel() {
   const total = photos.length;
   const handlePrev = () => setIndex((p) => (p - 1 + total) % total);
   const handleNext = () => setIndex((p) => (p + 1) % total);
-  const swipeHandlers = useSwipe({ onLeft: handleNext, onRight: handlePrev });
+  const stageRef = useRef(null);
+  const drag = useRef(null);
+
+  // Parmakla 1:1 sürükleme. ~10px'lik eşikten sonra yön belli olur; dikeyse sayfa kayar.
+  // Bırakınca hız ile varış noktası tahmin edilir: hızlı küçük bir fiske de sayfa çevirir.
+  const setDrag = (px, live) => {
+    const el = stageRef.current;
+    if (!el) return;
+    el.style.setProperty('--drag', `${px}px`);
+    el.classList.toggle('carousel-stage--dragging', live);
+  };
+  const swipeHandlers = {
+    onPointerDown: (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target.closest('button')) return;
+      drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId, axis: null, history: [{ x: e.clientX, t: e.timeStamp }] };
+    },
+    onPointerMove: (e) => {
+      const d = drag.current;
+      if (!d || d.id !== e.pointerId) return;
+      const dx = e.clientX - d.x;
+      const dy = e.clientY - d.y;
+      if (!d.axis) {
+        if (Math.hypot(dx, dy) < 10) return;
+        d.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        if (d.axis === 'y') { drag.current = null; return; }
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }
+      d.history.push({ x: e.clientX, t: e.timeStamp });
+      if (d.history.length > 6) d.history.shift();
+      setDrag(dx, true);
+    },
+    onPointerUp: (e) => {
+      const d = drag.current;
+      drag.current = null;
+      if (!d?.axis) return;
+      const dx = e.clientX - d.x;
+      const landing = dx + project(releaseVelocity(d.history), 0.99);
+      const width = stageRef.current?.offsetWidth || 300;
+      setDrag(0, false);
+      if (landing < -width * 0.3) handleNext();
+      else if (landing > width * 0.3) handlePrev();
+    },
+    onPointerCancel: () => {
+      drag.current = null;
+      setDrag(0, false);
+    },
+  };
 
   useEffect(() => {
     localStorage.setItem(CAROUSEL_KEY, String(index));
@@ -47,7 +94,7 @@ export default function PhotoCarousel() {
       id="photo-carousel"
       {...(total > 1 ? swipeHandlers : {})}
     >
-      <div className="carousel-stage">
+      <div className="carousel-stage" ref={stageRef}>
         {photos.map((photo, i) => {
           const slot = getSlot(i);
           return (
