@@ -1,11 +1,12 @@
 import { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Stars } from '@react-three/drei';
+import { useReducedMotion } from 'framer-motion';
 
-function AnimatedStars() {
+function AnimatedStars({ still }) {
   const ref = useRef();
   useFrame((_, delta) => {
-    if (ref.current) {
+    if (!still && ref.current) {
       ref.current.rotation.x -= delta / 20;
       ref.current.rotation.y -= delta / 30;
     }
@@ -20,17 +21,20 @@ function AnimatedStars() {
         factor={4}
         saturation={0}
         fade
-        speed={1}
+        speed={still ? 0 : 1}
       />
     </group>
   );
 }
 
 export default function StarfieldBackground() {
+  // Hareketi azalt açıksa gökyüzü tek kare olarak çizilir, dönmez
+  const reduceMotion = useReducedMotion();
+
   return (
     <div className="fixed inset-0 z-0" aria-hidden="true">
-      <Canvas camera={{ position: [0, 0, 1] }}>
-        <AnimatedStars />
+      <Canvas camera={{ position: [0, 0, 1] }} frameloop={reduceMotion ? 'demand' : 'always'}>
+        <AnimatedStars still={reduceMotion} />
       </Canvas>
     </div>
   );

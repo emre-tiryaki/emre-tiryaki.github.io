@@ -5,6 +5,10 @@ import { useTranslation } from '../../hooks/translation';
 // SPA navigasyonunda modül bellekte kalır → true kalır, efekt tekrar oynamaz.
 let hasPlayedThisSession = false;
 
+// Hareketi azalt açıksa yazma efekti atlanır, metin hemen görünür
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
 export default function TypewriterText() {
   const { t } = useTranslation();
   const greeting = t('home.greeting');
@@ -14,7 +18,7 @@ export default function TypewriterText() {
   const fullLine1 = `${greeting} ${name}`;
 
   // İlk mount'ta flag'e bak
-  const alreadyPlayed = hasPlayedThisSession;
+  const alreadyPlayed = hasPlayedThisSession || prefersReducedMotion();
   const [displayed1, setDisplayed1] = useState(alreadyPlayed ? fullLine1 : '');
   const [displayed2, setDisplayed2] = useState(alreadyPlayed ? role : '');
   const [phase, setPhase] = useState(alreadyPlayed ? 'done' : 'line1');
@@ -60,7 +64,7 @@ export default function TypewriterText() {
       <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-100 leading-tight">
         <span>{text1 || '\u200B'}</span>
         {phase === 'line1' && (
-          <span className="inline-block w-1.5 h-8 sm:h-10 lg:h-12 ml-1 bg-orange-500 align-middle animate-pulse" />
+          <span className="inline-block w-1.5 h-8 sm:h-10 lg:h-12 ml-1 bg-orange-500 align-middle motion-safe:animate-pulse" />
         )}
       </h1>
 
@@ -74,7 +78,7 @@ export default function TypewriterText() {
           <span className="inline-block w-1.5 h-6 sm:h-8 ml-1 bg-orange-400 align-middle" />
         )}
         {phase === 'done' && (
-          <span className="inline-block w-1.5 h-6 sm:h-8 ml-1 bg-orange-400 align-middle opacity-80 animate-pulse" />
+          <span className="inline-block w-1.5 h-6 sm:h-8 ml-1 bg-orange-400 align-middle opacity-80 motion-safe:animate-pulse" />
         )}
       </p>
     </div>
