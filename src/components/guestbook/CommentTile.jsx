@@ -13,6 +13,16 @@ const { accent, text, status, surface } = THEME_COLORS;
  */
 const DRAG_THRESHOLD = 6; // px; altındaki hareket tıklama sayılır
 
+function rubberband(overshoot, dimension, constant = 0.55) {
+  return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
+}
+function rubberbandClamp(v, min, max) {
+  const span = Math.max(1, max - min);
+  if (v < min) return min - rubberband(min - v, span);
+  if (v > max) return max + rubberband(v - max, span);
+  return v;
+}
+
 export default function CommentTile({ comment, pending, extra, place, dragging, onDrag, onDrop, onOpen }) {
   const { t } = useTranslation();
   const { layout } = comment;
@@ -30,20 +40,31 @@ export default function CommentTile({ comment, pending, extra, place, dragging, 
       ox: tile.left + tile.width / 2 - e.clientX,
       oy: tile.top + tile.height / 2 - e.clientY,
       stage,
+      // Kartın sahne içinde kalabileceği aralık (CSS clamp ile aynı: yarım kart + 0.25rem)
+      hw: e.currentTarget.offsetWidth / 2 + 4,
+      hh: e.currentTarget.offsetHeight / 2 + 4,
       moved: false,
     };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
-  const pointAt = (g, e) => ({
-    x: Math.min(g.stage.width, Math.max(0, e.clientX - g.stage.left + g.ox)),
-    y: Math.min(g.stage.height, Math.max(0, e.clientY - g.stage.top + g.oy)),
-  });
+  // Sürüklerken kenarda sert durmaz, giderek artan dirençle esner; bırakınca sınıra yerleşir
+  const pointAt = (g, e, elastic = false) => {
+    const fit = (v, half, size) => {
+      const min = Math.min(half, size / 2);
+      const max = Math.max(size - half, size / 2);
+      return elastic ? rubberbandClamp(v, min, max) : Math.min(max, Math.max(min, v));
+    };
+    return {
+      x: fit(e.clientX - g.stage.left + g.ox, g.hw, g.stage.width),
+      y: fit(e.clientY - g.stage.top + g.oy, g.hh, g.stage.height),
+    };
+  };
   const onPointerMove = (e) => {
     const g = gesture.current;
     if (!g) return;
     if (!g.moved && Math.hypot(e.clientX - g.sx, e.clientY - g.sy) < DRAG_THRESHOLD) return;
     g.moved = true;
-    const p = pointAt(g, e);
+    const p = pointAt(g, e, true);
     onDrag(p.x, p.y);
   };
   const onPointerUp = (e) => {
