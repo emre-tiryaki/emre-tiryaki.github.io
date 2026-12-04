@@ -38,6 +38,7 @@ export default function PdfModal({ onClose, pdfUrl, title, downloadName, viewerT
       role="dialog"
       aria-modal="true"
       aria-label={title || fileName}
+      className="scrim"
       style={{
         // Mobil detay katmanının (z 60) ve navbar'ın üstünde
         zIndex: 1000,

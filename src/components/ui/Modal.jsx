@@ -54,6 +54,7 @@ export default function Modal({ title, onClose, children, maxWidth = '30rem', ba
 
   return createPortal(
     <div
+      className="scrim"
       style={{
         position: 'fixed',
         inset: 0,
@@ -72,6 +73,7 @@ export default function Modal({ title, onClose, children, maxWidth = '30rem', ba
     >
       <div
         ref={panelRef}
+        className="hc-surface"
         role="dialog"
         aria-modal="true"
         aria-labelledby={bare ? undefined : titleId}

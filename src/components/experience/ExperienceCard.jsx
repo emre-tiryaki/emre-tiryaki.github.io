@@ -41,7 +41,7 @@ export default function ExperienceCard({
           onClick();
         }
       } : undefined}
-      className="group relative flex flex-col gap-3 overflow-hidden transition-all duration-300 hover:-translate-y-0.5"
+      className="hc-surface group relative flex flex-col gap-3 overflow-hidden transition-all duration-300 hover:-translate-y-0.5"
       style={{
         padding: '1.2rem clamp(1rem, 4vw, 1.4rem) 1rem clamp(1.15rem, 4.5vw, 1.6rem)',
         borderRadius: '1.15rem',

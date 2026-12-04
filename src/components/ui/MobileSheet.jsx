@@ -102,6 +102,7 @@ export default function MobileSheet({ open, onClose, title, children }) {
           role="dialog"
           aria-modal="true"
           aria-label={title}
+          className="translucent"
           // Aynı yoldan girer ve çıkar: sağdan gelir, sağa gider
           initial={reduceMotion ? { opacity: 0 } : { x: '100%' }}
           animate={reduceMotion ? { opacity: 1 } : { x: 0 }}

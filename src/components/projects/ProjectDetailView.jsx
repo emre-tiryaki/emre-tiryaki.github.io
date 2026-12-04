@@ -113,6 +113,7 @@ function GalleryLightbox({ images, activeIndex, onClose, onSelectIndex, title })
       role="dialog"
       aria-modal="true"
       aria-label={title}
+      className="scrim"
       style={{
         position: 'fixed',
         inset: 0,

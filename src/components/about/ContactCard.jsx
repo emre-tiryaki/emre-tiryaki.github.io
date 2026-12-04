@@ -35,7 +35,7 @@ export default function ContactCard() {
 
   return (
     <div
-      className="relative rounded-2xl flex flex-col items-center justify-start self-stretch overflow-visible transition-all duration-300 w-full sm:w-[135px]"
+      className="hc-surface relative rounded-2xl flex flex-col items-center justify-start self-stretch overflow-visible transition-all duration-300 w-full sm:w-[135px]"
       style={{
         padding: '0.85rem 1rem',
         gap: '14px',

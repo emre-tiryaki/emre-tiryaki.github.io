@@ -18,6 +18,7 @@ export default function SkillGroup({ category, categoryIcon, categoryComment, co
 
   return (
     <div
+      className="hc-surface"
       style={{
         background: surface.white035,
         border: `1px solid ${surface.white08}`,

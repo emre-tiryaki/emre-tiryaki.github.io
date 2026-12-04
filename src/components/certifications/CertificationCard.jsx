@@ -48,7 +48,7 @@ export default function CertificationCard({ name, authority, authorityKey, date,
   return (
     <Tag
       {...extraProps}
-      className="group relative flex flex-col justify-between gap-3 rounded-2xl transition-all duration-250 overflow-hidden"
+      className="hc-surface group relative flex flex-col justify-between gap-3 rounded-2xl transition-all duration-250 overflow-hidden"
       style={{
         padding: '1.25rem clamp(1rem, 4vw, 1.35rem)',
         borderRadius: certCard.radius,
