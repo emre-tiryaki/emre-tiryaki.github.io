@@ -296,7 +296,7 @@
       },
       {
         "name": "AWS",
-        "icon": "amazonwebservices/amazonwebservices-plain-wordmark",
+        "icon": "amazonwebservices/amazonwebservices-plain",
         "comment": {
           "tr": "Bulut altyapılarını öğrenme sürecindeyim. Şu ana kadar EC2 ile sunucu yapılandırma ve yönetimi üzerinde deneyim kazandım.",
           "en": "Currently exploring cloud infrastructure. So far, I have gained hands-on experience with EC2 for server configuration and management."
