@@ -757,28 +757,6 @@ function EmbeddedProjectCard({ project }) {
                 </span>
               ))}
             </div>
-
-            {/* Tags */}
-            {project.tags && project.tags.length > 0 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    style={{
-                      padding: '0.18rem 0.55rem',
-                      borderRadius: '0.35rem',
-                      background: 'rgba(139, 92, 246, 0.1)',
-                      border: '1px solid rgba(139, 92, 246, 0.25)',
-                      fontSize: '0.73rem',
-                      fontWeight: 600,
-                      color: '#c4b5fd',
-                    }}
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            )}
           </div>
         </div>
       </div>

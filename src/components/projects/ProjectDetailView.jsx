@@ -9,7 +9,6 @@ import {
   FiAward,
   FiImage,
   FiCode,
-  FiTag,
   FiChevronLeft,
   FiChevronRight,
   FiX,
@@ -881,45 +880,6 @@ export default function ProjectDetailView({ project }) {
               </div>
             )}
 
-            {/* Tags */}
-            {(project.tags || []).length > 0 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.45rem' }}>
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.3rem',
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
-                    color: '#94a3b8',
-                    marginRight: '0.25rem',
-                  }}
-                >
-                  <FiTag size={13} style={{ color: '#a78bfa' }} />
-                  <span>{t('projects.details.tagsTitle')}:</span>
-                </span>
-                {(project.tags || []).map((tag) => (
-                  <span
-                    key={tag}
-                    style={{
-                      padding: '0.2rem 0.6rem',
-                      borderRadius: '0.4rem',
-                      background: 'rgba(139, 92, 246, 0.1)',
-                      border: '1px solid rgba(139, 92, 246, 0.25)',
-                      fontSize: '0.78rem',
-                      fontWeight: 600,
-                      color: '#c4b5fd',
-                      letterSpacing: '0.01em',
-                      userSelect: 'text',
-                    }}
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            )}
           </div>
         </div>
 

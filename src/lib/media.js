@@ -19,7 +19,7 @@
 import { FiCode, FiLayers, FiCpu, FiGlobe, FiBookOpen, FiTerminal, FiDatabase } from 'react-icons/fi';
 
 // Devicon CDN base — shared by SkillGroup and SkillCard.
-const DEVICON_BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/';
+const DEVICON_BASE = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons/';
 
 // ── Certification authority logos (keyed by cert.authorityKey) ──
 const anthropicLogo = new URL('../assets/certification_icons/antrophic_certification_logo.jpeg', import.meta.url).href;

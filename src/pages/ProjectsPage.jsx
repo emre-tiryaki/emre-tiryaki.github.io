@@ -47,7 +47,7 @@ export default function ProjectsPage() {
   /* ── Active project (persists selection if still visible after filter change) ── */
   const activeProject = useMemo(() => {
     if (!selectedId) return null;
-    const flat = filtered.flatMap((p) => (p.contributions ? p.contributions : [p]));
+    const flat = filtered.flatMap((p) => (p.contributions ? [p, ...p.contributions] : [p]));
     return flat.find((p) => p.id === selectedId) || null;
   }, [selectedId, filtered]);
 
@@ -55,13 +55,17 @@ export default function ProjectsPage() {
     setSelectedId((prev) => (prev === id ? null : id));
   };
 
+  /* Grup kartı: açılırken grubun genel özetini detayda gösterir, kapanırken özeti kaldırır. */
   const toggleGroup = (id) => {
+    const willExpand = !expandedIds.has(id);
     setExpandedIds((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
+      if (willExpand) next.add(id);
+      else next.delete(id);
       return next;
     });
+    if (willExpand) setSelectedId(id);
+    else setSelectedId((prev) => (prev === id ? null : prev));
   };
 
   const projectList = (
@@ -94,7 +98,7 @@ export default function ProjectsPage() {
           <div key={project.id} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <ProjectListCard
               project={project}
-              isSelected={hasActiveChild && !isExpanded}
+              isSelected={activeProject?.id === project.id || (hasActiveChild && !isExpanded)}
               groupCount={project.contributions.length}
               isExpanded={isExpanded}
               onClick={() => toggleGroup(project.id)}
