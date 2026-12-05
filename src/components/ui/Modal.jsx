@@ -85,6 +85,7 @@ export default function Modal({ title, onClose, children, maxWidth = '30rem', ba
           maxHeight: '100%',
           overflowY: 'auto',
           borderRadius: '1rem',
+          border: '1px solid transparent',
           background: '#0d0d0d',
           boxShadow: `0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px ${accent.a15}`,
         } : {

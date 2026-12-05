@@ -34,11 +34,10 @@ export default function PdfModal({ onClose, pdfUrl, title, downloadName, viewerT
 
   return createPortal(
     <div
-      className="fixed inset-0 flex items-center justify-center"
+      className="scrim fixed inset-0 flex items-center justify-center"
       role="dialog"
       aria-modal="true"
       aria-label={title || fileName}
-      className="scrim"
       style={{
         // Mobil detay katmanının (z 60) ve navbar'ın üstünde
         zIndex: 1000,
