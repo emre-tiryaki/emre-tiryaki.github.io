@@ -95,7 +95,8 @@ npm run lint
 ## Notlar
 
 - Varsayılan dil: `Türkçe`. Seçilen dil `localStorage` içinde `language` anahtarıyla saklanır.
-- GitHub aktivite ısı haritası `VITE_GITHUB_TOKEN` ortam değişkeni gerektirir;
-  token tanımsızsa zarif bir "token yok" mesajı gösterilir (API call yapılmaz).
+- GitHub aktivite ısı haritası build sırasında `GH_CONTRIBUTIONS_TOKEN` ile çekilip
+  `/json/github-contributions.json` olarak yayınlanır (token bundle'a girmez);
+  token tanımsızsa dosya üretilmez ve bileşen fallback mesajı gösterir.
 - Hero/photo carousel'da son görülen fotoğraf indexi `localStorage` ile korunur.
 - Tüm görsel varlıklar `import.meta.glob` / `new URL` ile Vite build'e bundle edilir.

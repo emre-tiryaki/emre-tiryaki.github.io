@@ -13,7 +13,7 @@ npm run preview   # serve the built dist/
 npm run lint      # ESLint 9 flat config (eslint.config.js)
 ```
 
-There is no test suite. `main` is protected: every change goes through a PR, and merge is blocked until CI (`.github/workflows/ci.yml`: Lint, Build; plus Dependency review and CodeQL) passes. Run `npm run lint && npm run build` locally before pushing; fix failing checks instead of bypassing them. Deployment is automatic: pushing to `main` runs `.github/workflows/deploy.yml` (Node 22, `npm run build`, upload `dist/` to Pages). Build-time env vars come from repo secrets; see `.env.example` (`VITE_GITHUB_TOKEN` for the GitHub heatmap, `VITE_FIREBASE_*` used only by the guestbook).
+There is no test suite. `main` is protected: every change goes through a PR, and merge is blocked until CI (`.github/workflows/ci.yml`: Lint, Build; plus Dependency review and CodeQL) passes. Run `npm run lint && npm run build` locally before pushing; fix failing checks instead of bypassing them. Deployment is automatic: pushing to `main` runs `.github/workflows/deploy.yml` (Node 22, `npm run build`, upload `dist/` to Pages). Build-time env vars come from repo secrets; see `.env.example` (`GH_CONTRIBUTIONS_TOKEN` for the GitHub heatmap, build-time only, `VITE_FIREBASE_*` used only by the guestbook).
 
 ## Architecture
 
@@ -39,7 +39,7 @@ There is no test suite. `main` is protected: every change goes through a PR, and
 
 **External services (client-side).**
 - `VisitorTracker` POSTs once per session (prod only) to a Cloudflare Worker (`portfolio-visitor-notifier...workers.dev`); disabled when `localStorage['portfolio-notifications-disabled'] === '1'`.
-- `GitHubActivity` queries the GitHub GraphQL API with `VITE_GITHUB_TOKEN`, caches daily in localStorage, and shows a fallback with no API call when the token is missing.
+- `GitHubActivity` reads `/json/github-contributions.json`, which `vite-plugin-github-contributions.js` fetches from the GitHub GraphQL API at build/dev time with `GH_CONTRIBUTIONS_TOKEN` (no `VITE_` prefix, so the token never reaches the bundle). `deploy.yml` rebuilds daily to keep it fresh. Caches daily in localStorage; shows a fallback when the file is missing (no token).
 - `src/lib/commentTranslate.js` translates guestbook comments into the site language (source auto-detected; keyless Google Translate `gtx` endpoint with MyMemory fallback). One request per comment, a few in parallel; results are cached in `localStorage['guestbook-translations']` keyed `id|targetLang` (capped at 300 entries).
 
 **Guestbook (`/guestbook`, Firebase Firestore).** Visitors post comments that stay hidden until the owner sets `approved=true` in the Firebase Console. `src/lib/firebase.js` initializes Firestore (`db = null` when env is missing); `src/lib/guestbook.js` holds reads/writes, avatar resizing (canvas → 96px WebP data URL) and the localStorage "pending" list (`guestbook-my-comments`). Optional emails go to the write-only `guestbookPrivate` collection. Security lives in `firestore.rules` + `firestore.indexes.json` (deploy manually: `npx firebase-tools deploy --only firestore`; nothing deploys them automatically). The Firebase SDK loads only with the guestbook page chunk (excluded from idle prefetch in `App.jsx`). Fallback avatars: `src/assets/comment_pfps/`, exposed as `COMMENT_FALLBACK_AVATARS` in `media.js`. Toggle with `siteConfig.showGuestbook`.

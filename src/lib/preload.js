@@ -29,7 +29,7 @@ import {
   getSkillIconSrc,
   getCategoryIconSrc,
 } from './media';
-import { hasGithubToken, loadContributions } from './githubContributions';
+import { loadContributions } from './githubContributions';
 
 const CAROUSEL_KEY = 'portfolio-carousel-index'; // PhotoCarousel ile aynı anahtar
 const MAX_CONCURRENT = 3;
@@ -137,9 +137,7 @@ function buildQueue() {
   }
 
   /* 2) HAKKIMDA — GitHub commit grafiği (görseller yan fotoğraflardan sonra, kalanlardan önce) */
-  if (hasGithubToken) {
-    enqueue('github:contributions', () => loadContributions().catch(() => {}), 85, 'github');
-  }
+  enqueue('github:contributions', () => loadContributions().catch(() => {}), 85, 'github');
 
   if (limited) return;
 

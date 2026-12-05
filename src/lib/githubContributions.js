@@ -5,10 +5,7 @@
  */
 
 export const GITHUB_USERNAME = 'emre-tiryaki';
-const TOKEN = import.meta.env.VITE_GITHUB_TOKEN;
 const CACHE_KEY = `gh_contributions_${GITHUB_USERNAME}`;
-
-export const hasGithubToken = Boolean(TOKEN);
 
 function todayStr() {
   return new Date().toISOString().slice(0, 10);
@@ -34,47 +31,23 @@ function writeCache(data) {
   }
 }
 
-const GQL = `
-query($username: String!) {
-  user(login: $username) {
-    contributionsCollection {
-      contributionCalendar {
-        totalContributions
-        weeks {
-          firstDay
-          contributionDays {
-            date
-            contributionCount
-            weekday
-          }
-        }
-      }
-    }
-  }
-}`;
-
 let inflight = null;
 
-/** Önbellekten ya da GitHub GraphQL'den `{ weeks, total }` döner (tek istek). */
+/**
+ * Önbellekten ya da build'de üretilen /json/github-contributions.json'dan
+ * `{ weeks, total }` döner (tek istek). Token tarayıcıya hiç gelmez (#38).
+ */
 export function loadContributions() {
   const cached = readCache();
   if (cached) return Promise.resolve(cached);
-  if (!TOKEN) return Promise.reject(new Error('no-token'));
   if (inflight) return inflight;
 
-  inflight = fetch('https://api.github.com/graphql', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${TOKEN}` },
-    body: JSON.stringify({ query: GQL, variables: { username: GITHUB_USERNAME } }),
-  })
+  inflight = fetch('/json/github-contributions.json')
     .then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
     })
-    .then((json) => {
-      if (json.errors) throw new Error(json.errors[0]?.message);
-      const cal = json.data.user.contributionsCollection.contributionCalendar;
-      const payload = { weeks: cal.weeks, total: cal.totalContributions };
+    .then((payload) => {
       writeCache(payload);
       return payload;
     })
