@@ -14,7 +14,6 @@
       "en": "NASA Space Apps Challenge Winning Place"
     },
     "techStack": [],
-    "tags": ["Space Tech", "Navigation", "NASA"],
     "sourceCode": "https://github.com/nasa-space-58/Nasa-Space-Apps-Challenge",
     "liveDemo": null,
     "isPrivate": false,
@@ -40,7 +39,6 @@
       "en": "A popular POSIX shell based open-source CLI for searching, streaming and downloading anime from the terminal. My contributions merged upstream are listed below."
     },
     "techStack": ["Shell", "POSIX", "GitHub"],
-    "tags": ["Open Source", "CLI", "Shell"],
     "sourceCode": "https://github.com/pystardust/ani-cli",
     "isOpenSource": true,
     "contributions": [
@@ -59,7 +57,6 @@
           "en": "Pull Request merged upstream (#1938, issue #1851)"
         },
         "techStack": ["Shell", "POSIX", "GitHub"],
-        "tags": ["Open Source", "CLI", "Shell"],
         "sourceCode": "https://github.com/pystardust/ani-cli/pull/1938",
         "liveDemo": null,
         "isPrivate": false,
@@ -104,7 +101,6 @@
           "en": "Pull Request merged upstream (#1975, issue #1955)"
         },
         "techStack": ["Shell", "POSIX", "yt-dlp", "GitHub"],
-        "tags": ["Open Source", "CLI", "Shell"],
         "sourceCode": "https://github.com/pystardust/ani-cli/pull/1975",
         "liveDemo": null,
         "isPrivate": false,
@@ -149,7 +145,6 @@
           "en": "Pull Request merged upstream (#2009, issue #1977), v5.2.1"
         },
         "techStack": ["Shell", "POSIX", "ffmpeg", "yt-dlp", "GitHub"],
-        "tags": ["Open Source", "CLI", "Shell"],
         "sourceCode": "https://github.com/pystardust/ani-cli/pull/2009",
         "liveDemo": null,
         "isPrivate": false,
@@ -192,7 +187,6 @@
       "MongoDB",
       "Docker"
     ],
-    "tags": ["Go", "Microservices", "Real-Time", "Backend"],
     "sourceCode": "https://github.com/emre-tiryaki/ClearSky",
     "liveDemo": null,
     "isPrivate": false,
@@ -218,7 +212,6 @@
     },
     "achievements": null,
     "techStack": ["Go", "GitHub", "GitLab"],
-    "tags": ["Go", "CLI", "TUI"],
     "sourceCode": "https://github.com/emre-tiryaki/RepoGrab",
     "liveDemo": null,
     "isPrivate": false,
@@ -240,7 +233,6 @@
       "en": "İnüfest 3rd Place Award"
     },
     "techStack": ["Python", "YOLO11", "TrOCR", "Qwen2-VL", "Redis"],
-    "tags": ["AI", "Computer Vision", "Backend"],
     "sourceCode": null,
     "liveDemo": null,
     "isPrivate": true,
@@ -269,7 +261,6 @@
       "WebSockets",
       "Firebase"
     ],
-    "tags": ["Microservices", "AI", "Spring Boot", "FastAPI", "Fullstack"],
     "sourceCode": "https://github.com/HEGS-HABER/HEGS-SETUP",
     "liveDemo": null,
     "isPrivate": false,
@@ -296,7 +287,6 @@
       "Telemetry",
       "SQLite"
     ],
-    "tags": ["Space Tech", "Telemetry", "Simulation", "AI", "Fullstack"],
     "sourceCode": "https://github.com/inufest26/avicenna-frontend",
     "liveDemo": null,
     "isPrivate": false,
@@ -316,7 +306,6 @@
     },
     "achievements": null,
     "techStack": ["Node.js", "Express", "MongoDB", "JWT", "HTML5"],
-    "tags": ["Fullstack", "Backend", "Web"],
     "sourceCode": "https://github.com/emre-tiryaki/typing-game",
     "liveDemo": null,
     "isPrivate": false,
@@ -335,7 +324,6 @@
     },
     "achievements": null,
     "techStack": ["Bash", "Linux"],
-    "tags": ["CLI", "DevOps"],
     "sourceCode": "https://github.com/emre-tiryaki/project-toolkit",
     "liveDemo": null,
     "isPrivate": false,
@@ -363,7 +351,6 @@
       "Docker",
       "Docker Compose"
     ],
-    "tags": ["FinTech", "AI Agent", "Fullstack", "Real-Time"],
     "sourceCode": "https://github.com/inufest26/OFA",
     "liveDemo": null,
     "isPrivate": false,
