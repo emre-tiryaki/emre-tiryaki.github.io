@@ -36,13 +36,39 @@
       "en": "ani-cli"
     },
     "description": {
-      "tr": "Terminalden anime aramak, izlemek ve indirmek için kullanılan popüler POSIX shell tabanlı açık kaynak CLI aracı. Upstream'e merge edilmiş katkılarım aşağıda listelenmiştir.",
-      "en": "A popular POSIX shell based open-source CLI for searching, streaming and downloading anime from the terminal. My contributions merged upstream are listed below."
+      "tr": "ani-cli, terminalden anime aramak, izlemek ve indirmek için kullanılan popüler, POSIX shell tabanlı açık kaynak bir CLI aracıdır. Sorguyu kaynak API'de arar, sonuçları ve bölümleri fzf menüsünde listeler, seçilen bölümün akış bağlantısını çözer ve mpv/VLC ile oynatır ya da yt-dlp/ffmpeg ile indirir. İzleme geçmişi tutar, altyazılı/dublajlı seçim ve kalite ayarı sunar; davranışı CLI flag'leri ve ANI_CLI_* ortam değişkenleriyle yapılandırılır. Upstream'e merge edilmiş katkılarım (tam eşleşme modu, geçici indirme dizini, altyazı gömme) bu kartın altında listelenmiştir.",
+      "en": "ani-cli is a popular, POSIX shell based open-source CLI for searching, streaming and downloading anime from the terminal. It searches the source API for the query, lists results and episodes in an fzf menu, resolves the stream link of the chosen episode and plays it with mpv/VLC or downloads it with yt-dlp/ffmpeg. It keeps a watch history, supports sub/dub selection and quality settings, and is configured through CLI flags and ANI_CLI_* environment variables. My contributions merged upstream (exact match mode, temporary download directory, subtitle embedding) are listed under this card."
+    },
+    "achievements": {
+      "tr": "3 Pull Request upstream'e merge edildi (#1938, #1975, #2009)",
+      "en": "3 Pull Requests merged upstream (#1938, #1975, #2009)"
     },
     "techStack": ["Shell", "POSIX", "GitHub"],
     "tags": ["Open Source", "CLI", "Shell"],
     "sourceCode": "https://github.com/pystardust/ani-cli",
     "isOpenSource": true,
+    "diagram": {
+      "type": "mermaid",
+      "code": {
+        "tr": "flowchart TD\n  A[\"ani-cli #quot;sorgu#quot;\"] --> S[\"Kaynak API'de<br/>arama\"]\n  S --> P[\"fzf ile dizi<br/>ve bölüm seçimi\"]:::key\n  P --> L[\"Akış bağlantısı<br/>çözülür\"]\n  L --> M{\"-d verildi mi?\"}\n  M -->|Hayır| W([\"mpv / VLC<br/>ile oynatılır\"]):::ok\n  M -->|Evet| D([\"yt-dlp / ffmpeg<br/>ile indirilir\"]):::ok\n  W --> H[\"İzleme geçmişi<br/>güncellenir\"]",
+        "en": "flowchart TD\n  A[\"ani-cli #quot;query#quot;\"] --> S[\"Search the<br/>source API\"]\n  S --> P[\"Pick show and<br/>episode with fzf\"]:::key\n  P --> L[\"Resolve the<br/>stream link\"]\n  L --> M{\"-d given?\"}\n  M -->|No| W([\"Play with<br/>mpv / VLC\"]):::ok\n  M -->|Yes| D([\"Download with<br/>yt-dlp / ffmpeg\"]):::ok\n  W --> H[\"Update watch<br/>history\"]"
+      },
+      "label": {
+        "tr": "Akış: sorgu kaynak API'de aranır, dizi ve bölüm fzf ile seçilir, akış bağlantısı çözülür. -d verilmişse bölüm indirilir; aksi halde oynatıcıda açılır ve izleme geçmişi güncellenir.",
+        "en": "Flow: the query is searched on the source API, the show and episode are picked with fzf and the stream link is resolved. With -d the episode is downloaded; otherwise it opens in the player and the watch history is updated."
+      }
+    },
+    "usage": {
+      "language": "bash",
+      "code": {
+        "tr": "# Ara, seç ve izle\nani-cli \"one piece\"\n\n# Belirli bir bölümü dublajlı ve 1080p izle\nani-cli --dub -q 1080 -e 5 \"jujutsu kaisen\"\n\n# Geçmişten kaldığın yerden devam et\nani-cli -c\n\n# 1-5. bölümleri indir\nani-cli -d -e 1-5 \"violet evergarden\"\n\n# VLC ile oynat\nani-cli -v \"frieren\"",
+        "en": "# Search, pick and watch\nani-cli \"one piece\"\n\n# Watch a specific episode dubbed in 1080p\nani-cli --dub -q 1080 -e 5 \"jujutsu kaisen\"\n\n# Continue from your watch history\nani-cli -c\n\n# Download episodes 1-5\nani-cli -d -e 1-5 \"violet evergarden\"\n\n# Play with VLC\nani-cli -v \"frieren\""
+      },
+      "note": {
+        "tr": "Gereksinimler: curl, sed, grep, fzf ve bir oynatıcı (mpv, VLC veya IINA); indirme için yt-dlp/ffmpeg. Tüm seçenekler için: ani-cli -h",
+        "en": "Requirements: curl, sed, grep, fzf and a player (mpv, VLC or IINA); yt-dlp/ffmpeg for downloads. For all options: ani-cli -h"
+      }
+    },
     "contributions": [
       {
         "id": "ani-cli-exact-match",
