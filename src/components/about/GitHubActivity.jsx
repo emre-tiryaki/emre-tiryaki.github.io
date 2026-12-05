@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { FiExternalLink } from 'react-icons/fi';
 import { useTranslation } from '../../hooks/translation';
-import { GITHUB_USERNAME, hasGithubToken, readCache, loadContributions } from '../../lib/githubContributions';
+import { GITHUB_USERNAME, readCache, loadContributions } from '../../lib/githubContributions';
 import { THEME_COLORS } from '../../theme';
 
 const { accent, surface } = THEME_COLORS;
@@ -99,11 +99,6 @@ export default function GitHubActivity() {
 
   /* Fetch — veri çoğunlukla arka plan ön yüklemesiyle önbellekte hazırdır */
   useEffect(() => {
-    if (!hasGithubToken) {
-      queueMicrotask(() => setStatus('no-token'));
-      return;
-    }
-
     const cached = readCache();
     if (cached) {
       queueMicrotask(() => {
@@ -221,7 +216,7 @@ export default function GitHubActivity() {
           </svg>
         )}
 
-        {(status === 'no-token' || status === 'error') && (
+        {status === 'error' && (
           <p style={{ color: '#475569', fontSize: '0.75rem', textAlign: 'center', padding: '2rem 0' }}>
             {t('about.githubError')}
           </p>
