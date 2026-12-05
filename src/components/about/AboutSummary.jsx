@@ -6,7 +6,7 @@ export default function AboutSummary() {
 
   return (
     <div
-      className="relative flex flex-col justify-start overflow-visible transition-all duration-300 w-full"
+      className="hc-surface relative flex flex-col justify-start overflow-visible transition-all duration-300 w-full"
       style={{
         padding: '1.25rem 1.5rem',
         background: 'rgba(255, 255, 255, 0.03)',

@@ -2,14 +2,14 @@ import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import PageLayout from '../components/layout/PageLayout';
 import ExperienceCard from '../components/experience/ExperienceCard';
-import TimelineNode from '../components/experience/TimelineNode';
+import TimelineRow from '../components/experience/TimelineRow';
 import ExperienceDetailView from '../components/experience/ExperienceDetailView';
 import experienceData from '../data/experience.json';
 import projectsData from '../data/projects.json';
 import { useTranslation } from '../hooks/translation';
 import { useScrollMask } from '../hooks/useScrollMask';
 import { EXPERIENCE_TYPE_CONFIG } from '../theme';
-import Button from '../components/ui/Button';
+import FilterSidebar from '../components/ui/FilterSidebar';
 import FilterChips from '../components/ui/FilterChips';
 import MobileSheet from '../components/ui/MobileSheet';
 import { useMediaQuery, MEDIA } from '../hooks/useMediaQuery';
@@ -58,66 +58,20 @@ export default function ExperiencePage() {
       const isSelected = activeExperience?.id === item.id;
 
       return (
-        <div
+        <TimelineRow
           key={item.id}
-          style={{
-            display: 'flex',
-            alignItems: 'stretch',
-            gap: isPhone ? '0.75rem' : '1.25rem',
-            position: 'relative',
-          }}
+          color={dotColor}
+          nextColor={nextColor}
+          selected={isSelected}
+          listGap={isCompact ? 1 : 1.25}
+          columnGap={isPhone ? '0.75rem' : '1.25rem'}
         >
-          {/* Left Column: Node + Connector to next node */}
-          <div
-            style={{
-              width: '2.25rem',
-              flexShrink: 0,
-              position: 'relative',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-            }}
-          >
-            {/* Glowing Concentric Jewel Node on the line */}
-            <TimelineNode color={dotColor} selected={isSelected} style={{ marginTop: '1.2rem' }} />
-
-            {/* Dynamic Gradient Connector line to the next dot */}
-            {nextColor && (
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '3.45rem',
-                  bottom: isCompact ? '-2.2rem' : '-2.45rem',
-                  width: '2px',
-                  left: '50%',
-                  transform: 'translateX(-50%)',
-                  background: `linear-gradient(to bottom, ${dotColor} 0%, ${nextColor} 100%)`,
-                  boxShadow: `0 0 8px ${dotColor}40`,
-                  zIndex: 1,
-                }}
-              >
-                <div
-                  style={{
-                    position: 'absolute',
-                    inset: '-2px -2px',
-                    background: `linear-gradient(to bottom, ${dotColor}50 0%, ${nextColor}50 100%)`,
-                    filter: 'blur(3px)',
-                    pointerEvents: 'none',
-                  }}
-                />
-              </div>
-            )}
-          </div>
-
-          {/* Card */}
-          <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-            <ExperienceCard
-              {...item}
-              isSelected={isSelected}
-              onClick={() => handleCardClick(item.id)}
-            />
-          </div>
-        </div>
+          <ExperienceCard
+            {...item}
+            isSelected={isSelected}
+            onClick={() => handleCardClick(item.id)}
+          />
+        </TimelineRow>
       );
     })
   );
@@ -253,36 +207,12 @@ export default function ExperiencePage() {
           gap: '0.5rem',
           minHeight: 0,
         }}>
-          <p style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem' }}>
-            {t('experience.filter')}
-          </p>
-          {availableTypes.map((type) => {
-            const isActive = activeType === type;
-            const dotColor = TYPE_DOT_COLOR[type] || null;
-            return (
-              <Button
-                key={type}
-                variant="secondary"
-                onClick={() => setActiveType(type)}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: '0.6rem',
-                  justifyContent: 'flex-start', width: '100%',
-                  background: isActive ? (dotColor ? `${dotColor}20` : 'rgba(249,115,22,0.15)') : 'rgba(255,255,255,0.04)',
-                  boxShadow: isActive && dotColor ? `inset 0 0 0 1px ${dotColor}60` : 'inset 0 0 0 1px rgba(255,255,255,0.08)',
-                  color: isActive ? (dotColor || '#f97316') : '#94a3b8',
-                }}
-              >
-                {dotColor && (
-                  <span style={{
-                    width: '0.55rem', height: '0.55rem', borderRadius: '50%', flexShrink: 0,
-                    background: dotColor,
-                    boxShadow: isActive ? `0 0 8px ${dotColor}` : 'none',
-                  }} />
-                )}
-                {t(`experience.types.${type}`)}
-              </Button>
-            );
-          })}
+          <FilterSidebar
+            label={t('experience.filter')}
+            options={typeChipOptions}
+            active={activeType}
+            onChange={setActiveType}
+          />
         </div>
       </div>
     </PageLayout>

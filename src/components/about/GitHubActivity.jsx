@@ -9,10 +9,11 @@ const { accent, surface } = THEME_COLORS;
 
 function countToColor(n) {
   if (n === 0)  return THEME_COLORS.background.tertiary;
-  if (n < 4)   return '#7c2d12';
-  if (n < 8)   return '#c2410c';
-  if (n < 16)  return accent.dark;
-  return accent.light;
+  // Tek renk tonu, artan opaklık: yoğunluk tek bir ölçek olarak okunur
+  if (n < 4)   return accent.a35;
+  if (n < 8)   return accent.a60;
+  if (n < 16)  return 'rgba(249, 115, 22, 0.8)';
+  return accent.primary;
 }
 
 /* Derive month label positions from weeks */

@@ -42,7 +42,7 @@ export default function ProjectListCard({ project, isSelected, onClick, groupCou
       }}
       aria-expanded={groupCount ? !!isExpanded : undefined}
       aria-pressed={groupCount ? undefined : !!isSelected}
-      className="group relative flex shrink-0 flex-col justify-between gap-3 overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-0.5"
+      className="hc-surface group relative flex shrink-0 flex-col justify-between gap-3 overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-0.5"
       style={{
         position: 'relative',
         padding: '1.1rem clamp(1rem, 4vw, 1.35rem)',

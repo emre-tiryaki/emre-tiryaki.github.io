@@ -425,7 +425,12 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   top: clamp(calc(var(--gb-ch) / 2 + 0.25rem), var(--y), calc(100% - var(--gb-ch) / 2 - 0.25rem));
   z-index: var(--z);
   transform: translate(-50%, -50%) rotate(var(--r));
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  transition:
+    transform 220ms ease,
+    left 450ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    top 450ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease;
   animation: gb-pop 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: var(--d);
 }
@@ -441,6 +446,9 @@ h1, h2, h3, h4, h5, h6, .font-serif {
 }
 .gb-tile { touch-action: none; user-select: none; -webkit-user-select: none; }
 .gb-tile--drag {
+  /* Sürüklerken CSS sınırı yok: kenar esnemesini JS (rubberband) hesaplar */
+  left: var(--x);
+  top: var(--y);
   z-index: 160;
   cursor: grabbing !important;
   animation: none;
@@ -594,4 +602,36 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   font-size: 0.7rem;
   line-height: 1.25rem;
   text-align: center;
+}
+
+/* ── Erişilebilirlik tercihleri ──
+   Bileşenler stilleri inline verdiği için kurallar !important ile uygulanır. */
+
+/* Saydamlığı azalt: yarı saydam/bulanık yüzeyler opak olur */
+@media (prefers-reduced-transparency: reduce) {
+  .translucent {
+    background: #121212 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .scrim {
+    background: #000 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .btn, .carousel-arrow, .help-tip__bubble {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .btn--secondary { --btn-bg: #1f1f1f; }
+  .carousel-arrow { background: #121212; }
+}
+
+/* Kontrastı artır: kenarlıklar belirginleşir, ikincil metin açılır */
+@media (prefers-contrast: more) {
+  .hc-surface { border-color: rgba(255, 255, 255, 0.55) !important; }
+  .btn--secondary, .btn--ghost { --btn-border: rgba(255, 255, 255, 0.55); }
+  .carousel-arrow { border-color: rgba(255, 255, 255, 0.6); }
+  .help-tip__bubble { border-color: rgba(255, 255, 255, 0.6); }
+  .text-neutral-400, .text-neutral-500, .text-slate-400, .text-slate-500 { color: #d4d4d8 !important; }
 }

@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, animate, useMotionValue, useReducedMotion } from 'framer-motion';
 import { FiArrowLeft } from 'react-icons/fi';
 import { useTranslation } from '../../hooks/translation';
 import { THEME_COLORS } from '../../theme';
+import { project, releaseVelocity } from '../../lib/gesture';
 
 const { surface } = THEME_COLORS;
+const SHEET_SPRING = { type: 'spring', bounce: 0, duration: 0.4 };
 
 /** Bu sheet'ten sonra body'ye eklenmiş başka bir overlay (lightbox, PDF modal) var mı? */
 function hasOverlayAbove(node) {
@@ -23,12 +25,44 @@ function hasOverlayAbove(node) {
  * - Geri butonu, Escape ve tarayıcının/Android'in geri tuşu ile kapanır.
  * - Açılınca odağı geri butonuna taşır, kapanınca tetikleyen elemana döndürür.
  * - Çentikli cihazlar için safe-area boşluklarına uyar.
+ * - Sağdan gelir; sol kenardan parmakla sağa sürüklenerek kapatılabilir.
  */
 export default function MobileSheet({ open, onClose, title, children }) {
   const { t } = useTranslation();
   const rootRef = useRef(null);
   const backRef = useRef(null);
   const onCloseRef = useRef(onClose);
+  const x = useMotionValue(0);
+  const reduceMotion = useReducedMotion();
+  const drag = useRef(null);
+
+  // Sol kenardan sürükleme: parmakla 1:1 hareket, bırakınca hız ile varış noktası tahmin edilir
+  const onEdgeDown = (e) => {
+    if (reduceMotion) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    x.stop();
+    drag.current = { offset: e.clientX - x.get(), history: [{ x: e.clientX, t: e.timeStamp }] };
+  };
+  const onEdgeMove = (e) => {
+    const d = drag.current;
+    if (!d) return;
+    x.set(Math.max(0, e.clientX - d.offset));
+    d.history.push({ x: e.clientX, t: e.timeStamp });
+    if (d.history.length > 6) d.history.shift();
+  };
+  const onEdgeUp = () => {
+    const d = drag.current;
+    if (!d) return;
+    drag.current = null;
+    const velocity = releaseVelocity(d.history);
+    const width = rootRef.current?.offsetWidth || window.innerWidth;
+    if (x.get() + project(velocity) > width / 2) {
+      // Parmağın hızı devralınır; panel atıldığı yöne gidip kapanır
+      animate(x, width, { ...SHEET_SPRING, duration: 0.35, velocity, onComplete: () => onCloseRef.current() });
+    } else {
+      animate(x, 0, { ...SHEET_SPRING, velocity });
+    }
+  };
   useEffect(() => {
     onCloseRef.current = onClose;
   });
@@ -68,11 +102,14 @@ export default function MobileSheet({ open, onClose, title, children }) {
           role="dialog"
           aria-modal="true"
           aria-label={title}
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 24 }}
-          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="translucent"
+          // Aynı yoldan girer ve çıkar: sağdan gelir, sağa gider
+          initial={reduceMotion ? { opacity: 0 } : { x: '100%' }}
+          animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
+          exit={reduceMotion ? { opacity: 0 } : { x: '100%' }}
+          transition={SHEET_SPRING}
           style={{
+            x,
             position: 'fixed',
             inset: 0,
             zIndex: 60,
@@ -83,6 +120,15 @@ export default function MobileSheet({ open, onClose, title, children }) {
             WebkitBackdropFilter: 'blur(18px)',
           }}
         >
+          {/* Kenardan geri kaydırma alanı */}
+          <div
+            aria-hidden="true"
+            onPointerDown={onEdgeDown}
+            onPointerMove={onEdgeMove}
+            onPointerUp={onEdgeUp}
+            onPointerCancel={onEdgeUp}
+            style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: '1.25rem', zIndex: 2, touchAction: 'none' }}
+          />
           {/* Header */}
           <div
             style={{

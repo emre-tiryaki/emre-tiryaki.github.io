@@ -8,50 +8,18 @@ import { useTranslation } from '../hooks/translation';
 import { useScrollMask } from '../hooks/useScrollMask';
 import { THEME_COLORS } from '../theme';
 
-const { accent, surface } = THEME_COLORS;
+const { accent } = THEME_COLORS;
 
-const HEADER_STYLES = {
-  compact: {
-    background: `linear-gradient(90deg, ${accent.a08} 0%, ${surface.white025} 80%, transparent 100%)`,
-    boxShadow: '0 4px 16px rgba(0, 0, 0, 0.3)',
-  },
-  wide: {
-    background: `linear-gradient(90deg, ${accent.bgSubtle} 0%, ${surface.white03} 70%, transparent 100%)`,
-    boxShadow: '0 4px 18px rgba(0, 0, 0, 0.35)',
-  },
-};
-
-function GroupHeader({ variant, certs }) {
+// Bölüm başlığı: arka plan şeridi yok; kurum adı kendi yazımıyla, yanında sertifika sayısı
+function GroupHeader({ certs }) {
   const { t, tData } = useTranslation();
   return (
-    <div
-      className="flex items-center justify-between gap-3 px-5 py-2.5 rounded-xl select-none"
-      style={{
-        ...HEADER_STYLES[variant],
-        border: `1px solid ${surface.white08}`,
-        marginBottom: '1rem',
-      }}
-    >
-      <h2
-        className="text-xs font-extrabold uppercase tracking-wider text-slate-100 m-0"
-        style={{ paddingLeft: '0.5rem' }}
-      >
+    <div className="flex items-baseline justify-between gap-3 select-none" style={{ padding: '0 0.25rem', marginBottom: '0.75rem' }}>
+      <h2 className="text-xl font-bold text-slate-100 m-0">
         {tData(certs[0].authority)}
       </h2>
-
       {certs.length > 1 && (
-        <span
-          style={{
-            padding: '0.25rem 0.65rem',
-            borderRadius: '0.5rem',
-            fontSize: '0.75rem',
-            fontWeight: 700,
-            background: accent.a12,
-            border: `1px solid ${accent.a35}`,
-            color: accent.light,
-            whiteSpace: 'nowrap',
-          }}
-        >
+        <span style={{ fontSize: '0.85rem', fontWeight: 600, color: accent.light, whiteSpace: 'nowrap' }}>
           {t('certifications.countLabel', { n: certs.length })}
         </span>
       )}
@@ -108,7 +76,7 @@ export default function CertificationsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {compactGroups.map(([key, certs]) => (
                 <div key={key} className="flex flex-col">
-                  <GroupHeader variant="compact" certs={certs} />
+                  <GroupHeader certs={certs} />
 
                   <div className="grid grid-cols-1 gap-4 flex-1">
                     {certs.map((cert) => (
@@ -123,7 +91,7 @@ export default function CertificationsPage() {
           {/* Multi-item Groups (e.g. Anthropic) */}
           {multiGroups.map(([key, certs]) => (
             <div key={key}>
-              <GroupHeader variant="wide" certs={certs} />
+              <GroupHeader certs={certs} />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {certs.map((cert) => (

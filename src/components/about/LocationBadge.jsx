@@ -5,7 +5,7 @@ export default function LocationBadge() {
 
   return (
     <span
-      className="group relative inline-flex items-center justify-around gap-2 rounded-full select-none cursor-default whitespace-nowrap shrink-0"
+      className="hc-surface group relative inline-flex items-center justify-around gap-2 rounded-full select-none cursor-default whitespace-nowrap shrink-0"
       style={{
         padding: '0.5rem 1.25rem',
         background: 'rgba(255, 255, 255, 0.03)',
@@ -14,7 +14,7 @@ export default function LocationBadge() {
     >
       {/* Pulsing location dot */}
       <span className="relative flex h-2 w-2 shrink-0">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-50" />
+        <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-orange-400 opacity-50" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-500" />
       </span>
 

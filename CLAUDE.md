@@ -33,6 +33,8 @@ There is no test suite. `main` is protected: every change goes through a PR, and
 
 **Theme tokens.** `src/theme/theme.js` is the single source of truth for colors, glows, and per-type configs (`THEME_COLORS`, `PROJECT_CATEGORY_CONFIG`, `getExperienceTypeConfig`). Components should import from `src/theme` rather than hardcode `rgba`/hex. `src/index.css`'s `@theme {}` block holds only font variables (no colour tokens), so colours are changed in `theme.js` alone.
 
+**Gestures & accessibility.** `src/lib/gesture.js` holds `project` (momentum landing point) and `releaseVelocity`, used by the photo carousel and the `MobileSheet` edge-swipe; guestbook tiles rubber-band at the stage edges (`CommentTile.jsx`). Because components style inline, accessibility media queries in `index.css` target marker classes with `!important`: `.translucent` / `.scrim` become opaque under `prefers-reduced-transparency`, `.hc-surface` gets defined borders under `prefers-contrast: more`. Tag new blurred surfaces and cards with these classes. Reduced motion is handled by `MotionConfig reducedMotion="user"` plus explicit checks in `TypewriterText` and `StarfieldBackground`.
+
 **Asset registry.** `src/lib/media.js` centralizes asset URLs (`new URL(..., import.meta.url)` / `import.meta.glob`) and the Devicon CDN base. Data files refer to icons by key: `custom:*` keys in skills/education JSON map to local assets here, other keys fall back to `${DEVICON_BASE}${icon}.svg`. Certification logos resolve via `authorityKey`. Register new local icons/logos in this file instead of importing them in components.
 
 **External services (client-side).**

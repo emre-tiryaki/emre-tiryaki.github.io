@@ -70,6 +70,7 @@ export default function Navbar() {
       }}
     >
       <nav
+        className="translucent hc-surface"
         style={{
           // Menü açıkken arka plan örtüsünün (z-40) üstünde kalsın; kapatma (X) butonu görünür olsun
           position: 'relative',
@@ -210,14 +211,14 @@ export default function Navbar() {
         {menuOpen && (
           <>
             <motion.div
-              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+              className="scrim fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               onClick={() => setMenuOpen(false)}
             />
             <motion.nav
               id="mobile-nav-menu"
               aria-label={t('nav.menu')}
-              className="fixed z-50 flex flex-col gap-1"
+              className="translucent hc-surface fixed z-50 flex flex-col gap-1"
               style={{
                 top: 'calc(5.25rem + env(safe-area-inset-top))',
                 left: 'max(1rem, env(safe-area-inset-left))',

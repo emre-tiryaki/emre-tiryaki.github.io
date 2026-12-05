@@ -2,11 +2,13 @@ import { useState, useMemo } from 'react';
 import PageLayout from '../components/layout/PageLayout';
 import ProjectListCard from '../components/projects/ProjectListCard';
 import ProjectDetailView from '../components/projects/ProjectDetailView';
+import TimelineRow from '../components/experience/TimelineRow';
+import { getProjectCategoryKey } from '../components/projects/projectAwards';
 import projectsData from '../data/projects.json';
 import { useTranslation } from '../hooks/translation';
 import { useScrollMask } from '../hooks/useScrollMask';
 import { PROJECT_CATEGORY_CONFIG } from '../theme';
-import Button from '../components/ui/Button';
+import FilterSidebar from '../components/ui/FilterSidebar';
 import FilterChips from '../components/ui/FilterChips';
 import MobileSheet from '../components/ui/MobileSheet';
 import { useMediaQuery, MEDIA } from '../hooks/useMediaQuery';
@@ -28,9 +30,13 @@ const CATEGORY_FLAG = {
 
 const AVAILABLE_CATEGORIES = ['all', 'competition', 'hackathon', 'openSource'];
 
+/* Zaman çizelgesi düğümü rengi: kartın kategori rengiyle aynı */
+const nodeColor = (project) => PROJECT_CATEGORY_CONFIG[getProjectCategoryKey(project)]?.color || '#f97316';
+
 export default function ProjectsPage() {
   const { t, tData } = useTranslation();
   const isCompact = useMediaQuery(MEDIA.COMPACT);
+  const isPhone = useMediaQuery(MEDIA.PHONE);
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedId, setSelectedId] = useState(null);
   const [expandedIds, setExpandedIds] = useState(() => new Set());
@@ -81,50 +87,62 @@ export default function ProjectsPage() {
         {t('projects.noResults')}
       </p>
     ) : (
-      filtered.map((project) => {
+      filtered.map((project, index) => {
+        const next = filtered[index + 1];
+        const rowProps = {
+          color: nodeColor(project),
+          nextColor: next ? nodeColor(next) : null,
+          listGap: 1,
+          columnGap: isPhone ? '0.75rem' : '1.25rem',
+        };
         if (!project.contributions) {
+          const isSelected = activeProject?.id === project.id;
           return (
-            <ProjectListCard
-              key={project.id}
-              project={project}
-              isSelected={activeProject?.id === project.id}
-              onClick={() => handleCardClick(project.id)}
-            />
+            <TimelineRow key={project.id} {...rowProps} selected={isSelected}>
+              <ProjectListCard
+                project={project}
+                isSelected={isSelected}
+                onClick={() => handleCardClick(project.id)}
+              />
+            </TimelineRow>
           );
         }
         const isExpanded = expandedIds.has(project.id);
         const hasActiveChild = project.contributions.some((c) => c.id === activeProject?.id);
+        const isGroupSelected = activeProject?.id === project.id || hasActiveChild;
         return (
-          <div key={project.id} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <ProjectListCard
-              project={project}
-              isSelected={activeProject?.id === project.id || (hasActiveChild && !isExpanded)}
-              groupCount={project.contributions.length}
-              isExpanded={isExpanded}
-              onClick={() => toggleGroup(project.id)}
-            />
-            {isExpanded && (
-              <div
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.75rem',
-                  marginLeft: '0.9rem',
-                  paddingLeft: '0.9rem',
-                  borderLeft: `2px solid ${PROJECT_CATEGORY_CONFIG.openSource.borderInactive}`,
-                }}
-              >
-                {project.contributions.map((child) => (
-                  <ProjectListCard
-                    key={child.id}
-                    project={child}
-                    isSelected={activeProject?.id === child.id}
-                    onClick={() => handleCardClick(child.id)}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+          <TimelineRow key={project.id} {...rowProps} selected={isGroupSelected}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <ProjectListCard
+                project={project}
+                isSelected={activeProject?.id === project.id || (hasActiveChild && !isExpanded)}
+                groupCount={project.contributions.length}
+                isExpanded={isExpanded}
+                onClick={() => toggleGroup(project.id)}
+              />
+              {isExpanded && (
+                <div
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.75rem',
+                    marginLeft: '0.9rem',
+                    paddingLeft: '0.9rem',
+                    borderLeft: `2px solid ${PROJECT_CATEGORY_CONFIG.openSource.borderInactive}`,
+                  }}
+                >
+                  {project.contributions.map((child) => (
+                    <ProjectListCard
+                      key={child.id}
+                      project={child}
+                      isSelected={activeProject?.id === child.id}
+                      onClick={() => handleCardClick(child.id)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          </TimelineRow>
         );
       })
     )
@@ -203,7 +221,7 @@ export default function ProjectsPage() {
         {/* ══ LEFT: Scrollable project list ══ */}
         <div
           style={{
-            width: '400px',
+            width: '470px',
             flexShrink: 0,
             position: 'relative',
             overflow: 'hidden',
@@ -264,66 +282,12 @@ export default function ProjectsPage() {
             minHeight: 0,
           }}
         >
-          <p
-            style={{
-              fontSize: '0.7rem',
-              fontWeight: 700,
-              color: '#64748b',
-              textTransform: 'uppercase',
-              letterSpacing: '0.1em',
-              marginBottom: '0.5rem',
-            }}
-          >
-            {t('projects.filter')}
-          </p>
-
-          {AVAILABLE_CATEGORIES.map((cat) => {
-            const isActive = activeCategory === cat;
-            const dotColor = CATEGORY_DOT_COLOR[cat] || null;
-            return (
-              <Button
-                key={cat}
-                variant="secondary"
-                onClick={() => setActiveCategory(cat)}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.6rem',
-                  justifyContent: 'flex-start',
-                  width: '100%',
-                  padding: '0.45rem 0.75rem',
-                  borderRadius: '0.65rem',
-                  background: isActive
-                    ? dotColor
-                      ? `${dotColor}20`
-                      : 'rgba(249, 115, 22, 0.15)'
-                    : 'rgba(255, 255, 255, 0.04)',
-                  boxShadow:
-                    isActive && dotColor
-                      ? `inset 0 0 0 1.5px ${dotColor}70, 0 0 12px ${dotColor}25`
-                      : 'inset 0 0 0 1px rgba(255, 255, 255, 0.08)',
-                  color: isActive ? dotColor || '#f97316' : '#94a3b8',
-                  transition: 'all 0.18s ease',
-                }}
-              >
-                {dotColor && (
-                  <span
-                    style={{
-                      width: '0.55rem',
-                      height: '0.55rem',
-                      borderRadius: '50%',
-                      flexShrink: 0,
-                      background: dotColor,
-                      boxShadow: isActive ? `0 0 8px ${dotColor}` : 'none',
-                    }}
-                  />
-                )}
-                <span style={{ fontWeight: isActive ? 700 : 500, fontSize: '0.82rem' }}>
-                  {t(`projects.categories.${cat}`)}
-                </span>
-              </Button>
-            );
-          })}
+          <FilterSidebar
+            label={t('projects.filter')}
+            options={categoryChipOptions}
+            active={activeCategory}
+            onChange={setActiveCategory}
+          />
         </div>
       </div>
     </PageLayout>
