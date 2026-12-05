@@ -46,9 +46,10 @@ export default function PhotoCarousel() {
     localStorage.setItem(CAROUSEL_KEY, String(index));
   }, [index]);
 
-  // Fare tekerleği / touchpad: ilk belirgin kaydırmada hemen tek fotoğraf geçilir.
-  // Fare tekerleğinde her tık bir fotoğraf (en sık 250ms'de bir). Touchpad hamlesi
-  // ataletle uzun sürer; hamle bitene (kısa sessizlik) kadar yeni geçiş yapılmaz.
+  // Fare tekerleği: her tık (satır/sayfa modu ya da yatay bileşensiz tam sayı ≥100 delta)
+  // bir fotoğraf geçer; hızlı art arda tıklar düşürülmez.
+  // Touchpad: ilk belirgin kaydırmada tek fotoğraf geçilir; hamle ataletle uzun sürer,
+  // hamle bitene (kısa sessizlik) kadar yeni geçiş yapılmaz.
   useEffect(() => {
     const el = containerRef.current;
     if (!el || total < 2) return undefined;
@@ -57,7 +58,6 @@ export default function PhotoCarousel() {
     let acc = 0;
     let locked = false;
     let idle = null;
-    let unlock = null;
 
     const onWheel = (e) => {
       const unit = e.deltaMode === 1 ? LINE : e.deltaMode === 2 ? el.offsetHeight : 1;
@@ -66,6 +66,14 @@ export default function PhotoCarousel() {
       const delta = Math.abs(dx) > Math.abs(dy) ? dx : dy;
       if (!delta) return;
       e.preventDefault();
+
+      const discrete = e.deltaMode !== 0 || (e.deltaX === 0 && Number.isInteger(e.deltaY) && Math.abs(e.deltaY) >= 100);
+      if (discrete) {
+        if (delta > 0) handleNext(); else handlePrev();
+        acc = 0;
+        return;
+      }
+
       clearTimeout(idle);
       idle = setTimeout(() => { locked = false; acc = 0; }, 160);
       if (locked) return;
@@ -74,17 +82,12 @@ export default function PhotoCarousel() {
       if (acc > 0) handleNext(); else handlePrev();
       locked = true;
       acc = 0;
-      if (Math.abs(delta) >= 50) {
-        clearTimeout(unlock);
-        unlock = setTimeout(() => { locked = false; }, 250);
-      }
     };
 
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => {
       el.removeEventListener('wheel', onWheel);
       clearTimeout(idle);
-      clearTimeout(unlock);
     };
   }, [total]); // eslint-disable-line react-hooks/exhaustive-deps
 
