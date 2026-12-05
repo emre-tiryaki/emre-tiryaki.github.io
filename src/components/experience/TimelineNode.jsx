@@ -1,4 +1,4 @@
-/** Zaman çizelgesi düğümü: sade halka + merkez nokta. Tek kaynak (ExperiencePage + guestbook). */
+/** Zaman çizelgesi düğümü: parlayan, iç içe "mücevher" daire. Tek kaynak (ExperiencePage + guestbook). */
 export default function TimelineNode({ color, selected = false, style }) {
   return (
     <div
@@ -9,24 +9,39 @@ export default function TimelineNode({ color, selected = false, style }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#1c1c1e',
-        border: `1.5px solid ${selected ? color : `${color}66`}`,
-        boxShadow: selected ? `0 0 0 4px ${color}26` : 'none',
+        background: 'radial-gradient(circle at center, rgba(26,26,32,0.98) 0%, rgba(10,10,14,0.98) 100%)',
+        border: selected ? `2px solid ${color}` : `1.5px solid ${color}`,
+        boxShadow: selected
+          ? `0 0 22px ${color}, 0 0 8px ${color}, inset 0 0 10px ${color}`
+          : `0 0 14px ${color}55, 0 0 6px ${color}80, inset 0 0 8px ${color}25`,
         position: 'relative',
         zIndex: 3,
-        transition: 'border-color 200ms ease, box-shadow 300ms cubic-bezier(0.25, 1, 0.5, 1)',
+        transition: 'all 0.2s ease',
         ...style,
       }}
     >
       <div
         style={{
-          width: selected ? '0.625rem' : '0.5rem',
-          height: selected ? '0.625rem' : '0.5rem',
+          width: '1.15rem',
+          height: '1.15rem',
           borderRadius: '50%',
-          background: color,
-          transition: 'width 300ms cubic-bezier(0.25, 1, 0.5, 1), height 300ms cubic-bezier(0.25, 1, 0.5, 1)',
+          background: `${color}18`,
+          border: `1px solid ${color}40`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
         }}
-      />
+      >
+        <div
+          style={{
+            width: '0.45rem',
+            height: '0.45rem',
+            borderRadius: '50%',
+            background: color,
+            boxShadow: `0 0 8px ${color}`,
+          }}
+        />
+      </div>
     </div>
   );
 }
