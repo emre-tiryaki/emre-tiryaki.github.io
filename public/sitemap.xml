@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Keep in sync with PAGE_ROUTES in vite.config.js; drop /guestbook if siteConfig.showGuestbook is off. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://emre-tiryaki.github.io/</loc></url>
+  <url><loc>https://emre-tiryaki.github.io/about</loc></url>
+  <url><loc>https://emre-tiryaki.github.io/skills</loc></url>
+  <url><loc>https://emre-tiryaki.github.io/education</loc></url>
+  <url><loc>https://emre-tiryaki.github.io/experience</loc></url>
+  <url><loc>https://emre-tiryaki.github.io/projects</loc></url>
+  <url><loc>https://emre-tiryaki.github.io/certifications</loc></url>
+  <url><loc>https://emre-tiryaki.github.io/guestbook</loc></url>
+  <url><loc>https://emre-tiryaki.github.io/work-with-me</loc></url>
+</urlset>
