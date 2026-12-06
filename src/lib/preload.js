@@ -142,9 +142,10 @@ function buildQueue() {
   if (limited) return;
 
   /* 3) Beceriler */
+  // custom:* keys are local assets (queued below); passing them to getSkillIconSrc builds a Devicon URL that 404s
   skills.forEach((g) => {
     if (g.categoryIcon) addImage(getCategoryIconSrc(g.categoryIcon), 50, 'skills');
-    (g.items || []).forEach((it) => it.icon && !String(it.icon).startsWith('custom:agent') &&
+    (g.items || []).forEach((it) => it.icon && !String(it.icon).startsWith('custom:') &&
       addImage(getSkillIconSrc(it.icon), 48, 'skills'));
   });
   Object.values(SKILL_CUSTOM_ICONS).forEach((u) => addImage(u, 48, 'skills'));
