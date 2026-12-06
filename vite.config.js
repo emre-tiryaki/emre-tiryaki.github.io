@@ -10,15 +10,19 @@ import { githubContributions } from './vite-plugin-github-contributions.js';
 // sunucu tarafında bulunamaz → 404 verir. Çözüm: build sonrası dist/404.html'i
 // index.html kopyası yapmak. Pages 404'te bu dosyayı serve eder, React Router
 // client-side route'u çözer.
+const PAGE_ROUTES = ['about', 'skills', 'education', 'experience', 'projects', 'certifications', 'guestbook', 'work-with-me'];
+
 function spaFallback() {
   return {
     name: 'spa-fallback-404',
     closeBundle() {
       const index = resolve('dist', 'index.html');
       const notFound = resolve('dist', '404.html');
-      if (existsSync(index) && !existsSync(notFound)) {
-        copyFileSync(index, notFound);
-      }
+      if (!existsSync(index)) return;
+      if (!existsSync(notFound)) copyFileSync(index, notFound);
+      // Pages serves /about from about.html with HTTP 200; 404.html alone answers deep links with a 404 status.
+      // Keep in sync with the routes in src/App.jsx (/admin and /json are left out on purpose).
+      for (const route of PAGE_ROUTES) copyFileSync(index, resolve('dist', `${route}.html`));
     },
   };
 }
