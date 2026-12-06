@@ -39,4 +39,4 @@ jobs:
       # Secret'lar fork PR'larında yok; firebase/github token olmadan da build geçmeli.
       - run: npm run build
       - name: Check SPA fallback output
-        run: test -f dist/404.html && test -f dist/json/all.json
+        run: test -f dist/404.html && test -f dist/about.html && test -f dist/json/all.json
