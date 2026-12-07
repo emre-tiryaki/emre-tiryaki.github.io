@@ -8,7 +8,7 @@ export default function WorkWithMeFooter() {
 
   const socials = [
     { href: 'https://github.com/emre-tiryaki', label: 'GitHub', Icon: FiGithub, external: true },
-    { href: 'https://linkedin.com/in/emretiryaki', label: 'LinkedIn', Icon: FiLinkedin, external: true },
+    { href: 'https://www.linkedin.com/in/emre-tiryaki-7448b6290', label: 'LinkedIn', Icon: FiLinkedin, external: true },
     { href: `mailto:${data.cta.email}`, label: footer.emailLabel, Icon: FiMail },
   ];
 
