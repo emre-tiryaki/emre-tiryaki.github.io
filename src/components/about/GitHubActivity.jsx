@@ -17,26 +17,20 @@ function countToColor(n) {
 }
 
 /* Derive month label positions from weeks */
-function monthLabels(weeks, cellW, cellH, gap) {
+function monthLabels(weeks, cellW, cellH, gap, locale) {
   const seen = new Set();
   return weeks.flatMap((week, wi) => {
     const d = new Date(week.firstDay + 'T12:00:00');
-    const name = d.toLocaleString('en-US', { month: 'short' });
+    const name = d.toLocaleString(locale, { month: 'short' });
     if (seen.has(name)) return [];
     seen.add(name);
     return [{ name, x: wi * (cellW + gap) }];
   });
 }
 
-const DAY_LABELS = [
-  { label: '',    row: 0 },
-  { label: 'Mon', row: 1 },
-  { label: '',    row: 2 },
-  { label: 'Wed', row: 3 },
-  { label: '',    row: 4 },
-  { label: 'Fri', row: 5 },
-  { label: '',    row: 6 },
-];
+// Rows 1/3/5 = Mon/Wed/Fri; 2023-12-31 is a Sunday, so day 31 + row lands on that weekday.
+const dayLabel = (row, locale) => new Date(2023, 11, 31 + row).toLocaleDateString(locale, { weekday: 'short' });
+const DAY_LABEL_ROWS = [1, 3, 5];
 
 /* Portal tooltip — escapes all overflow containers */
 function TooltipPortal({ x, y, date, count, lang, t }) {
@@ -79,6 +73,7 @@ function TooltipPortal({ x, y, date, count, lang, t }) {
 
 export default function GitHubActivity() {
   const { t, lang } = useTranslation();
+  const locale = lang === 'tr' ? 'tr-TR' : 'en-US';
   const [weeks, setWeeks]       = useState([]);
   const [total, setTotal]       = useState(0);
   const [status, setStatus]     = useState('loading');
@@ -140,7 +135,7 @@ export default function GitHubActivity() {
   const gridH = 7 * STEP_Y - GAP;
   const svgH  = MONTH_LABEL_H + gridH + LEGEND_H + 8;
 
-  const months = visibleWeeks.length ? monthLabels(visibleWeeks, cellW, cellH, GAP) : [];
+  const months = visibleWeeks.length ? monthLabels(visibleWeeks, cellW, cellH, GAP, locale) : [];
 
   const handleMouseEnter = useCallback((e, day) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -242,7 +237,7 @@ export default function GitHubActivity() {
             ))}
 
             {/* Day-of-week labels */}
-            {DAY_LABELS.map(({ label, row }) => (
+            {DAY_LABEL_ROWS.map((row) => (
               <text
                 key={row}
                 x={DAY_LABEL_W - 4}
@@ -251,7 +246,7 @@ export default function GitHubActivity() {
                 fill="#374151"
                 textAnchor="end"
               >
-                {label}
+                {dayLabel(row, locale)}
               </text>
             ))}
 
