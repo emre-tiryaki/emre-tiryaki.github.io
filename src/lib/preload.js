@@ -127,7 +127,8 @@ function buildQueue() {
   /* 1) HAKKIMDA — en önde görünecek carousel fotoğrafı */
   const total = PERSONAL_PHOTOS.length;
   if (total) {
-    const saved = parseInt(localStorage.getItem(CAROUSEL_KEY), 10);
+    let saved = NaN;
+    try { saved = parseInt(localStorage.getItem(CAROUSEL_KEY), 10); } catch { /* storage blocked */ }
     const cur = saved >= 0 && saved < total ? saved : 0;
     addImage(PERSONAL_PHOTOS[cur], 100, 'about');
     // yan fotoğraflar (aynı anda görünür) → sonra kalanlar

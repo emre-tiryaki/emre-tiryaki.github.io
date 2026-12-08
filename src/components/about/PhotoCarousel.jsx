@@ -9,7 +9,8 @@ const photos = PERSONAL_PHOTOS;
 export default function PhotoCarousel() {
   const { t } = useTranslation();
   const [index, setIndex] = useState(() => {
-    const saved = parseInt(localStorage.getItem(CAROUSEL_KEY), 10);
+    let saved = NaN;
+    try { saved = parseInt(localStorage.getItem(CAROUSEL_KEY), 10); } catch { /* storage blocked */ }
     return saved >= 0 && saved < photos.length ? saved : 0;
   });
 
@@ -43,7 +44,7 @@ export default function PhotoCarousel() {
   };
 
   useEffect(() => {
-    localStorage.setItem(CAROUSEL_KEY, String(index));
+    try { localStorage.setItem(CAROUSEL_KEY, String(index)); } catch { /* storage blocked */ }
   }, [index]);
 
   // Fare tekerleği: her tık (satır/sayfa modu ya da yatay bileşensiz tam sayı ≥100 delta)
