@@ -7,7 +7,7 @@ export const STORAGE_KEYS = {
   pwmTheme: 'pwm-theme',
   lastAscii: 'last_ascii_combination',
   lastPageTransition: 'last_page_transition', // session
-  visitNotified: 'portfolio-visit-notified', // session
+  visited: 'portfolio-visited', // set once; returning visitors never notify again
   notificationsDisabled: 'portfolio-notifications-disabled',
   githubContributions: (user) => `gh_contributions_${user}`,
   guestbookMyComments: 'guestbook-my-comments',
