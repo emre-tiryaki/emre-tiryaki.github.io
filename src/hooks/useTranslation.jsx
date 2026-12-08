@@ -1,14 +1,14 @@
 import { useState, useCallback, useEffect } from 'react';
 import { LangContext } from './translation';
+import { readStorage, writeStorage } from '../lib/storage';
 
 /* Wrap your app with this provider once */
 export function LangProvider({ children }) {
-  const [lang, setLangState] = useState(
-    () => localStorage.getItem('language') || 'tr'
-  );
+  // Only languages with a translation file are accepted; anything else falls back to TR
+  const [lang, setLangState] = useState(() => (readStorage('language') === 'en' ? 'en' : 'tr'));
 
   const setLanguage = useCallback((newLang) => {
-    localStorage.setItem('language', newLang);
+    writeStorage('language', newLang);
     setLangState(newLang);
   }, []);
 

@@ -13,6 +13,7 @@ import {
 import { db } from './firebase';
 import { COMMENT_FALLBACK_AVATARS } from './media';
 import { sanitizeLinks } from './guestbookLinks';
+import { readStorage, writeStorage } from './storage';
 import teamData from '../data/team.json';
 
 export const GUESTBOOK_LIMITS = { name: 40, message: 500, email: 120 };
@@ -150,7 +151,7 @@ export function writePins(pins) {
 
 /** Gönderim için kalan bekleme süresi (sn); 0 ise gönderilebilir. */
 export function cooldownRemaining() {
-  const last = Number(localStorage.getItem(LAST_SUBMIT_KEY)) || 0;
+  const last = Number(readStorage(LAST_SUBMIT_KEY)) || 0;
   return Math.max(0, Math.ceil((last + COOLDOWN_MS - Date.now()) / 1000));
 }
 
@@ -194,7 +195,7 @@ export async function submitComment({ name, message, email, avatar, links, showE
     teamMemberId: null,
   };
   writeMine([mine, ...readMine()]);
-  localStorage.setItem(LAST_SUBMIT_KEY, String(Date.now()));
+  writeStorage(LAST_SUBMIT_KEY, String(Date.now()));
   return mine;
 }
 
