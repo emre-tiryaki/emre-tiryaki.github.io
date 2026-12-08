@@ -1,12 +1,26 @@
+import { useEffect, useState } from 'react';
 import TypewriterText from '../home/TypewriterText';
 import AsciiAnimation from '../home/AsciiAnimation';
 import Button from '../ui/Button';
 import { useTranslation } from '../../hooks/translation';
 
+// React 19 fallback'i en az ~300ms tutar (throttle), lazy sayfa önbellekte olsa bile.
+// Kısa yüklemelerde hiç görünmesin diye bu süreden sonra mount edilir; yazı da o an sıfırdan başlar.
+const SHOW_AFTER_MS = 600;
+
 // Lazy sayfa chunk'ı inerken (veya inemeyince) gösterilir; ana sayfa düzenini taklit eder.
-// App'e eager import edilir ki gecikmesiz çıksın. `.page-loader` hızlı yüklemelerde görünmesin diye geç belirir.
+// App'e eager import edilir ki gecikmesiz çıksın.
 export default function PageLoader({ failed = false }) {
   const { t, lang } = useTranslation();
+  const [visible, setVisible] = useState(failed);
+
+  useEffect(() => {
+    if (visible) return;
+    const timer = setTimeout(() => setVisible(true), SHOW_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [visible]);
+
+  if (!visible) return null;
 
   return (
     <div

@@ -636,9 +636,9 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   .text-neutral-400, .text-neutral-500, .text-slate-400, .text-slate-500 { color: #d4d4d8 !important; }
 }
 
-/* Sayfa yükleniyor ekranı: hızlı (önbellekten) yüklemelerde yanıp sönmesin diye 200ms gecikmeyle belirir */
+/* Sayfa yükleniyor ekranı: belirirken yumuşak fade (gecikme PageLoader'da) */
 .page-loader {
-  animation: page-loader-in 0.2s ease-out 0.2s both;
+  animation: page-loader-in 0.2s ease-out both;
 }
 @keyframes page-loader-in {
   from { opacity: 0; }
