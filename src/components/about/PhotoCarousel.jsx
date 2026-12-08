@@ -1,16 +1,15 @@
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '../../hooks/translation';
 import { PERSONAL_PHOTOS } from '../../lib/media';
-import { readStorage, writeStorage } from '../../lib/storage';
+import { readStorage, writeStorage, STORAGE_KEYS } from '../../lib/storage';
 
-const CAROUSEL_KEY = 'portfolio-carousel-index';
 
 const photos = PERSONAL_PHOTOS;
 
 export default function PhotoCarousel() {
   const { t } = useTranslation();
   const [index, setIndex] = useState(() => {
-    const saved = parseInt(readStorage(CAROUSEL_KEY), 10);
+    const saved = parseInt(readStorage(STORAGE_KEYS.carouselIndex), 10);
     return saved >= 0 && saved < photos.length ? saved : 0;
   });
 
@@ -44,7 +43,7 @@ export default function PhotoCarousel() {
   };
 
   useEffect(() => {
-    writeStorage(CAROUSEL_KEY, String(index));
+    writeStorage(STORAGE_KEYS.carouselIndex, String(index));
   }, [index]);
 
   // Fare tekerleği: her tık (satır/sayfa modu ya da yatay bileşensiz tam sayı ≥100 delta)

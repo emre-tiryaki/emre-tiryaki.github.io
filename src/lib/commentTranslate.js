@@ -2,7 +2,10 @@
 // Her yorum ayrı istekle çevrilir: tek istekte birleştirmek karışık dilli yorumlarda algılamayı bozar.
 // Sonuçlar localStorage'da `id|hedefDil` anahtarıyla saklanır; aynı yorum ikinci kez çevrilmez.
 
-const CACHE_KEY = 'guestbook-translations';
+import { getJson } from './http';
+import { readJson, writeJson, STORAGE_KEYS } from './storage';
+
+const CACHE_KEY = STORAGE_KEYS.guestbookTranslations;
 const CACHE_MAX = 300; // en eski kayıtlar atılır
 const CONCURRENCY = 4; // gtx endpoint'ini sınırlamaya zorlamamak için
 
@@ -11,38 +14,26 @@ const inflight = new Map();
 
 function readCache() {
   if (cache) return cache;
-  try {
-    cache = JSON.parse(localStorage.getItem(CACHE_KEY)) || {};
-  } catch {
-    cache = {};
-  }
+  cache = readJson(CACHE_KEY, {});
   return cache;
 }
 
 function writeCache() {
-  try {
-    const keys = Object.keys(cache);
-    for (const key of keys.slice(0, Math.max(0, keys.length - CACHE_MAX))) delete cache[key];
-    localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
-  } catch {
-    // Kota dolarsa önbellek yalnızca bellekte kalır
-  }
+  const keys = Object.keys(cache);
+  for (const key of keys.slice(0, Math.max(0, keys.length - CACHE_MAX))) delete cache[key];
+  writeJson(CACHE_KEY, cache); // kota dolarsa önbellek yalnızca bellekte kalır
 }
 
 async function viaGoogle(text, target) {
   const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${target}&dt=t&q=${encodeURIComponent(text)}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`gtx ${res.status}`);
-  const data = await res.json();
+  const data = await getJson(url);
   if (!Array.isArray(data?.[0])) throw new Error('gtx shape');
   return { text: data[0].map((seg) => seg[0]).join(''), source: typeof data[2] === 'string' ? data[2] : null };
 }
 
 async function viaMyMemory(text, target) {
   const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=Autodetect|${target}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`mymemory ${res.status}`);
-  const data = await res.json();
+  const data = await getJson(url);
   const out = data?.responseData?.translatedText;
   if (!out || data.responseStatus !== 200) throw new Error('mymemory shape');
   // MyMemory'nin dil algılaması güvenilmez (ör. Almanca'yı "es" der); kaynak bilinmiyor sayılır

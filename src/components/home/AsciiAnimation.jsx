@@ -5,6 +5,7 @@ import { createMatrixRain } from './ascii/MatrixRain';
 import { createSpinningGlobe } from './ascii/SpinningGlobe';
 import { createFireworks } from './ascii/Fireworks';
 import { createStarfield } from './ascii/Starfield';
+import { readStorage, writeStorage, STORAGE_KEYS } from '../../lib/storage';
 
 const ANIMATION_COMBINATIONS = [
   // ── Donut Themes ──
@@ -51,12 +52,8 @@ const ANIMATION_COMBINATIONS = [
 ];
 
 function selectNonRepeatingAnimation() {
-  let lastKey = null;
-  try {
-    lastKey = sessionStorage.getItem('last_ascii_combination') || localStorage.getItem('last_ascii_combination');
-  } catch {
-    // Ignored in restricted environments
-  }
+  const lastKey =
+    readStorage(STORAGE_KEYS.lastAscii, { session: true }) || readStorage(STORAGE_KEYS.lastAscii);
 
   // Filter out the exact previous shape + color theme combination
   const validPool = ANIMATION_COMBINATIONS.filter(
@@ -66,13 +63,9 @@ function selectNonRepeatingAnimation() {
   const pool = validPool.length > 0 ? validPool : ANIMATION_COMBINATIONS;
   const selected = pool[Math.floor(Math.random() * pool.length)];
 
-  try {
-    const newKey = `${selected.id}:${selected.theme}`;
-    sessionStorage.setItem('last_ascii_combination', newKey);
-    localStorage.setItem('last_ascii_combination', newKey);
-  } catch {
-    // Ignored
-  }
+  const newKey = `${selected.id}:${selected.theme}`;
+  writeStorage(STORAGE_KEYS.lastAscii, newKey, { session: true });
+  writeStorage(STORAGE_KEYS.lastAscii, newKey);
 
   return selected;
 }

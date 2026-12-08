@@ -5,30 +5,22 @@
  */
 
 export const GITHUB_USERNAME = 'emre-tiryaki';
-const CACHE_KEY = `gh_contributions_${GITHUB_USERNAME}`;
+import { getJson } from './http';
+import { readJson, writeJson, STORAGE_KEYS } from './storage';
+
+const CACHE_KEY = STORAGE_KEYS.githubContributions(GITHUB_USERNAME);
 
 function todayStr() {
   return new Date().toISOString().slice(0, 10);
 }
 
 export function readCache() {
-  try {
-    const raw = localStorage.getItem(CACHE_KEY);
-    if (!raw) return null;
-    const { date, data } = JSON.parse(raw);
-    if (date !== todayStr()) return null;
-    return data; // { weeks, total }
-  } catch {
-    return null;
-  }
+  const { date, data } = readJson(CACHE_KEY, {});
+  return date === todayStr() ? data ?? null : null; // { weeks, total }
 }
 
 function writeCache(data) {
-  try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ date: todayStr(), data }));
-  } catch {
-    /* quota / private mode — yoksay */
-  }
+  writeJson(CACHE_KEY, { date: todayStr(), data });
 }
 
 let inflight = null;
@@ -42,11 +34,7 @@ export function loadContributions() {
   if (cached) return Promise.resolve(cached);
   if (inflight) return inflight;
 
-  inflight = fetch('/json/github-contributions.json')
-    .then((r) => {
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json();
-    })
+  inflight = getJson('/json/github-contributions.json')
     .then((payload) => {
       writeCache(payload);
       return payload;

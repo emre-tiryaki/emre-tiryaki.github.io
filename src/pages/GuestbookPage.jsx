@@ -15,15 +15,9 @@ import {
   isGuestbookAvailable,
 } from '../lib/guestbook';
 import { cachedTranslations, translateComments } from '../lib/commentTranslate';
+import { readStorage, writeStorage, STORAGE_KEYS } from '../lib/storage';
 
-const TRANSLATE_PREF_KEY = 'guestbook-translate';
-const readTranslatePref = () => {
-  try {
-    return localStorage.getItem(TRANSLATE_PREF_KEY) === '1';
-  } catch {
-    return false;
-  }
-};
+const readTranslatePref = () => readStorage(STORAGE_KEYS.guestbookTranslate) === '1';
 
 // Oturum içi önbellek: sayfaya geri dönülünce yorumlar aynı konumda, "yükleniyor" yazısı ve
 // giriş animasyonu olmadan hemen görünür; sunucu kontrolü arka planda sessizce yapılır.
@@ -108,11 +102,7 @@ export default function GuestbookPage() {
   const toggleTranslate = () => {
     const next = !translateOn;
     setTranslateOn(next);
-    try {
-      localStorage.setItem(TRANSLATE_PREF_KEY, next ? '1' : '0');
-    } catch {
-      // tercih kaydedilemezse yalnızca bu oturumda geçerli
-    }
+    writeStorage(STORAGE_KEYS.guestbookTranslate, next ? '1' : '0'); // kaydedilemezse yalnızca bu oturumda geçerli
   };
 
   // Gösterilen metin: çeviri varsa o, yoksa orijinal. Orijinal `original` alanında saklanır.

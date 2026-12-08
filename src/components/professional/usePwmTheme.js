@@ -1,12 +1,9 @@
 import { useCallback, useState } from 'react';
-
-const STORAGE_KEY = 'pwm-theme';
+import { readStorage, writeStorage, STORAGE_KEYS } from '../../lib/storage';
 
 function getInitialTheme() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch { /* storage unavailable */ }
+  const saved = readStorage(STORAGE_KEYS.pwmTheme);
+  if (saved === 'light' || saved === 'dark') return saved;
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
@@ -17,7 +14,7 @@ export function usePwmTheme() {
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
       const next = prev === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(STORAGE_KEY, next); } catch { /* ignore */ }
+      writeStorage(STORAGE_KEYS.pwmTheme, next);
       return next;
     });
   }, []);
