@@ -1,4 +1,5 @@
 import { initializeApp } from 'firebase/app';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
@@ -15,6 +16,13 @@ const config = {
 const isConfigured = Boolean(config.apiKey && config.projectId && config.appId);
 
 const app = isConfigured ? initializeApp(config) : null;
+
+// App Check: Firestore yalnızca bu siteden gelen istekleri kabul eder (script ile toplu spam engellenir).
+// Console'da enforce açıksa anahtarsız build'lerde Firestore istekleri reddedilir.
+const appCheckKey = import.meta.env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY;
+if (app && appCheckKey) {
+  initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(appCheckKey), isTokenAutoRefreshEnabled: true });
+}
 
 export const db = app ? getFirestore(app) : null;
 export const auth = app ? getAuth(app) : null;

@@ -18,7 +18,6 @@
     "liveDemo": null,
     "isPrivate": false,
     "isCompetition": true,
-    "preview": "Lunar_Landing_Navigator",
     "previews": [
       "Lunar_Landing_Navigator/Screenshot_20261117_152139.webp",
       "Lunar_Landing_Navigator/Screenshot_20261117_152151.webp",
@@ -87,7 +86,6 @@
         "liveDemo": null,
         "isPrivate": false,
         "isOpenSource": true,
-        "preview": null,
         "previews": [],
         "diagram": {
           "type": "mermaid",
@@ -131,7 +129,6 @@
         "liveDemo": null,
         "isPrivate": false,
         "isOpenSource": true,
-        "preview": null,
         "previews": [],
         "diagram": {
           "type": "mermaid",
@@ -175,7 +172,6 @@
         "liveDemo": null,
         "isPrivate": false,
         "isOpenSource": true,
-        "preview": null,
         "previews": [],
         "diagram": {
           "type": "mermaid",
@@ -216,7 +212,6 @@
     "sourceCode": "https://github.com/emre-tiryaki/ClearSky",
     "liveDemo": null,
     "isPrivate": false,
-    "preview": "ClearSky",
     "previews": [
       "ClearSky/Screenshot 2026-07-30 at 14-16-26 Clear Sky.webp",
       "ClearSky/Screenshot 2026-07-30 at 14-20-13 Clear Sky.webp",
@@ -241,7 +236,6 @@
     "sourceCode": "https://github.com/emre-tiryaki/RepoGrab",
     "liveDemo": null,
     "isPrivate": false,
-    "preview": "repograb",
     "previews": ["repograb/1.webp", "repograb/2.webp", "repograb/3.webp"]
   },
   {
@@ -263,7 +257,6 @@
     "liveDemo": null,
     "isPrivate": true,
     "isCompetition": true,
-    "preview": "OKUR/OKUR.webp",
     "previews": ["OKUR/OKUR.webp"]
   },
   {
@@ -291,7 +284,6 @@
     "liveDemo": null,
     "isPrivate": false,
     "isHackathon": true,
-    "preview": null,
     "previews": []
   },
   {
@@ -317,7 +309,6 @@
     "liveDemo": null,
     "isPrivate": false,
     "isHackathon": true,
-    "preview": null,
     "previews": []
   },
   {
@@ -335,7 +326,6 @@
     "sourceCode": "https://github.com/emre-tiryaki/typing-game",
     "liveDemo": null,
     "isPrivate": false,
-    "preview": "typing_game/typing_game.webp",
     "previews": ["typing_game/typing_game.webp"]
   },
   {
@@ -353,7 +343,6 @@
     "sourceCode": "https://github.com/emre-tiryaki/project-toolkit",
     "liveDemo": null,
     "isPrivate": false,
-    "preview": "project_toolkit/project_toolkit.webp",
     "previews": ["project_toolkit/project_toolkit.webp"]
   },
   {
@@ -381,7 +370,6 @@
     "liveDemo": null,
     "isPrivate": false,
     "isHackathon": true,
-    "preview": null,
     "previews": []
   }
 ]

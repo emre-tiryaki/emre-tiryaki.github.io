@@ -26,41 +26,11 @@ import { PROJECT_CATEGORY_CONFIG, THEME_COLORS } from '../../theme';
 import { isAwardedProject, getProjectCategoryKey } from './projectAwards';
 import ProjectEventContext from './ProjectEventContext';
 import MermaidDiagram from './MermaidDiagram';
+import { getProjectImages } from '../../lib/media';
 
 /* Yatay kaydırılabilir galeri: resim yüksekliği ekran genişliğiyle ölçeklenir,
    böylece telefonda tek bir resim galeri alanına tam sığar. */
 const GALLERY_TILE_HEIGHT = 'clamp(100px, 33vw, 240px)';
-
-/* ── Asset resolution ── */
-const previewModules = import.meta.glob(
-  '../../assets/project_previews/**/*.{jpg,jpeg,png,webp,PNG,JPG,JPEG,gif,GIF,avif,AVIF,svg,SVG}',
-  { eager: true, import: 'default' }
-);
-
-const previewLookup = Object.fromEntries(
-  Object.entries(previewModules).map(([path, url]) => {
-    const idx = path.indexOf('project_previews/');
-    const key = idx >= 0 ? path.slice(idx + 'project_previews/'.length) : path;
-    return [key, url];
-  })
-);
-
-function resolveProjectImages(project) {
-  if (!project) return [];
-  const rawList = Array.isArray(project.previews)
-    ? project.previews
-    : project.preview
-    ? [project.preview]
-    : [];
-  if (rawList.length === 0) return [];
-  const resolved = [];
-  for (const item of rawList) {
-    if (!item) continue;
-    const url = previewLookup[item] || previewLookup[item.replace(/^\/+/, '')];
-    if (url) resolved.push(url);
-  }
-  return resolved;
-}
 
 /* ── Fullscreen Gallery Lightbox ── */
 const LIGHTBOX_ARROW_STYLE = {
@@ -608,7 +578,7 @@ export default function ProjectDetailView({ project }) {
     setLightboxIndex(null);
   }
 
-  const images = useMemo(() => resolveProjectImages(project), [project]);
+  const images = useMemo(() => getProjectImages(project), [project]);
   const hasImages = images.length > 0;
 
   const scrollGallery = (direction) => {

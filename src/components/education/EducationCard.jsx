@@ -55,7 +55,7 @@ export default function EducationCard({
         }}
       >
         <img
-          src={logo ? new URL(`../../assets/education/${logo}`, import.meta.url).href : getEducationLogo()}
+          src={getEducationLogo(logo)}
           alt={tData(school)}
           draggable={false}
           style={{ width: '100%', height: '100%', objectFit: 'contain', pointerEvents: 'none' }}

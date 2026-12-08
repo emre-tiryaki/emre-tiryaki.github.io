@@ -153,6 +153,20 @@ export const EXPERIENCE_IMAGES = toEntries(
   import.meta.glob('../assets/experience/**/*.{jpg,jpeg,png,webp,PNG,JPG,JPEG,gif,GIF,avif,AVIF}', { eager: true, import: 'default' })
 );
 
+const PREVIEW_DIR = '../assets/project_previews/';
+const PREVIEW_URLS = Object.fromEntries(PROJECT_PREVIEW_IMAGES.map(({ path, url }) => [path.slice(PREVIEW_DIR.length), url]));
+
+/** Proje galerisi: projects.json `previews` sırasıyla, project_previews/ altındaki tam yol eşleşmesi. */
+export function getProjectImages(project) {
+  return (project?.previews || []).map((p) => PREVIEW_URLS[p]).filter(Boolean);
+}
+
+/** Deneyim galerisi: assets/experience/<id>/ klasöründeki tüm görseller, ad sırasıyla. */
+export function getExperiencePhotos(id) {
+  const prefix = `../assets/experience/${id}/`;
+  return EXPERIENCE_IMAGES.filter(({ path }) => path.startsWith(prefix)).map(({ url }) => url);
+}
+
 // ── Ziyaretçi defteri: fotoğrafı olmayan yorumlar için yedek avatarlar ──
 const commentAvatarModules = import.meta.glob('../assets/comment_pfps/*.{jpg,jpeg,png,webp}', {
   eager: true,

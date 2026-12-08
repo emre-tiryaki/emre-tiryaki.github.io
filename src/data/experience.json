@@ -15,7 +15,6 @@
       "en": "Participated in the Sivas local event of the international NASA Space Apps Challenge and developed the Lunar Landing Navigator project. We designed a system that identifies safe landing spots on the lunar surface and provides navigation assistance, earning a winning place in our category."
     },
     "projectIds": ["lunar-landing-navigator"],
-    "photos": [],
     "team": [
       "taha-karaca",
       "muhammet-temel",
@@ -53,7 +52,6 @@
       "en": "During my hybrid internship at Avikon, I played an active role in processing real-time telemetry data, distributed microservices architectures, and modern UI engineering. I architected and implemented the end-to-end live flight tracking platform (ClearSky) using OpenSky Network API, RabbitMQ messaging, and GraphQL subscriptions."
     },
     "projectIds": ["clearsky"],
-    "photos": [],
     "customSections": [
       {
         "id": "focus-areas",
@@ -78,8 +76,7 @@
       "tr": "Software Persona bünyesinde uzaktan yazılım stajyeri olarak modern backend sistemleri, REST API tasarımı ve veri tabanı yönetimi konularında çalışmalar gerçekleştirdim.",
       "en": "Worked remotely as a Software Intern at Software Persona, focusing on modern backend systems, REST API design, and database management."
     },
-    "projectIds": [],
-    "photos": []
+    "projectIds": []
   },
   {
     "id": "arch-of-sigma",
@@ -93,8 +90,7 @@
       "tr": "Arch of Sigma bünyesinde bilgi teknolojileri altyapısı, sistem optimizasyonları ve yazılım geliştirme süreçlerine katkıda bulundum.",
       "en": "Contributed to IT infrastructure, system optimizations, and software development workflows at Arch of Sigma."
     },
-    "projectIds": [],
-    "photos": []
+    "projectIds": []
   },
   {
     "id": "inufest-2026",
@@ -111,7 +107,6 @@
       "en": "Participating in the İnüfest 2026 competition organized by İnönü University, we developed the OKUR project—an AI-driven system automating exam paper evaluations. Through intensive teamwork integrating Computer Vision and OCR models, our solution achieved 3rd place in its category."
     },
     "projectIds": ["okur"],
-    "photos": [],
     "team": [
       "sinan-sonmez",
       "mustafa-yildiz",
@@ -142,7 +137,6 @@
       "en": "During the Moka United AI Ideathon & Hackathon, we developed the SmartPay Agent FinTech project. We designed an end-to-end system detecting virtual POS outages in real-time, executing ML-driven payment routing, and performing autonomous remediation via Gemini 2.0 Flash Tool Calling."
     },
     "projectIds": ["ofa-smartpay"],
-    "photos": [],
     "team": [
       "sinan-sonmez"
     ],
@@ -171,7 +165,6 @@
       "en": "At the TUA Astro Hackathon Malatya 2026 organized by the Turkish Space Agency (TUA), we engineered the Avicenna platform focused on spacecraft and satellite telemetry resilience. We processed ESA Mission satellite telemetry datasets, simulated dynamic space radiation anomalies (bit-flips and spikes), implemented backend anomaly detection algorithms, and visualized real-time satellite metrics via a React frontend dashboard."
     },
     "projectIds": ["avicenna"],
-    "photos": [],
     "team": [
       "elif-kavurga",
       "sinan-sonmez",
@@ -205,7 +198,6 @@
       "en": "At the Anadolu Agency Media Technologies Hackathon v2.0, we engineered the HEGS Haber platform—redesigning news consumption through AI and interactive gamification. Built upon a Spring Boot and FastAPI microservices architecture, we integrated automated web scraping, AI summarization/content analysis, automated crossword generation, and a real-time WebSocket multiplayer quiz engine orchestrated via Docker Compose."
     },
     "projectIds": ["hegs-haber"],
-    "photos": [],
     "team": [
       "sinan-sonmez",
       "huseyin-kirteke",
