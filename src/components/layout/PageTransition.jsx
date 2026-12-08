@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { readStorage, writeStorage, STORAGE_KEYS } from '../../lib/storage';
 
 const TRANSITIONS = [
   // 1. Fade & Blur (Cinematic Glass)
@@ -47,24 +48,15 @@ const TRANSITIONS = [
 ];
 
 function getNextTransition() {
-  let lastIndex = -1;
-  try {
-    const stored = sessionStorage.getItem('last_page_transition');
-    if (stored !== null) lastIndex = parseInt(stored, 10);
-  } catch {
-    // Ignored
-  }
+  const stored = readStorage(STORAGE_KEYS.lastPageTransition, { session: true });
+  const lastIndex = stored !== null ? parseInt(stored, 10) : -1;
 
   let nextIndex = Math.floor(Math.random() * TRANSITIONS.length);
   if (nextIndex === lastIndex && TRANSITIONS.length > 1) {
     nextIndex = (nextIndex + 1 + Math.floor(Math.random() * (TRANSITIONS.length - 1))) % TRANSITIONS.length;
   }
 
-  try {
-    sessionStorage.setItem('last_page_transition', String(nextIndex));
-  } catch {
-    // Ignored
-  }
+  writeStorage(STORAGE_KEYS.lastPageTransition, String(nextIndex), { session: true });
 
   return TRANSITIONS[nextIndex];
 }

@@ -13,15 +13,13 @@ import {
 import { db } from './firebase';
 import { COMMENT_FALLBACK_AVATARS } from './media';
 import { sanitizeLinks } from './guestbookLinks';
-import { readStorage, writeStorage } from './storage';
+import { getBlob } from './http';
+import { readJson, readStorage, writeJson, writeStorage, STORAGE_KEYS } from './storage';
 import teamData from '../data/team.json';
 
 export const GUESTBOOK_LIMITS = { name: 40, message: 500, email: 120 };
-const MY_COMMENTS_KEY = 'guestbook-my-comments';
-const LAST_SUBMIT_KEY = 'guestbook-last-submit';
 const COOLDOWN_MS = 60 * 1000;
 const PENDING_TTL_MS = 30 * 24 * 60 * 60 * 1000; // reddedilen yorum sonsuza kadar "bekliyor" kalmasın
-const APPROVED_CACHE_KEY = 'guestbook-approved-cache';
 const APPROVED_CACHE_TTL_MS = 2 * 60 * 60 * 1000; // onaylı liste en fazla 2 saatte bir Firestore'dan çekilir
 const AVATAR_SIZE = 96;
 const AVATAR_RE = /^data:image\/webp;base64,[A-Za-z0-9+/=]+$/;
@@ -58,7 +56,7 @@ export function docToComment(d) {
 
 function readApprovedCache(max) {
   try {
-    const raw = JSON.parse(localStorage.getItem(APPROVED_CACHE_KEY) || 'null');
+    const raw = readJson(STORAGE_KEYS.guestbookApprovedCache, null);
     if (!raw || raw.max !== max || !Array.isArray(raw.items)) return null;
     if (!(Date.now() - raw.at < APPROVED_CACHE_TTL_MS)) return null;
     // Yerel depo kullanıcı tarafından değiştirilebilir: avatar ve linkler yine doğrulanır
@@ -78,11 +76,8 @@ function readApprovedCache(max) {
 }
 
 function writeApprovedCache(max, items) {
-  try {
-    localStorage.setItem(APPROVED_CACHE_KEY, JSON.stringify({ at: Date.now(), max, items }));
-  } catch {
-    /* localStorage dolu/kapalı: bir sonraki girişte yeniden çekilir */
-  }
+  // dolu/kapalı depo: bir sonraki girişte yeniden çekilir
+  writeJson(STORAGE_KEYS.guestbookApprovedCache, { at: Date.now(), max, items });
 }
 
 /**
@@ -108,28 +103,19 @@ export async function fetchApproved(max = 20, { force = false } = {}) {
 }
 
 function readMine() {
-  try {
-    const list = JSON.parse(localStorage.getItem(MY_COMMENTS_KEY) || '[]');
-    return Array.isArray(list) ? list : [];
-  } catch {
-    return [];
-  }
+  const list = readJson(STORAGE_KEYS.guestbookMyComments, []);
+  return Array.isArray(list) ? list : [];
 }
 
 function writeMine(list) {
-  try {
-    localStorage.setItem(MY_COMMENTS_KEY, JSON.stringify(list));
-  } catch {
-    /* localStorage dolu/kapalı: yorum yine gönderilmiştir, sadece yerel görünüm kaybolur */
-  }
+  // dolu/kapalı depo: yorum yine gönderilmiştir, sadece yerel görünüm kaybolur
+  writeJson(STORAGE_KEYS.guestbookMyComments, list);
 }
-
-const PINS_KEY = 'guestbook-card-positions';
 
 /** Kullanıcının sürükleyip yerleştirdiği kartlar: { [id]: { fx, fy } } (sahneye oranla 0..1). */
 export function readPins() {
   try {
-    const raw = JSON.parse(localStorage.getItem(PINS_KEY) || '{}');
+    const raw = readJson(STORAGE_KEYS.guestbookPins, {});
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
     const out = {};
     for (const [id, p] of Object.entries(raw)) {
@@ -142,16 +128,12 @@ export function readPins() {
 }
 
 export function writePins(pins) {
-  try {
-    localStorage.setItem(PINS_KEY, JSON.stringify(pins));
-  } catch {
-    /* localStorage dolu/kapalı: konum sadece bu oturumda kalır */
-  }
+  writeJson(STORAGE_KEYS.guestbookPins, pins); // dolu/kapalı depo: konum sadece bu oturumda kalır
 }
 
 /** Gönderim için kalan bekleme süresi (sn); 0 ise gönderilebilir. */
 export function cooldownRemaining() {
-  const last = Number(readStorage(LAST_SUBMIT_KEY)) || 0;
+  const last = Number(readStorage(STORAGE_KEYS.guestbookLastSubmit)) || 0;
   return Math.max(0, Math.ceil((last + COOLDOWN_MS - Date.now()) / 1000));
 }
 
@@ -195,7 +177,7 @@ export async function submitComment({ name, message, email, avatar, links, showE
     teamMemberId: null,
   };
   writeMine([mine, ...readMine()]);
-  writeStorage(LAST_SUBMIT_KEY, String(Date.now()));
+  writeStorage(STORAGE_KEYS.guestbookLastSubmit, String(Date.now()));
   return mine;
 }
 
@@ -240,7 +222,7 @@ export function cropToDataUrl(source, sx, sy, side) {
 
 /** Hazır avatarı (asset URL'i) ortadan kare kırpıp 96x96 WebP data URL'e çevirir. */
 export async function avatarUrlToDataUrl(src) {
-  const blob = await (await fetch(src)).blob();
+  const blob = await getBlob(src);
   const bitmap = await createImageBitmap(blob);
   try {
     const side = Math.min(bitmap.width, bitmap.height);
