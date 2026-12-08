@@ -4,7 +4,10 @@
     "maximize": "Maximize",
     "minimize": "Minimize",
     "back": "Back",
-    "openInNewTab": "Open in new tab"
+    "openInNewTab": "Open in new tab",
+    "loading": "Loading...",
+    "loadFailed": "The page could not be loaded.",
+    "retry": "Try again"
   },
   "nav": {
     "home": "Home",

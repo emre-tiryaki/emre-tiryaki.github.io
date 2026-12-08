@@ -4,7 +4,10 @@
     "maximize": "Tam Ekran",
     "minimize": "Küçült",
     "back": "Geri",
-    "openInNewTab": "Yeni sekmede aç"
+    "openInNewTab": "Yeni sekmede aç",
+    "loading": "Yükleniyor...",
+    "loadFailed": "Sayfa yüklenemedi.",
+    "retry": "Tekrar dene"
   },
   "nav": {
     "home": "Ana Sayfa",

@@ -635,3 +635,12 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   .help-tip__bubble { border-color: rgba(255, 255, 255, 0.6); }
   .text-neutral-400, .text-neutral-500, .text-slate-400, .text-slate-500 { color: #d4d4d8 !important; }
 }
+
+/* Sayfa yükleniyor ekranı: belirirken yumuşak fade (gecikme PageLoader'da) */
+.page-loader {
+  animation: page-loader-in 0.2s ease-out both;
+}
+@keyframes page-loader-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

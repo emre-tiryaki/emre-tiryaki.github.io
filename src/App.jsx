@@ -4,6 +4,8 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
 import VisitorTracker from "./components/layout/VisitorTracker";
 import PageTransition from './components/layout/PageTransition';
+import PageLoader from './components/layout/PageLoader';
+import RouteErrorBoundary from './components/layout/RouteErrorBoundary';
 import HomePage from './pages/HomePage';
 import siteConfig from './data/siteConfig.json';
 import { useTranslation } from './hooks/translation';
@@ -51,7 +53,8 @@ function AnimatedRoutes() {
 
   return (
     <AnimatePresence mode="wait">
-      <Suspense fallback={null}>
+      <RouteErrorBoundary key={location.pathname}>
+      <Suspense fallback={<PageLoader />}>
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<PageTransition><HomePage /></PageTransition>} />
         <Route path="/about" element={<PageTransition><AboutPage /></PageTransition>} />
@@ -71,6 +74,7 @@ function AnimatedRoutes() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </Suspense>
+      </RouteErrorBoundary>
     </AnimatePresence>
   );
 }
