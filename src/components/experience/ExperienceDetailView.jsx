@@ -29,7 +29,7 @@ import { getExperienceTypeConfig, THEME_COLORS } from '../../theme';
 import { getExperienceDateInfo } from '../../lib/date';
 import teamData from '../../data/team.json';
 import PdfModal from '../ui/PdfModal';
-import { getCertDocument } from '../../lib/media';
+import { getCertDocument, getExperiencePhotos, getProjectImages } from '../../lib/media';
 
 /* Yatay kaydırılabilir galeri: resim yüksekliği ekran genişliğiyle ölçeklenir,
    böylece telefonda tek bir resim galeri alanına tam sığar. */
@@ -59,16 +59,6 @@ function DocumentItem({ text, onView }) {
   );
 }
 
-const experiencePhotosModules = import.meta.glob(
-  '../../assets/experience/**/*.{jpg,jpeg,png,webp,PNG,JPG,JPEG,gif,GIF,avif,AVIF,svg,SVG}',
-  { eager: true, import: 'default' }
-);
-
-const projectPreviewModules = import.meta.glob(
-  '../../assets/project_previews/**/*.{jpg,jpeg,png,webp,PNG,JPG,JPEG,gif,GIF,avif,AVIF,svg,SVG}',
-  { eager: true, import: 'default' }
-);
-
 function pseudoRandomShuffle(array, seedStr = 'seed') {
   let seed = 0;
   for (let i = 0; i < seedStr.length; i++) {
@@ -81,87 +71,6 @@ function pseudoRandomShuffle(array, seedStr = 'seed') {
     [result[i], result[j]] = [result[j], result[i]];
   }
   return result;
-}
-
-function resolveExperiencePhotos(experience) {
-  if (!experience) return [];
-  const rawList = Array.isArray(experience.photos) ? experience.photos : [];
-  const resolved = [];
-
-  if (rawList.length > 0) {
-    rawList.forEach((item) => {
-      const match = Object.entries(experiencePhotosModules).find(([key]) =>
-        key.toLowerCase().includes(item.toLowerCase())
-      );
-      if (match) resolved.push({ path: match[0], url: match[1] });
-    });
-  }
-
-  // Auto-detect all photos in the folder matching experience id
-  if (resolved.length === 0 && experience.id) {
-    const idClean = experience.id.toLowerCase();
-    Object.entries(experiencePhotosModules).forEach(([path, module]) => {
-      const lower = path.toLowerCase();
-      if (lower.includes(`/${idClean}/`) && !lower.endsWith('.gitkeep')) {
-        resolved.push({ path, url: module });
-      }
-    });
-  }
-
-  const sorted = resolved
-    .sort((a, b) =>
-      (a.path || '').localeCompare(b.path || '', undefined, { numeric: true, sensitivity: 'base' })
-    )
-    .map((r) => r.url);
-
-  return pseudoRandomShuffle(sorted, (experience.id || 'exp') + '_shuffle_seed');
-}
-
-function resolveProjectImages(project) {
-  if (!project) return [];
-  const rawList = Array.isArray(project.previews)
-    ? project.previews
-    : (Array.isArray(project.images) ? project.images : (project.preview ? [project.preview] : []));
-
-  const resolved = [];
-
-  if (rawList.length === 0 || (rawList.length === 1 && !rawList[0].includes('.'))) {
-    const targetFolder = (rawList[0] || project.id || '').toLowerCase();
-    Object.entries(projectPreviewModules).forEach(([path, module]) => {
-      const lower = path.toLowerCase();
-      if (lower.includes(`/${targetFolder}/`) || lower.includes(`/${project.id.toLowerCase()}/`)) {
-        if (!lower.endsWith('.gitkeep')) {
-          resolved.push({ path, url: module });
-        }
-      }
-    });
-  } else {
-    rawList.forEach((item) => {
-      if (!item) return;
-      const match = Object.entries(projectPreviewModules).find(([key]) =>
-        key.toLowerCase().includes(item.toLowerCase())
-      );
-      if (match) {
-        resolved.push({ path: match[0], url: match[1] });
-      }
-    });
-  }
-
-  if (resolved.length === 0 && project.id) {
-    const idClean = project.id.replace(/[-_]/g, '').toLowerCase();
-    Object.entries(projectPreviewModules).forEach(([path, module]) => {
-      const pathClean = path.replace(/[-_]/g, '').toLowerCase();
-      if (pathClean.includes(`/${idClean}/`) && !pathClean.endsWith('.gitkeep')) {
-        resolved.push({ path, url: module });
-      }
-    });
-  }
-
-  return resolved
-    .sort((a, b) =>
-      (a.path || '').localeCompare(b.path || '', undefined, { numeric: true, sensitivity: 'base' })
-    )
-    .map((r) => r.url);
 }
 
 /** Fullscreen Gallery Lightbox with Keyboard + Bottom Thumbnail Strip */
@@ -422,7 +331,7 @@ function EmbeddedProjectCard({ project }) {
   const [photoIndex, setPhotoIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
-  const images = useMemo(() => resolveProjectImages(project), [project]);
+  const images = useMemo(() => getProjectImages(project), [project]);
   const totalPhotos = images.length;
   const hasImages = totalPhotos > 0;
 
@@ -908,7 +817,7 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
   // Resolve photos
   const photos = useMemo(() => {
     if (!experience) return [];
-    return resolveExperiencePhotos(experience);
+    return pseudoRandomShuffle(getExperiencePhotos(experience.id), experience.id + '_shuffle_seed');
   }, [experience]);
 
   // Resolve team members from central team.json with deterministic random shuffle
