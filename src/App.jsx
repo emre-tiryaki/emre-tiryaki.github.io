@@ -129,18 +129,23 @@ function AppContent() {
 
   if (isWorkWithMe) {
     return (
-      <Suspense fallback={null}>
-        <WorkWithMePage />
-      </Suspense>
+      <RouteErrorBoundary>
+        <Suspense fallback={null}>
+          <WorkWithMePage />
+        </Suspense>
+      </RouteErrorBoundary>
     );
   }
 
   return (
     <div style={{ position: 'relative', minHeight: '100dvh', overflow: 'hidden' }}>
       {/* Three.js ilk boyamayı bloklamasın: ayrı chunk, arka planda yüklenir */}
-      <Suspense fallback={null}>
-        <StarfieldBackground />
-      </Suspense>
+      {/* Without WebGL or if the chunk fails, only the background is dropped; the site stays up */}
+      <RouteErrorBoundary fallback={null}>
+        <Suspense fallback={null}>
+          <StarfieldBackground />
+        </Suspense>
+      </RouteErrorBoundary>
       <Navbar />
       <MainLayout />
     </div>
