@@ -122,23 +122,49 @@ export default function ProjectsPage() {
               />
               {isExpanded && (
                 <div
+                  role="group"
                   style={{
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '0.75rem',
-                    marginLeft: '0.9rem',
-                    paddingLeft: '0.9rem',
-                    borderLeft: `2px solid ${PROJECT_CATEGORY_CONFIG.openSource.borderInactive}`,
+                    marginLeft: '1.1rem',
                   }}
                 >
-                  {project.contributions.map((child) => (
-                    <ProjectListCard
-                      key={child.id}
-                      project={child}
-                      isSelected={activeProject?.id === child.id}
-                      onClick={() => handleCardClick(child.id)}
-                    />
-                  ))}
+                  {project.contributions.map((child, childIndex) => {
+                    const isLast = childIndex === project.contributions.length - 1;
+                    const branch = PROJECT_CATEGORY_CONFIG.openSource.borderActive;
+                    return (
+                      <div key={child.id} style={{ position: 'relative', paddingLeft: '1.25rem' }}>
+                        {/* Tree connector: vertical rail (stops at this branch for the last child) + elbow */}
+                        <span
+                          aria-hidden
+                          style={{
+                            position: 'absolute',
+                            left: 0,
+                            top: '-0.75rem',
+                            bottom: isLast ? 'auto' : 0,
+                            height: isLast ? 'calc(0.75rem + 1.7rem)' : 'auto',
+                            borderLeft: `2px solid ${branch}`,
+                          }}
+                        />
+                        <span
+                          aria-hidden
+                          style={{
+                            position: 'absolute',
+                            left: 0,
+                            top: '1.7rem',
+                            width: '1.25rem',
+                            borderTop: `2px solid ${branch}`,
+                          }}
+                        />
+                        <ProjectListCard
+                          project={child}
+                          isSelected={activeProject?.id === child.id}
+                          onClick={() => handleCardClick(child.id)}
+                        />
+                      </div>
+                    );
+                  })}
                 </div>
               )}
             </div>

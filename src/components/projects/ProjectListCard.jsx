@@ -1,3 +1,4 @@
+import { FiChevronRight, FiFolder } from 'react-icons/fi';
 import { useTranslation } from '../../hooks/translation';
 import { PROJECT_CATEGORY_CONFIG } from '../../theme';
 import { isAwardedProject, getProjectCategoryKey } from './projectAwards';
@@ -141,8 +142,21 @@ export default function ProjectListCard({ project, isSelected, onClick, groupCou
         </div>
       )}
 
-      {/* ── Title (group cards show the contribution count on the right) ── */}
+      {/* ── Title (group cards read as a folder: chevron + folder icon, count on the right) ── */}
       <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
+      {groupCount > 0 && (
+        <span aria-hidden style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0, color: cfg.color }}>
+          <FiChevronRight
+            size={15}
+            style={{
+              color: '#94a3b8',
+              transform: isExpanded ? 'rotate(90deg)' : 'none',
+              transition: 'transform 0.2s ease',
+            }}
+          />
+          <FiFolder size={17} style={{ fill: isExpanded ? `${cfg.color}33` : 'none' }} />
+        </span>
+      )}
       <h3
         style={{
           margin: 0,
@@ -152,12 +166,25 @@ export default function ProjectListCard({ project, isSelected, onClick, groupCou
           lineHeight: 1.35,
           transition: 'color 0.2s ease',
           paddingRight: achievements ? '1.6rem' : 0,
+          flex: 1,
+          minWidth: 0,
         }}
       >
         {title}
       </h3>
       {groupCount > 0 && (
-        <span style={{ flexShrink: 0, fontSize: '0.75rem', fontWeight: 600, color: '#94a3b8' }}>
+        <span
+          style={{
+            flexShrink: 0,
+            padding: '0.15rem 0.5rem',
+            borderRadius: '999px',
+            background: cfg.bgInactive,
+            border: `1px solid ${cfg.borderInactive || cfg.borderActive}`,
+            fontSize: '0.7rem',
+            fontWeight: 600,
+            color: cfg.textInactive || '#94a3b8',
+          }}
+        >
           {t('projects.contributionCount', { count: groupCount })}
         </span>
       )}
