@@ -28,6 +28,90 @@
     ]
   },
   {
+    "id": "shard-manager",
+    "title": {
+      "tr": "Shard Manager",
+      "en": "Shard Manager"
+    },
+    "description": {
+      "tr": "Shard Manager, Cadence ekibinin geliştirdiği, shard'lı bir uygulamanın shard'larını host'lara atayan ve host'lar eklenip çıktıkça bu dağılımı dengeli ve güncel tutan açık kaynak bir Go servisidir. Durumu etcd'de tutar ve uygulamaların içine gömdüğü iki Go istemcisi sunar: executor istemcisi heartbeat göndererek shard atamalarını alır ve her shard için bir işlemci başlatıp durdurur; spectator istemcisi ise atamayı izleyerek GetShardOwner(shardKey) ile isteği doğru host'a yönlendirir. Yük dengeleme namespace başına naive veya greedy algoritmasıyla yapılır. Upstream'e merge edilmiş katkılarım bu kartın altında listelenmiştir.",
+      "en": "Shard Manager is an open-source Go service from the Cadence team that assigns the shards of a sharded application to hosts and keeps that assignment balanced and up to date as hosts come and go. It stores its state in etcd and ships two Go clients that applications embed: the executor client heartbeats, receives its shard assignments and starts or stops a processor per shard; the spectator client watches the assignment and routes requests to the owning host via GetShardOwner(shardKey). Rebalancing uses the naive or greedy load balancer per namespace. My contributions merged upstream are listed under this card."
+    },
+    "achievements": {
+      "tr": "2 Pull Request upstream'e merge edildi (#290, #291)",
+      "en": "2 Pull Requests merged upstream (#290, #291)"
+    },
+    "techStack": ["Go", "etcd", "gRPC", "GitHub"],
+    "sourceCode": "https://github.com/cadence-workflow/shard-manager",
+    "isOpenSource": true,
+    "diagram": {
+      "type": "mermaid",
+      "code": {
+        "tr": "flowchart TD\n  E[\"Executor istemcisi<br/>heartbeat gönderir\"] --> SM[\"Shard Manager<br/>shard'ları dağıtır\"]:::key\n  SM <--> D[(\"etcd\")]\n  SM --> A([\"Executor atanan<br/>shard'ları çalıştırır\"]):::ok\n  SM --> S[\"Spectator istemcisi<br/>atamayı izler\"]\n  S --> R([\"GetShardOwner ile<br/>doğru host'a yönlendirme\"]):::ok",
+        "en": "flowchart TD\n  E[\"Executor client<br/>sends heartbeats\"] --> SM[\"Shard Manager<br/>assigns shards\"]:::key\n  SM <--> D[(\"etcd\")]\n  SM --> A([\"Executor runs its<br/>assigned shards\"]):::ok\n  SM --> S[\"Spectator client<br/>watches assignment\"]\n  S --> R([\"Route to owner<br/>via GetShardOwner\"]):::ok"
+      },
+      "label": {
+        "tr": "Akış: executor'lar heartbeat gönderir, Shard Manager durumu etcd'de tutarak shard'ları dağıtır. Executor atanan shard'ları çalıştırır; spectator atamayı izleyip istekleri shard'ın sahibi olan host'a yönlendirir.",
+        "en": "Flow: executors send heartbeats and Shard Manager assigns shards, keeping its state in etcd. Each executor runs its assigned shards; the spectator watches the assignment and routes requests to the host that owns the shard."
+      }
+    },
+    "contributions": [
+      {
+        "id": "shard-manager-executor-watch",
+        "title": {
+          "tr": "Shard Manager — Executor Watch Ayrıştırması",
+          "en": "Shard Manager — Executor Watch Split"
+        },
+        "description": {
+          "tr": "Shard Manager'ın etcd store katmanında executor durum değişikliklerini izleyen watch kodu, depolama işlemleriyle aynı dosyada (etcdstore.go) karışık duruyordu; watch davranışını bulmak için iki dosyada arama yapmak gerekiyordu. SubscribeToExecutorStatusChanges, hasExecutorStatusChanged ve sameExecutorStatus fonksiyonlarını ve bunların testlerini ayrı executorwatch.go ve executorwatch_test.go dosyalarına taşıdım. namespacewatch.go da kullandığı için watchCreated etcdstore.go'da kaldı. Kod ve testler değiştirilmeden taşındı; go test -race ve make lint geçti.",
+          "en": "In Shard Manager's etcd store layer, the code that watches executor status changes was mixed with storage operations in etcdstore.go, so finding watch behaviour meant searching across two files. I moved SubscribeToExecutorStatusChanges, hasExecutorStatusChanged and sameExecutorStatus, along with their tests, into their own executorwatch.go and executorwatch_test.go files. watchCreated stayed in etcdstore.go because namespacewatch.go uses it too. The code and tests were moved unchanged; go test -race and make lint pass."
+        },
+        "achievements": {
+          "tr": "Pull Request upstream'e merge edildi (#291, issue #243)",
+          "en": "Pull Request merged upstream (#291, issue #243)"
+        },
+        "techStack": ["Go", "etcd", "GitHub"],
+        "sourceCode": "https://github.com/cadence-workflow/shard-manager/pull/291",
+        "liveDemo": null,
+        "isPrivate": false,
+        "isOpenSource": true,
+        "previews": [],
+        "diagram": {
+          "type": "mermaid",
+          "code": {
+            "tr": "flowchart TD\n  B[\"etcdstore.go<br/>depolama + watch\"] --> S[\"Depolama işlemleri<br/>etcdstore.go\"]\n  B --> X[\"Executor watch<br/>executorwatch.go\"]:::key\n  N[\"Namespace watch<br/>namespacewatch.go\"]\n  S --> W([\"watchCreated<br/>ortak kalır\"]):::ok\n  X --> W\n  N --> W",
+            "en": "flowchart TD\n  B[\"etcdstore.go<br/>storage + watch\"] --> S[\"Storage operations<br/>etcdstore.go\"]\n  B --> X[\"Executor watch<br/>executorwatch.go\"]:::key\n  N[\"Namespace watch<br/>namespacewatch.go\"]\n  S --> W([\"watchCreated<br/>stays shared\"]):::ok\n  X --> W\n  N --> W"
+          },
+          "label": {
+            "tr": "Yapı: etcdstore.go'daki executor watch kodu executorwatch.go'ya taşındı. Depolama işlemleri etcdstore.go'da kaldı; her watch türünün artık kendi dosyası var ve ortak watchCreated yardımcısını kullanıyor.",
+            "en": "Structure: the executor watch code in etcdstore.go moved to executorwatch.go. Storage operations stay in etcdstore.go; each kind of watch now has its own file and uses the shared watchCreated helper."
+          }
+        }
+      },
+      {
+        "id": "shard-manager-cadence-leftovers",
+        "title": {
+          "tr": "Shard Manager — Cadence Kalıntılarının Temizlenmesi",
+          "en": "Shard Manager — Removing Cadence Leftovers"
+        },
+        "description": {
+          "tr": "Shard Manager, Cadence'tan ayrılan bir repo olduğu için issue şablonları ve katkı dokümanları hâlâ Cadence'a aitti: katkıda bulunanlardan Shard Manager'a uymayan Cadence sürümleri isteniyor ve Cadence destek kanallarına yönlendiriliyorlardı. Bug şablonunu Shard Manager, executor istemcisi ve etcd sürümleri ile smctl çıktısını isteyecek şekilde, destek şablonunu CNCF Slack'e yönlendirecek şekilde güncelledim. PR rehberini ve PR açıklama kuralını Shard Manager örnekleriyle yeniden yazdım. Yalnızca Cadence sürümlerini anlatan CHANGELOG.md ve RELEASES.md ile uber/cadence'ı gösteren ve repoda olmayan modülleri listeleyen .fossa.yml dosyalarını kaldırdım. Kod değişikliği yok.",
+          "en": "Shard Manager was split out of Cadence, so its issue templates and contributor docs still belonged to Cadence: contributors were asked for Cadence versions that do not apply and sent to Cadence support channels. I updated the bug report to ask for the Shard Manager, executor client and etcd versions plus smctl output, and pointed the support template to the CNCF Slack. I rewrote the PR guidance and the PR description rule with Shard Manager examples. I removed CHANGELOG.md and RELEASES.md, which only described Cadence releases, and .fossa.yml, which pointed at uber/cadence and listed modules that do not exist in the repository. No code changed."
+        },
+        "achievements": {
+          "tr": "Pull Request upstream'e merge edildi (#290, issue #252)",
+          "en": "Pull Request merged upstream (#290, issue #252)"
+        },
+        "techStack": ["Markdown", "GitHub"],
+        "sourceCode": "https://github.com/cadence-workflow/shard-manager/pull/290",
+        "liveDemo": null,
+        "isPrivate": false,
+        "isOpenSource": true,
+        "previews": []
+      }
+    ]
+  },
+  {
     "id": "ani-cli",
     "title": {
       "tr": "ani-cli",
