@@ -17,7 +17,13 @@ export default function Modal({ title, onClose, children, maxWidth = '30rem', ba
   const { t } = useTranslation();
   const titleId = useId();
   const panelRef = useRef(null);
+  const onCloseRef = useRef(onClose);
 
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+
+  // Runs once per open: re-running on a new onClose would move focus out of the field being typed in
   useEffect(() => {
     const opener = document.activeElement;
     const panel = panelRef.current;
@@ -28,7 +34,7 @@ export default function Modal({ title, onClose, children, maxWidth = '30rem', ba
       if (openModals[openModals.length - 1] !== panel) return;
       if (e.key === 'Escape') {
         e.stopPropagation();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (e.key !== 'Tab' || !panel) return;
@@ -50,7 +56,7 @@ export default function Modal({ title, onClose, children, maxWidth = '30rem', ba
       openModals.splice(openModals.indexOf(panel), 1);
       opener?.focus?.();
     };
-  }, [onClose]);
+  }, []);
 
   return createPortal(
     <div
