@@ -247,7 +247,7 @@ function EmptyState() {
         alignItems: 'center',
         justifyContent: 'center',
         gap: '1rem',
-        color: '#475569',
+        color: THEME_COLORS.text.secondary,
         userSelect: 'none',
         padding: '2rem',
         textAlign: 'center',

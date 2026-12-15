@@ -177,15 +177,15 @@ export default function GitHubActivity() {
             </>
           )}
           {status !== 'ok' && (
-            <span style={{ color: '#475569', fontSize: '0.75rem' }}>{t('about.githubActivity')}</span>
+            <span style={{ color: THEME_COLORS.text.secondary, fontSize: '0.75rem' }}>{t('about.githubActivity')}</span>
           )}
         </p>
         <a
           href={`https://github.com/${GITHUB_USERNAME}`}
           target="_blank" rel="noreferrer"
-          style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.72rem', color: '#475569', textDecoration: 'none', minHeight: '2.25rem', paddingLeft: '0.5rem', marginTop: '-0.5rem', marginBottom: '-0.5rem' }}
+          style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.72rem', color: THEME_COLORS.text.secondary, textDecoration: 'none', minHeight: '2.25rem', paddingLeft: '0.5rem', marginTop: '-0.5rem', marginBottom: '-0.5rem' }}
           onMouseEnter={e => e.currentTarget.style.color = accent.light}
-          onMouseLeave={e => e.currentTarget.style.color = '#475569'}
+          onMouseLeave={e => e.currentTarget.style.color = THEME_COLORS.text.secondary}
         >
           @{GITHUB_USERNAME} <FiExternalLink size={10} />
         </a>
@@ -212,7 +212,7 @@ export default function GitHubActivity() {
         )}
 
         {status === 'error' && (
-          <p style={{ color: '#475569', fontSize: '0.75rem', textAlign: 'center', padding: '2rem 0' }}>
+          <p style={{ color: THEME_COLORS.text.secondary, fontSize: '0.75rem', textAlign: 'center', padding: '2rem 0' }}>
             {t('about.githubError')}
           </p>
         )}
@@ -230,7 +230,7 @@ export default function GitHubActivity() {
                 x={DAY_LABEL_W + x}
                 y={MONTH_LABEL_H - 4}
                 fontSize={10}
-                fill="#475569"
+                fill={THEME_COLORS.text.secondary}
               >
                 {name}
               </text>
@@ -243,7 +243,7 @@ export default function GitHubActivity() {
                 x={DAY_LABEL_W - 4}
                 y={MONTH_LABEL_H + row * STEP_Y + cellH / 2 + 3}
                 fontSize={9}
-                fill="#374151"
+                fill={THEME_COLORS.text.secondary}
                 textAnchor="end"
               >
                 {dayLabel(row, locale)}
@@ -278,7 +278,7 @@ export default function GitHubActivity() {
               const legendX = DAY_LABEL_W;
               return (
                 <>
-                  <text x={legendX} y={legendY + cellH - 1} fontSize={9} fill="#374151">{t('about.githubLess')}</text>
+                  <text x={legendX} y={legendY + cellH - 1} fontSize={9} fill={THEME_COLORS.text.secondary}>{t('about.githubLess')}</text>
                   {samples.map((n, i) => (
                     <rect
                       key={n}
@@ -289,7 +289,7 @@ export default function GitHubActivity() {
                       stroke={surface.white04} strokeWidth={0.5}
                     />
                   ))}
-                  <text x={legendX + 28 + samples.length * (cellW + 3) + 3} y={legendY + cellH - 1} fontSize={9} fill="#374151">{t('about.githubMore')}</text>
+                  <text x={legendX + 28 + samples.length * (cellW + 3) + 3} y={legendY + cellH - 1} fontSize={9} fill={THEME_COLORS.text.secondary}>{t('about.githubMore')}</text>
                 </>
               );
             })()}
