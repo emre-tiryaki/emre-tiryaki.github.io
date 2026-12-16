@@ -7,7 +7,7 @@ import { getProjectCategoryKey } from '../components/projects/projectAwards';
 import projectsData from '../data/projects.json';
 import { useTranslation } from '../hooks/translation';
 import { useScrollMask } from '../hooks/useScrollMask';
-import { PROJECT_CATEGORY_CONFIG } from '../theme';
+import { PROJECT_CATEGORY_CONFIG, THEME_COLORS } from '../theme';
 import FilterSidebar from '../components/ui/FilterSidebar';
 import FilterChips from '../components/ui/FilterChips';
 import MobileSheet from '../components/ui/MobileSheet';
@@ -80,7 +80,7 @@ export default function ProjectsPage() {
         style={{
           margin: '2rem auto',
           fontSize: '0.88rem',
-          color: '#475569',
+          color: THEME_COLORS.text.secondary,
           textAlign: 'center',
         }}
       >
