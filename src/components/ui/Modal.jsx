@@ -1,13 +1,11 @@
-import { useEffect, useId, useRef } from 'react';
+import { useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { FiX } from 'react-icons/fi';
 import { THEME_COLORS } from '../../theme';
 import { useTranslation } from '../../hooks/translation';
+import { useModalFocus } from '../../hooks/useModalFocus';
 
 const { accent, text } = THEME_COLORS;
-// Açık modallar; Escape/Tab sadece en üsttekini etkiler (iç içe modal için)
-const openModals = [];
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /**
  * Erişilebilir modal (WAI-ARIA dialog): Escape / arka plan tıklaması kapatır, odak içeride kalır,
@@ -17,46 +15,7 @@ export default function Modal({ title, onClose, children, maxWidth = '30rem', ba
   const { t } = useTranslation();
   const titleId = useId();
   const panelRef = useRef(null);
-  const onCloseRef = useRef(onClose);
-
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  });
-
-  // Runs once per open: re-running on a new onClose would move focus out of the field being typed in
-  useEffect(() => {
-    const opener = document.activeElement;
-    const panel = panelRef.current;
-    openModals.push(panel);
-    (panel?.querySelector('[data-autofocus]') || panel?.querySelector(FOCUSABLE))?.focus();
-
-    const onKey = (e) => {
-      if (openModals[openModals.length - 1] !== panel) return;
-      if (e.key === 'Escape') {
-        e.stopPropagation();
-        onCloseRef.current();
-        return;
-      }
-      if (e.key !== 'Tab' || !panel) return;
-      const items = Array.from(panel.querySelectorAll(FOCUSABLE));
-      if (items.length === 0) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      openModals.splice(openModals.indexOf(panel), 1);
-      opener?.focus?.();
-    };
-  }, []);
+  useModalFocus(panelRef, onClose);
 
   return createPortal(
     <div
