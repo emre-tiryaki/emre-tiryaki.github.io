@@ -84,12 +84,12 @@ export function resolveDate(value, lang = 'tr') {
 
 /**
  * Display text + ongoing flag for an experience-like record
- * ({ startDate, endDate, date }). A range shows "Start – End"; otherwise the
- * single `date` is shown. Ongoing only when a range was started but not
+ * ({ startDate, endDate, date }). A range shows "Start – End", an ongoing one just
+ * "Start"; otherwise the single `date` is shown. Ongoing only when a range was started but not
  * ended; single-date events (hackathons/competitions) are never ongoing.
  */
 export function getExperienceDateInfo({ startDate, endDate, date }, lang = 'tr') {
-  const dateDisplay = startDate && endDate
+  const dateDisplay = startDate
     ? formatDateRange(startDate, endDate, lang)
     : date
       ? resolveDate(date, lang)
