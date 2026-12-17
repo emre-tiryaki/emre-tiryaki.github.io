@@ -17,10 +17,6 @@
       "en": "12 hours"
     },
     "type": "competition",
-    "achievement": {
-      "tr": "80+ takım arasından seçildi",
-      "en": "Selected from 80+ teams"
-    },
     "story": {
       "tr": "GDG on Campus Erzincan Binali Yıldırım Üniversitesi'nin düzenlediği Hackathon'26'da, 80+ takım ve yaklaşık 300 öğrenci arasından seçilerek 12 saatlik yarışmaya katıldık. Kazı Orkestratörü'nü geliştirdik: kazılarda yaşanan gecikmelerden sonra kazı takvimini yeniden planlayan bir karar destek sistemi. AYKOME izin sürecinin yerini almıyor, onu destekliyor. Ayrıca mahalle sakinlerinin, bölgelerindeki kazıların ne zaman biteceğini görebildiği bir mobil uygulama da içeriyor.",
       "en": "At Hackathon'26, organized by GDG on Campus Erzincan Binali Yıldırım University, we were one of the teams selected from 80+ teams and around 300 students to compete in the 12-hour event. We built Kazı Orkestratörü (Excavation Orchestrator), a decision support system that re-plans excavation schedules after delays. It doesn't replace the AYKOME permit process; it supports it. It also includes a mobile app that lets residents see when excavations in their neighborhood will be finished."
