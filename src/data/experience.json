@@ -1,5 +1,49 @@
 [
   {
+    "id": "erzincan-hackathon-26",
+    "teamName": "Ctrl+v",
+    "company": "Hackathon'26 — GDG on Campus Erzincan Binali Yıldırım Üniversitesi",
+    "title": {
+      "tr": "Katılımcı / Yarışmacı",
+      "en": "Participant / Contestant"
+    },
+    "location": {
+      "tr": "Erzincan",
+      "en": "Erzincan"
+    },
+    "date": "2026-12",
+    "duration": {
+      "tr": "12 saat",
+      "en": "12 hours"
+    },
+    "type": "competition",
+    "story": {
+      "tr": "GDG on Campus Erzincan Binali Yıldırım Üniversitesi'nin düzenlediği Hackathon'26'da, 80+ takım ve yaklaşık 300 öğrenci arasından seçilerek 12 saatlik yarışmaya katıldık. Kazı Orkestratörü'nü geliştirdik: kazılarda yaşanan gecikmelerden sonra kazı takvimini yeniden planlayan bir karar destek sistemi. AYKOME izin sürecinin yerini almıyor, onu destekliyor. Ayrıca mahalle sakinlerinin, bölgelerindeki kazıların ne zaman biteceğini görebildiği bir mobil uygulama da içeriyor.",
+      "en": "At Hackathon'26, organized by GDG on Campus Erzincan Binali Yıldırım University, we were one of the teams selected from 80+ teams and around 300 students to compete in the 12-hour event. We built Kazı Orkestratörü (Excavation Orchestrator), a decision support system that re-plans excavation schedules after delays. It doesn't replace the AYKOME permit process; it supports it. It also includes a mobile app that lets residents see when excavations in their neighborhood will be finished."
+    },
+    "projectIds": ["kazi-orkestratoru"],
+    "team": ["sinan-sonmez", "ahmet-faruk-merden"],
+    "customSections": [
+      {
+        "id": "highlights",
+        "title": {
+          "tr": "Teknik Çıkarımlar & Kazanımlar",
+          "en": "Technical Learnings & Takeaways"
+        },
+        "items": [
+          {
+            "tr": "Gecikme sonrası çakışma tespiti ve yeniden planlama seçeneklerinin karşılaştırılması",
+            "en": "Detecting conflicts after a delay and comparing re-planning options"
+          },
+          {
+            "tr": "Web paneli, API ve vatandaşlara yönelik mobil uygulamanın 12 saatte uçtan uca geliştirilmesi",
+            "en": "Building a web dashboard, an API and a citizen-facing mobile app end to end in 12 hours"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "nasa-space-apps-challenge",
     "teamName": "2gbram",
     "company": "NASA Space Apps Challenge — Sivas",
