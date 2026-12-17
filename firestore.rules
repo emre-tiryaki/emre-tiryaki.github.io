@@ -70,6 +70,7 @@ service cloud.firestore {
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 120
         && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && !exists(/databases/$(database)/documents/guestbook/$(id))
         && existsAfter(/databases/$(database)/documents/guestbook/$(id));
 
       allow read, delete: if isAdmin();
