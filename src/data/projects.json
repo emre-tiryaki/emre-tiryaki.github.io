@@ -84,6 +84,23 @@
     ]
   },
   {
+    "id": "kazi-orkestratoru",
+    "title": {
+      "tr": "Kazı Orkestratörü",
+      "en": "Kazı Orkestratörü — Excavation Orchestrator"
+    },
+    "description": {
+      "tr": "Erzincan Hackathon'26'da geliştirilen; şehirdeki altyapı kazılarını tek bir planda gösteren ve bir iş geciktiğinde çakışmaları tespit edip yeniden planlama seçeneklerini (süre, kış kazı yasağı, maliyet) karşılaştıran bir karar destek sistemi. AYKOME izin sürecinin yerini almaz, onu destekler. Mahalle sakinleri, bölgelerindeki kazıların ne zaman biteceğini mobil uygulamadan görebilir.",
+      "en": "Built at Erzincan Hackathon'26; a decision support system that shows the city's infrastructure excavations in a single plan and, when a job is delayed, detects conflicts and compares re-planning options (duration, winter excavation ban, cost). It supports the AYKOME permit process rather than replacing it. Residents can see in a mobile app when excavations in their neighborhood will be finished."
+    },
+    "techStack": ["TypeScript", "React", "Fastify", "SQLite", "Docker"],
+    "sourceCode": "https://github.com/OKUYOR/erzincan",
+    "liveDemo": null,
+    "isPrivate": false,
+    "isCompetition": true,
+    "previews": []
+  },
+  {
     "id": "lunar-landing-navigator",
     "title": {
       "tr": "Lunar Landing Navigator — Ay İniş Navigatörü",
