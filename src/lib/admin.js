@@ -6,7 +6,7 @@ import {
   signInWithEmailAndPassword,
   signOut as fbSignOut,
 } from 'firebase/auth';
-import { collection, deleteDoc, deleteField, doc, getDoc, getDocs, limit as limitTo, orderBy, query, updateDoc, where } from 'firebase/firestore';
+import { collection, deleteField, doc, getDoc, getDocs, limit as limitTo, orderBy, query, updateDoc, where, writeBatch } from 'firebase/firestore';
 import { auth, db } from './firebase';
 import { docToComment } from './guestbook';
 
@@ -41,10 +41,12 @@ export const setApproved = (id, approved, teamMemberId) =>
 export const setTeamMember = (id, teamMemberId) =>
   updateDoc(doc(db, 'guestbook', id), { teamMemberId: teamMemberId ?? deleteField() });
 
-/** Yorum ve (varsa) e-posta belgesi silinir; e-posta belgesi yoksa deleteDoc sessizce geçer. */
+/** Yorum ve (varsa) e-posta belgesi tek batch'te silinir: ya ikisi birden gider ya hiçbiri. */
 export async function deleteComment(id) {
-  await deleteDoc(doc(db, 'guestbook', id));
-  await deleteDoc(doc(db, 'guestbookPrivate', id)).catch(() => {});
+  const batch = writeBatch(db);
+  batch.delete(doc(db, 'guestbook', id));
+  batch.delete(doc(db, 'guestbookPrivate', id));
+  await batch.commit();
 }
 
 export async function fetchPrivateEmail(id) {
