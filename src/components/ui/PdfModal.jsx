@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { FiX, FiDownload, FiMaximize2, FiMinimize2, FiExternalLink } from 'react-icons/fi';
 import { useTranslation } from '../../hooks/translation';
+import { useModalFocus } from '../../hooks/useModalFocus';
 import { THEME_COLORS } from '../../theme';
 
 const { accent } = THEME_COLORS;
@@ -10,6 +11,7 @@ const { accent } = THEME_COLORS;
 export default function PdfModal({ onClose, pdfUrl, title, downloadName, viewerTitle }) {
   const { t } = useTranslation();
   const [isMaximized, setIsMaximized] = useState(false);
+  const panelRef = useRef(null);
 
   // Lock background scroll while mounted
   useEffect(() => {
@@ -19,14 +21,8 @@ export default function PdfModal({ onClose, pdfUrl, title, downloadName, viewerT
     };
   }, []);
 
-  // Close on ESC
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  // Focus into the dialog, trap Tab, close on Escape, restore focus on close
+  useModalFocus(panelRef, onClose);
 
   if (!pdfUrl) return null;
 
@@ -34,6 +30,7 @@ export default function PdfModal({ onClose, pdfUrl, title, downloadName, viewerT
 
   return createPortal(
     <div
+      ref={panelRef}
       className="scrim fixed inset-0 flex items-center justify-center"
       role="dialog"
       aria-modal="true"
