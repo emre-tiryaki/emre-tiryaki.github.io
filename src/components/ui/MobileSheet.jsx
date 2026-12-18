@@ -3,34 +3,24 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, animate, useMotionValue, useReducedMotion } from 'framer-motion';
 import { FiArrowLeft } from 'react-icons/fi';
 import { useTranslation } from '../../hooks/translation';
+import { useModalFocus } from '../../hooks/useModalFocus';
 import { THEME_COLORS } from '../../theme';
 import { project, releaseVelocity } from '../../lib/gesture';
 
 const { surface } = THEME_COLORS;
 const SHEET_SPRING = { type: 'spring', bounce: 0, duration: 0.4 };
 
-/** Bu sheet'ten sonra body'ye eklenmiş başka bir overlay (lightbox, PDF modal) var mı? */
-function hasOverlayAbove(node) {
-  let el = node?.nextElementSibling;
-  while (el) {
-    if (el.tagName !== 'SCRIPT') return true;
-    el = el.nextElementSibling;
-  }
-  return false;
-}
-
 /**
  * Dar ekranlarda (lg altı) master/detail sayfalarının detay panelini
  * tam ekran bir katman olarak gösterir.
  * - Geri butonu, Escape ve tarayıcının/Android'in geri tuşu ile kapanır.
- * - Açılınca odağı geri butonuna taşır, kapanınca tetikleyen elemana döndürür.
+ * - Açılınca odağı geri butonuna taşır ve katmanın içinde tutar, kapanınca tetikleyen elemana döndürür.
  * - Çentikli cihazlar için safe-area boşluklarına uyar.
  * - Sağdan gelir; sol kenardan parmakla sağa sürüklenerek kapatılabilir.
  */
 export default function MobileSheet({ open, onClose, title, children }) {
   const { t } = useTranslation();
   const rootRef = useRef(null);
-  const backRef = useRef(null);
   const onCloseRef = useRef(onClose);
   const x = useMotionValue(0);
   const reduceMotion = useReducedMotion();
@@ -67,11 +57,10 @@ export default function MobileSheet({ open, onClose, title, children }) {
     onCloseRef.current = onClose;
   });
 
+  useModalFocus(rootRef, onClose, open);
+
   useEffect(() => {
     if (!open) return undefined;
-
-    const previouslyFocused = document.activeElement;
-    backRef.current?.focus({ preventScroll: true });
 
     // Tarayıcı geri tuşu sheet'i kapatsın, sayfadan çıkmasın.
     window.history.pushState({ ...window.history.state, mobileSheet: true }, '');
@@ -80,17 +69,11 @@ export default function MobileSheet({ open, onClose, title, children }) {
       poppedByUser = true;
       onCloseRef.current();
     };
-    const onKey = (e) => {
-      if (e.key === 'Escape' && !hasOverlayAbove(rootRef.current)) onCloseRef.current();
-    };
     window.addEventListener('popstate', onPop);
-    window.addEventListener('keydown', onKey);
 
     return () => {
       window.removeEventListener('popstate', onPop);
-      window.removeEventListener('keydown', onKey);
       if (!poppedByUser && window.history.state?.mobileSheet) window.history.back();
-      if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -145,7 +128,6 @@ export default function MobileSheet({ open, onClose, title, children }) {
             }}
           >
             <button
-              ref={backRef}
               type="button"
               onClick={onClose}
               className="btn btn--secondary btn--sm"
