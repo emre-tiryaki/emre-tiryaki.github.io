@@ -32,6 +32,7 @@ export default function CommentTile({ comment, pending, extra, place, dragging, 
   // Basılı tutup sürükleme: sahneye göre piksel konumu üretir; eşik aşılmadıysa normal tıklama
   const onPointerDown = (e) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
+    suppress.current = false; // touch drags end without a click, so the flag may still be set
     const stage = e.currentTarget.offsetParent.getBoundingClientRect();
     const tile = e.currentTarget.getBoundingClientRect();
     gesture.current = {
