@@ -5,10 +5,11 @@ const openModals = [];
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]), select:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
 
 /**
- * WAI-ARIA dialog focus handling for a mounted modal panel: moves focus inside, keeps Tab inside,
- * closes on Escape and returns focus to the opener on unmount.
+ * WAI-ARIA dialog focus handling for an open modal panel: moves focus inside, keeps Tab inside,
+ * closes on Escape and returns focus to the opener on close. Pass `open` when the caller stays
+ * mounted while closed.
  */
-export function useModalFocus(panelRef, onClose) {
+export function useModalFocus(panelRef, onClose, open = true) {
   const onCloseRef = useRef(onClose);
 
   useEffect(() => {
@@ -17,10 +18,14 @@ export function useModalFocus(panelRef, onClose) {
 
   // Runs once per open: re-running on a new onClose would move focus out of the field being typed in
   useEffect(() => {
+    if (!open) return undefined;
     const opener = document.activeElement;
     const panel = panelRef.current;
     openModals.push(panel);
-    (panel?.querySelector('[data-autofocus]') || panel?.querySelector(FOCUSABLE))?.focus();
+    const preferred = panel?.querySelector('[data-autofocus]');
+    if (preferred) preferred.focus();
+    // No scroll: the mobile sheet is still off-screen when it opens
+    else panel?.querySelector(FOCUSABLE)?.focus({ preventScroll: true });
 
     const onKey = (e) => {
       if (openModals[openModals.length - 1] !== panel) return;
@@ -50,7 +55,7 @@ export function useModalFocus(panelRef, onClose) {
     return () => {
       document.removeEventListener('keydown', onKey);
       openModals.splice(openModals.indexOf(panel), 1);
-      opener?.focus?.();
+      opener?.focus?.({ preventScroll: true });
     };
-  }, [panelRef]);
+  }, [panelRef, open]);
 }

@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -22,6 +22,7 @@ import {
   FiGlobe,
   FiFileText,
 } from 'react-icons/fi';
+import { useModalFocus } from '../../hooks/useModalFocus';
 import { useSwipe } from '../../hooks/useSwipe';
 import { useTranslation } from '../../hooks/translation';
 import { useScrollMask } from '../../hooks/useScrollMask';
@@ -77,6 +78,7 @@ function pseudoRandomShuffle(array, seedStr = 'seed') {
 function GalleryLightbox({ images, activeIndex, onClose, onSelectIndex, title }) {
   const { t } = useTranslation();
   const total = images.length;
+  const panelRef = useRef(null);
   const [[page], setPage] = useState([activeIndex, 0]);
 
   // Üst bileşenin state'i updater fonksiyonu içinde değil, olay anında güncellenir
@@ -100,18 +102,20 @@ function GalleryLightbox({ images, activeIndex, onClose, onSelectIndex, title })
 
   const swipeHandlers = useSwipe({ onLeft: () => paginate(1), onRight: () => paginate(-1) });
 
+  useModalFocus(panelRef, onClose);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowLeft') paginate(-1);
       if (e.key === 'ArrowRight') paginate(1);
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose, paginate]);
+  }, [paginate]);
 
   return createPortal(
     <div
+      ref={panelRef}
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -1333,6 +1337,12 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
                   onClick={() => setLightboxIndex(index)}
                   role="button"
                   tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setLightboxIndex(index);
+                    }
+                  }}
                   style={{
                     // Telefonda küçülür (≈105–140px), tablet/masaüstünde 240px kalır
                     height: GALLERY_TILE_HEIGHT,
