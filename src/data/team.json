@@ -17,9 +17,10 @@
     "portfolio": "https://temelinho.github.io/portfolyo/"
   },
   "mustafa-yildiz": {
-    "name": "Mustafa Yıldız",
-    "linkedin": "https://www.linkedin.com/in/mustafayiildiz/",
-    "github": "https://github.com/Mustafayildiiz"
+      "name": "Mustafa Yıldız",
+      "linkedin": "https://www.linkedin.com/in/mustafayiildiz/",
+      "github": "https://github.com/Mustafayildiiz",
+      "portfolio": "https://mustafa-yildiz-portfolyo.vercel.app/"
   },
   "selim-demirci": {
     "name": "Selim Demirci",
