@@ -61,9 +61,8 @@ export default function Dashboard() {
     setError(false);
   };
 
-  // İyimser güncelleme: kart hemen listeden düşer, hata olursa geri gelir
+  // İyimser güncelleme: kart hemen listeden düşer; hata olursa açık sekme sunucudan yeniden yüklenir
   const run = async (comment, action) => {
-    const before = items;
     setItems((list) => list.filter((c) => c.id !== comment.id));
     setBusyId(comment.id);
     setActionError(false);
@@ -71,7 +70,7 @@ export default function Dashboard() {
       await action();
     } catch (err) {
       console.error('admin action failed:', err?.code || err);
-      setItems(before);
+      reload();
       setActionError(true);
     } finally {
       setBusyId(null);
