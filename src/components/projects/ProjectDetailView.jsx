@@ -453,9 +453,13 @@ function UsageBlock({ usage }) {
     return String(usage.code);
   }, [usage, tData]);
 
-  const handleCopy = () => {
+  const handleCopy = async () => {
     if (!rawCode) return;
-    navigator.clipboard.writeText(rawCode);
+    try {
+      await navigator.clipboard.writeText(rawCode);
+    } catch {
+      return; // blocked by the browser: do not claim it was copied
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
