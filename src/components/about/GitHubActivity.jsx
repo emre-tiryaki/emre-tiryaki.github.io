@@ -19,13 +19,16 @@ function countToColor(n) {
 /* Derive month label positions from weeks */
 function monthLabels(weeks, cellW, cellH, gap, locale) {
   const seen = new Set();
-  return weeks.flatMap((week, wi) => {
+  const labels = weeks.flatMap((week, wi) => {
     const d = new Date(week.firstDay + 'T12:00:00');
-    const name = d.toLocaleString(locale, { month: 'short' });
-    if (seen.has(name)) return [];
-    seen.add(name);
-    return [{ name, x: wi * (cellW + gap) }];
+    const month = week.firstDay.slice(0, 7); // with the year: the calendar starts and ends in the same month
+    if (seen.has(month)) return [];
+    seen.add(month);
+    return [{ month, name: d.toLocaleString(locale, { month: 'short' }), x: wi * (cellW + gap) }];
   });
+  // The first column can be the last week of a month: drop its label when the next one would overlap it
+  if (labels[1]?.x - labels[0].x < 24) labels.shift();
+  return labels;
 }
 
 // Rows 1/3/5 = Mon/Wed/Fri; 2023-12-31 is a Sunday, so day 31 + row lands on that weekday.
@@ -172,7 +175,7 @@ export default function GitHubActivity() {
         <p style={{ fontSize: '0.85rem', fontWeight: 600, color: '#cbd5e1' }}>
           {status === 'ok' && (
             <>
-              <span style={{ color: accent.light, fontWeight: 700 }}>{total.toLocaleString()}</span>
+              <span style={{ color: accent.light, fontWeight: 700 }}>{total.toLocaleString(locale)}</span>
               {' '}{t('about.githubContributionsYear')}
             </>
           )}
@@ -224,9 +227,9 @@ export default function GitHubActivity() {
             style={{ display: 'block', overflow: 'visible' }}
           >
             {/* Month labels */}
-            {months.map(({ name, x }) => (
+            {months.map(({ month, name, x }) => (
               <text
-                key={name}
+                key={month}
                 x={DAY_LABEL_W + x}
                 y={MONTH_LABEL_H - 4}
                 fontSize={10}
