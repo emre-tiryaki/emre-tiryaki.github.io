@@ -119,7 +119,7 @@ export default function CertificationCard({ name, authority, authorityKey, date,
                 <span>{t('certifications.verified')}</span>
               </span>
             ) : (
-              <span className="text-[11px] font-medium text-neutral-500">
+              <span className="text-[11px] font-medium text-neutral-400">
                 {t('certifications.official')}
               </span>
             )}
