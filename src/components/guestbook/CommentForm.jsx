@@ -17,20 +17,28 @@ import { LINK_KEYS, LINK_TYPES, MAX_LINKS, isValidLink } from '../../lib/guestbo
 const { text, surface, accent, status } = THEME_COLORS;
 const EMPTY = { name: '', message: '', email: '', website: '', showEmail: false, ...Object.fromEntries(LINK_KEYS.map((k) => [`link_${k}`, ''])) };
 
+// Unsent input survives closing the modal. Memory only: it may contain an email address.
+const EMPTY_DRAFT = { values: EMPTY, avatar: null };
+let draft = EMPTY_DRAFT;
+
 /**
  * Yorum formu. Yorum onaysız kaydedilir; başarıyla gönderilince `onSubmitted(yorum)` çağrılır.
  * `website` alanı honeypot: botlar doldurur, insanlar görmez.
  */
 export default function CommentForm({ onSubmitted }) {
   const { t } = useTranslation();
-  const [values, setValues] = useState(EMPTY);
+  const [values, setValues] = useState(draft.values);
   const [errors, setErrors] = useState({});
   // Avatar seçimi: null = rastgele, { type: 'preset', src } hazır avatar, { type: 'custom', dataUrl } kırpılmış yükleme
-  const [avatar, setAvatar] = useState(null);
+  const [avatar, setAvatar] = useState(draft.avatar);
   const [picking, setPicking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState(null); // { type: 'success' | 'error', text }
   const nameRef = useRef(null);
+
+  useEffect(() => {
+    draft = { values, avatar };
+  }, [values, avatar]);
 
   // İlk hatalı alana odaklan
   const firstError = Object.keys(errors)[0];
@@ -90,8 +98,7 @@ export default function CommentForm({ onSubmitted }) {
     try {
       const dataUrl = !avatar ? null : avatar.type === 'custom' ? avatar.dataUrl : await avatarUrlToDataUrl(avatar.src);
       const mine = await submitComment({ ...values, avatar: dataUrl, links: collectLinks(), showEmail: values.showEmail && Boolean(values.email.trim()) });
-      setValues(EMPTY);
-      setAvatar(null);
+      draft = EMPTY_DRAFT; // onSubmitted unmounts the form, so the effect above would not clear it
       onSubmitted(mine);
     } catch (err) {
       console.error('guestbook submit failed:', err?.code || err);
