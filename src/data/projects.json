@@ -342,6 +342,91 @@
     ]
   },
   {
+    "id": "yay",
+    "title": {
+      "tr": "yay",
+      "en": "yay"
+    },
+    "description": {
+      "tr": "yay, Arch Linux için Go ile yazılmış, en yaygın kullanılan açık kaynak AUR helper'ıdır. pacman'i sarmalar: resmi depo işlemlerini pacman'e devreder, AUR paketleri için ise PKGBUILD'leri indirir, bağımlılıkları çözer ve makepkg ile derleyip kurar. pacman ile aynı flag'leri (-S, -Si, -Ss, -Syu) kabul ettiği için tek komutla hem depo hem AUR paketleri yönetilir. Upstream'e merge edilmiş katkılarım bu kartın altında listelenmiştir.",
+      "en": "yay is the most widely used open-source AUR helper for Arch Linux, written in Go. It wraps pacman: repository operations are handed to pacman, while for AUR packages it fetches the PKGBUILDs, resolves dependencies and builds and installs them with makepkg. It accepts the same flags as pacman (-S, -Si, -Ss, -Syu), so one command manages both repository and AUR packages. My contributions merged upstream are listed under this card."
+    },
+    "achievements": {
+      "tr": "1 Pull Request upstream'e merge edildi (#3041)",
+      "en": "1 Pull Request merged upstream (#3041)"
+    },
+    "techStack": ["Go", "Arch Linux", "pacman", "GitHub"],
+    "sourceCode": "https://github.com/Jguer/yay",
+    "isOpenSource": true,
+    "diagram": {
+      "type": "mermaid",
+      "code": {
+        "tr": "flowchart TD\n  A[\"yay -S paket\"] --> B{\"Paket nerede?\"}\n  B -->|Resmi depo| P([\"pacman'e<br/>devredilir\"]):::ok\n  B -->|AUR| F[\"PKGBUILD indirilir,<br/>bağımlılıklar çözülür\"]:::key\n  F --> M[\"makepkg ile<br/>derlenir\"]\n  M --> I([\"pacman -U<br/>ile kurulur\"]):::ok",
+        "en": "flowchart TD\n  A[\"yay -S package\"] --> B{\"Where is it?\"}\n  B -->|Official repo| P([\"Handed to<br/>pacman\"]):::ok\n  B -->|AUR| F[\"Fetch PKGBUILD,<br/>resolve dependencies\"]:::key\n  F --> M[\"Build with<br/>makepkg\"]\n  M --> I([\"Install with<br/>pacman -U\"]):::ok"
+      },
+      "label": {
+        "tr": "Akış: resmi depodaki paketler doğrudan pacman'e devredilir. AUR paketlerinde PKGBUILD indirilir, bağımlılıklar çözülür, paket makepkg ile derlenir ve pacman ile kurulur.",
+        "en": "Flow: packages from the official repositories are handed straight to pacman. For AUR packages, the PKGBUILD is fetched, dependencies are resolved, and the package is built with makepkg and installed with pacman."
+      }
+    },
+    "usage": {
+      "language": "bash",
+      "code": {
+        "tr": "# Depo veya AUR'dan paket kur\nyay -S visual-studio-code-bin\n\n# Tüm sistemi (depo + AUR) güncelle\nyay -Syu\n\n# Paket ara\nyay -Ss neovim\n\n# Paket bilgisi\nyay -Si yay",
+        "en": "# Install a package from the repos or the AUR\nyay -S visual-studio-code-bin\n\n# Upgrade the whole system (repos + AUR)\nyay -Syu\n\n# Search packages\nyay -Ss neovim\n\n# Package info\nyay -Si yay"
+      },
+      "note": {
+        "tr": "Gereksinimler: Arch Linux tabanlı bir dağıtım, pacman ve base-devel. Tüm seçenekler için: yay -h",
+        "en": "Requirements: an Arch Linux based distribution, pacman and base-devel. For all options: yay -h"
+      }
+    },
+    "contributions": [
+      {
+        "id": "yay-si-without-targets",
+        "title": {
+          "tr": "yay — Hedefsiz -Si Düzeltmesi",
+          "en": "yay — Fix -Si Without Targets"
+        },
+        "description": {
+          "tr": "yay -Si paket adı verilmeden çalıştırıldığında yalnızca kurulu paketleri listeliyordu; yani çıktısı pacman -Si yerine pacman -Qi ile aynıydı. Sebep query.go'daki syncInfo fonksiyonuydu: hedef yokken kurulu tüm depo paketlerinin adlarını toplayıp pacman'e hedef olarak veriyordu. Bu listeyi kaldırdım; pacman artık hedefsiz çağrılıyor ve kendisi gibi sync veritabanlarındaki tüm paketleri listeliyor. --repo verilmedikçe kurulu AUR paketleri eskisi gibi gösteriliyor; --aur ile ise pacman hiç çağrılmıyor. TestSyncInfo'ya pacman komutunun -- sonrasında hedef taşımadığını doğrulayan bir test durumu ekledim.",
+          "en": "Running yay -Si without a package name listed only installed packages, so its output matched pacman -Qi instead of pacman -Si. The cause was syncInfo in query.go: with no targets, it collected the names of every installed repo package and passed them to pacman as targets. I removed that list, so pacman now runs with no targets and lists every package in the sync databases, the same as running it directly. Installed AUR packages are still shown unless --repo is set, and with --aur pacman is not called at all. I added a TestSyncInfo case that checks the pacman command has no targets after --."
+        },
+        "achievements": {
+          "tr": "Pull Request upstream'e merge edildi (#3041, issue #2625)",
+          "en": "Pull Request merged upstream (#3041, issue #2625)"
+        },
+        "techStack": ["Go", "pacman", "GitHub"],
+        "sourceCode": "https://github.com/Jguer/yay/pull/3041",
+        "liveDemo": null,
+        "isPrivate": false,
+        "isOpenSource": true,
+        "previews": [],
+        "diagram": {
+          "type": "mermaid",
+          "code": {
+            "tr": "flowchart TD\n  A[\"yay -Si<br/>hedef yok\"] --> B{\"--repo?\"}\n  B -->|Hayır| C[\"Kurulu AUR<br/>paketleri gösterilir\"]\n  B -->|Evet| D\n  C --> D{\"--aur?\"}\n  D -->|Evet| E([\"pacman<br/>çağrılmaz\"])\n  D -->|Hayır| F[\"pacman -Si<br/>hedefsiz çağrılır\"]:::key\n  F --> G([\"Sync veritabanındaki<br/>tüm paketler\"]):::ok",
+            "en": "flowchart TD\n  A[\"yay -Si<br/>no targets\"] --> B{\"--repo?\"}\n  B -->|No| C[\"Show installed<br/>AUR packages\"]\n  B -->|Yes| D\n  C --> D{\"--aur?\"}\n  D -->|Yes| E([\"pacman is<br/>not called\"])\n  D -->|No| F[\"Run pacman -Si<br/>with no targets\"]:::key\n  F --> G([\"Every package in<br/>the sync databases\"]):::ok"
+          },
+          "label": {
+            "tr": "Akış: hedef verilmezse --repo yoksa kurulu AUR paketleri gösterilir. --aur verilmediyse pacman -Si hedefsiz çağrılır ve sync veritabanlarındaki tüm paketleri listeler; önceden kurulu depo paketlerinin adları hedef olarak veriliyordu.",
+            "en": "Flow: with no targets, installed AUR packages are shown unless --repo is set. Unless --aur is set, pacman -Si runs with no targets and lists every package in the sync databases; before the fix, the names of installed repo packages were passed as targets."
+          }
+        },
+        "usage": {
+          "language": "bash",
+          "code": {
+            "tr": "# Artık pacman -Si ile aynı: sync veritabanlarındaki tüm paketler\nyay -Si\n\n# Yalnızca depo paketleri\nyay -Si --repo\n\n# Yalnızca kurulu AUR paketleri (pacman çağrılmaz)\nyay -Si --aur",
+            "en": "# Now matches pacman -Si: every package in the sync databases\nyay -Si\n\n# Repo packages only\nyay -Si --repo\n\n# Installed AUR packages only (pacman is not called)\nyay -Si --aur"
+          },
+          "note": {
+            "tr": "Düzeltmeden önce yay -Si, pacman -Si <kurulu tüm depo paketleri> olarak çalışıyordu ve çıktısı pacman -Qi'ye benziyordu. Hedef verilen çağrıların (yay -Si paket) davranışı değişmedi.",
+            "en": "Before the fix, yay -Si ran as pacman -Si <every installed repo package>, so its output resembled pacman -Qi. Calls with targets (yay -Si package) behave as before."
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "clearsky",
     "title": {
       "tr": "ClearSky — Gerçek Zamanlı Uçuş Takip & Analiz Platformu",
