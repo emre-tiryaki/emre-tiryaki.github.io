@@ -8,7 +8,7 @@ export default function HomePage() {
   return (
     /* Full viewport minus navbar height — perfectly centered */
     <div
-      className="w-full flex-1 flex items-center justify-center"
+      className="w-full flex-1 flex justify-center"
       style={{
         minHeight: 'calc(100dvh - 8rem)',
         marginBlock: 'auto',
@@ -17,7 +17,11 @@ export default function HomePage() {
         paddingRight: 'max(clamp(1rem, 4vw, 2rem), env(safe-area-inset-right))',
       }}
     >
-      <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
+      {/* Auto margins, not items-center: on short screens the overflow must go down, where it can be scrolled to */}
+      <div
+        className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center"
+        style={{ marginBlock: 'auto' }}
+      >
         {/* Left: Typewriter text */}
         <div className="flex flex-col justify-center space-y-6 text-center lg:text-left">
           <TypewriterText key={lang} lines={[`${t('home.greeting')} Emre Tiryaki`, t('home.role')]} once />
