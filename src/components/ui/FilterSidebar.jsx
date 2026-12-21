@@ -1,7 +1,7 @@
 import Button from './Button';
 import { THEME_COLORS } from '../../theme';
 
-const { accent } = THEME_COLORS;
+const { accent, text } = THEME_COLORS;
 
 /**
  * Geniş ekran master/detail sayfalarının (Projeler, Deneyim) sağdaki dikey
@@ -16,7 +16,7 @@ export default function FilterSidebar({ label, options, active, onChange }) {
         style={{
           fontSize: '0.7rem',
           fontWeight: 700,
-          color: '#64748b',
+          color: text.secondary,
           textTransform: 'uppercase',
           letterSpacing: '0.1em',
           marginBottom: '0.5rem',
