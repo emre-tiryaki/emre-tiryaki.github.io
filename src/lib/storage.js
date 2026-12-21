@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   carouselIndex: 'portfolio-carousel-index',
   pwmTheme: 'pwm-theme',
   lastAscii: 'last_ascii_combination',
+  lastHomeRole: 'last_home_role',
   lastPageTransition: 'last_page_transition', // session
   visited: 'portfolio-visited', // set once; returning visitors never notify again
   notificationsDisabled: 'portfolio-notifications-disabled',

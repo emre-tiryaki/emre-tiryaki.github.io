@@ -23,7 +23,12 @@
   },
   "home": {
     "greeting": "Hi, I'm",
-    "role": "Backend Developer"
+    "role": "Backend Developer",
+    "roles": {
+      "backend": "Backend Developer",
+      "softwareEngineer": "Software Engineer",
+      "openSource": "Open Source Developer"
+    }
   },
   "about": {
     "summaryTitle": "About Me",
