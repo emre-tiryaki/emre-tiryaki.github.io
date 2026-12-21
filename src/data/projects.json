@@ -84,6 +84,41 @@
     ]
   },
   {
+    "id": "minikadim",
+    "title": {
+      "tr": "MinikAdım",
+      "en": "MinikAdım"
+    },
+    "description": {
+      "tr": "BİLTAG 2026 Hackathon'unda geliştirilen; okul öncesi, anaokulu ve ilkokul çocuklarının aile içindeki eğitimini pekiştiren bir uygulama. Ebeveyn kayıt olurken çocuğun ilgi alanlarını ve evdeki materyalleri seçer, kısa bir gelişim testi yapar. Uygulama bu bilgilerle ve ebeveynin günlük geri bildirimleriyle (kolay, uygun, zor) Gemini kullanarak 7 günlük bir etkinlik planı hazırlar. Evde yazıcı varsa noktaları birleştir ve labirent gibi yazdırılabilir çalışma kağıtları üretir. Amaç çocuğu ekrana kilitlemek değil, ebeveyn ile çocuk arasındaki etkileşimi artırmak. Web ve React Native mobil uygulama aynı Fastify API'yi kullanır.",
+      "en": "Built at the BİLTAG 2026 Hackathon; an app that reinforces the at-home education of preschool, kindergarten and primary school children. At sign-up the parent picks the child's interests and the materials at home, then takes a short development assessment. From this and the parent's daily feedback (easy, right, hard), the app uses Gemini to prepare a 7-day activity plan. If there is a printer at home, it generates printable worksheets such as connect-the-dots and mazes. The goal is not to lock the child in front of a screen but to strengthen the interaction between parent and child. The web and React Native mobile apps share the same Fastify API."
+    },
+    "techStack": [
+      "TypeScript",
+      "React",
+      "React Native",
+      "Fastify",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "diagram": {
+      "type": "mermaid",
+      "code": {
+        "tr": "flowchart TD\n  E[\"Ebeveyn: ilgi alanları,<br/>materyaller, gelişim testi\"] --> A[\"Fastify API\"]:::key\n  A <--> D[(\"PostgreSQL\")]\n  A --> G[\"Gemini<br/>haftalık plan\"]\n  G --> P([\"7 günlük etkinlik planı\"]):::ok\n  P --> F[\"Günlük geri bildirim<br/>kolay, uygun, zor\"]\n  F --> A\n  P --> W([\"Yazdırılabilir<br/>çalışma kağıdı\"]):::ok",
+        "en": "flowchart TD\n  E[\"Parent: interests,<br/>materials, assessment\"] --> A[\"Fastify API\"]:::key\n  A <--> D[(\"PostgreSQL\")]\n  A --> G[\"Gemini<br/>weekly plan\"]\n  G --> P([\"7-day activity plan\"]):::ok\n  P --> F[\"Daily feedback<br/>easy, right, hard\"]\n  F --> A\n  P --> W([\"Printable<br/>worksheet\"]):::ok"
+      },
+      "label": {
+        "tr": "Akış: ebeveyn çocuğun ilgi alanlarını, evdeki materyalleri ve gelişim testini girer. API bu bilgilerle Gemini'den 7 günlük etkinlik planı ister; Gemini yanıt vermezse plan yapay zekasız oluşturulur. Ebeveynin günlük geri bildirimi sonraki planı etkiler. Evde yazıcı varsa yazdırılabilir çalışma kağıdı üretilir.",
+        "en": "Flow: the parent enters the child's interests, the materials at home and the development assessment. The API asks Gemini for a 7-day activity plan; if Gemini does not respond, the plan is built without AI. The parent's daily feedback shapes the next plan. If there is a printer at home, a printable worksheet is generated."
+      }
+    },
+    "sourceCode": "https://github.com/OKUYOR/biltag2026",
+    "liveDemo": null,
+    "isPrivate": false,
+    "isCompetition": true,
+    "previews": []
+  },
+  {
     "id": "kazi-orkestratoru",
     "title": {
       "tr": "Kazı Orkestratörü",
