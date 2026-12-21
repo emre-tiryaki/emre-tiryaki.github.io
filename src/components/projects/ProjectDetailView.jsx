@@ -453,9 +453,13 @@ function UsageBlock({ usage }) {
     return String(usage.code);
   }, [usage, tData]);
 
-  const handleCopy = () => {
+  const handleCopy = async () => {
     if (!rawCode) return;
-    navigator.clipboard.writeText(rawCode);
+    try {
+      await navigator.clipboard.writeText(rawCode);
+    } catch {
+      return; // blocked by the browser: do not claim it was copied
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -940,6 +944,7 @@ export default function ProjectDetailView({ project }) {
                     <button
                       key={dir}
                       onClick={() => scrollGallery(dir)}
+                      aria-label={t(dir < 0 ? 'experience.scrollLeft' : 'experience.scrollRight')}
                       style={{ width: '1.85rem', height: '1.85rem', borderRadius: '0.45rem', background: 'rgba(255, 255, 255, 0.05)', border: '1px solid rgba(255, 255, 255, 0.12)', color: '#cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'all 0.15s ease' }}
                       onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(249, 115, 22, 0.15)'; e.currentTarget.style.borderColor = 'rgba(249, 115, 22, 0.4)'; e.currentTarget.style.color = '#fb923c'; }}
                       onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)'; e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.12)'; e.currentTarget.style.color = '#cbd5e1'; }}
@@ -974,6 +979,7 @@ export default function ProjectDetailView({ project }) {
                   key={idx}
                   onClick={() => setLightboxIndex(idx)}
                   role="button"
+                  aria-label={t('about.carouselPhotoN', { n: idx + 1 })}
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {

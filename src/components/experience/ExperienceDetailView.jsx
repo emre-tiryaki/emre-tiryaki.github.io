@@ -523,6 +523,7 @@ function EmbeddedProjectCard({ project }) {
             {/* Maximize Zoom Button */}
             <button
               onClick={() => setLightboxOpen(true)}
+              aria-label={t('common.maximize')}
               style={{
                 position: 'absolute',
                 top: '0.45rem',
@@ -548,6 +549,7 @@ function EmbeddedProjectCard({ project }) {
               <>
                 <button
                   onClick={prevPhoto}
+                  aria-label={t('about.carouselPrev')}
                   style={{
                     position: 'absolute',
                     left: '0.4rem',
@@ -570,6 +572,7 @@ function EmbeddedProjectCard({ project }) {
                 </button>
                 <button
                   onClick={nextPhoto}
+                  aria-label={t('about.carouselNext')}
                   style={{
                     position: 'absolute',
                     right: '0.4rem',
@@ -1336,6 +1339,7 @@ export default function ExperienceDetailView({ experience, projectsData = [] }) 
                   key={index}
                   onClick={() => setLightboxIndex(index)}
                   role="button"
+                  aria-label={t('about.carouselPhotoN', { n: index + 1 })}
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {

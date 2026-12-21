@@ -1,6 +1,6 @@
 import { FiChevronRight, FiFolder } from 'react-icons/fi';
 import { useTranslation } from '../../hooks/translation';
-import { PROJECT_CATEGORY_CONFIG } from '../../theme';
+import { PROJECT_CATEGORY_CONFIG, THEME_COLORS } from '../../theme';
 import { isAwardedProject, getProjectCategoryKey } from './projectAwards';
 
 const MAX_VISIBLE_TECHS = 3;
@@ -211,7 +211,7 @@ export default function ProjectListCard({ project, isSelected, onClick, groupCou
             </span>
           ))}
           {extraCount > 0 && (
-            <span style={{ fontSize: '0.67rem', color: '#64748b', fontWeight: 600 }}>
+            <span style={{ fontSize: '0.67rem', color: THEME_COLORS.text.secondary, fontWeight: 600 }}>
               +{extraCount}
             </span>
           )}

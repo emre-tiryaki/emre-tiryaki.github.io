@@ -56,7 +56,7 @@ export const THEME_COLORS = {
   text: {
     primary: '#f8fafc',
     secondary: '#94a3b8',
-    muted: '#71717a',
+    muted: '#85858f',
     white: '#ffffff',
   },
 
