@@ -23,7 +23,12 @@
   },
   "home": {
     "greeting": "Merhaba, ben",
-    "role": "Backend Geliştirici"
+    "role": "Backend Geliştirici",
+    "roles": {
+      "backend": "Backend Geliştirici",
+      "softwareEngineer": "Yazılım Mühendisi",
+      "openSource": "Açık Kaynak Geliştiricisi"
+    }
   },
   "about": {
     "summaryTitle": "Hakkımda",

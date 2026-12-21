@@ -5,7 +5,8 @@ import { createMatrixRain } from './ascii/MatrixRain';
 import { createSpinningGlobe } from './ascii/SpinningGlobe';
 import { createFireworks } from './ascii/Fireworks';
 import { createStarfield } from './ascii/Starfield';
-import { readStorage, writeStorage, STORAGE_KEYS } from '../../lib/storage';
+import { STORAGE_KEYS } from '../../lib/storage';
+import { pickNonRepeating } from '../../lib/rotation';
 
 const ANIMATION_COMBINATIONS = [
   // ── Donut Themes ──
@@ -52,22 +53,12 @@ const ANIMATION_COMBINATIONS = [
 ];
 
 function selectNonRepeatingAnimation() {
-  const lastKey =
-    readStorage(STORAGE_KEYS.lastAscii, { session: true }) || readStorage(STORAGE_KEYS.lastAscii);
-
   // Filter out the exact previous shape + color theme combination
-  const validPool = ANIMATION_COMBINATIONS.filter(
-    (item) => `${item.id}:${item.theme}` !== lastKey
+  return pickNonRepeating(
+    ANIMATION_COMBINATIONS,
+    (item) => `${item.id}:${item.theme}`,
+    STORAGE_KEYS.lastAscii
   );
-
-  const pool = validPool.length > 0 ? validPool : ANIMATION_COMBINATIONS;
-  const selected = pool[Math.floor(Math.random() * pool.length)];
-
-  const newKey = `${selected.id}:${selected.theme}`;
-  writeStorage(STORAGE_KEYS.lastAscii, newKey, { session: true });
-  writeStorage(STORAGE_KEYS.lastAscii, newKey);
-
-  return selected;
 }
 
 export default function AsciiAnimation() {
