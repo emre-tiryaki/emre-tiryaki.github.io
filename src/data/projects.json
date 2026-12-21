@@ -116,7 +116,14 @@
     "liveDemo": null,
     "isPrivate": false,
     "isCompetition": true,
-    "previews": []
+    "previews": [
+      "MinikAdım/1-giris.webp",
+      "MinikAdım/2-ilgi-alanlari.webp",
+      "MinikAdım/3-haftalik-plan.webp",
+      "MinikAdım/4-etkinlik.webp",
+      "MinikAdım/5-etkinlik-adimi.webp",
+      "MinikAdım/6-calisma-kagidi.webp"
+    ]
   },
   {
     "id": "kazi-orkestratoru",
