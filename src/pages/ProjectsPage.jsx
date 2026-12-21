@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import PageLayout from '../components/layout/PageLayout';
 import ProjectListCard from '../components/projects/ProjectListCard';
 import ProjectDetailView from '../components/projects/ProjectDetailView';
@@ -38,8 +39,14 @@ export default function ProjectsPage() {
   const isCompact = useMediaQuery(MEDIA.COMPACT);
   const isPhone = useMediaQuery(MEDIA.PHONE);
   const [activeCategory, setActiveCategory] = useState('all');
-  const [selectedId, setSelectedId] = useState(null);
-  const [expandedIds, setExpandedIds] = useState(() => new Set());
+  const [searchParams] = useSearchParams();
+  const [selectedId, setSelectedId] = useState(() => searchParams.get('project'));
+  /* ?project=<id> bir grubu ya da katkıyı gösteriyorsa ilgili grubu açık başlat */
+  const [expandedIds, setExpandedIds] = useState(() => {
+    const id = searchParams.get('project');
+    const group = projectsData.find((p) => p.contributions && (p.id === id || p.contributions.some((c) => c.id === id)));
+    return new Set(group ? [group.id] : []);
+  });
 
   const listRef = useScrollMask('vertical', 24);
   const detailRef = useScrollMask('vertical', 28);
