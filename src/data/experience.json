@@ -1,5 +1,48 @@
 [
   {
+    "id": "biltag2026-hackathon",
+    "company": "BİLTAG 2026 Hackathon — Fırat Üniversitesi",
+    "title": {
+      "tr": "Katılımcı / Yarışmacı",
+      "en": "Participant / Contestant"
+    },
+    "location": {
+      "tr": "Elazığ",
+      "en": "Elazığ"
+    },
+    "date": "2026-12",
+    "duration": {
+      "tr": "2 gün",
+      "en": "2 days"
+    },
+    "type": "competition",
+    "story": {
+      "tr": "Elazığ Fırat Üniversitesi'nde düzenlenen BİLTAG 2026 Hackathon'unda \"Eğitim ailede başlar\" düşüncesinden yola çıkarak MinikAdım'ı geliştirdik: okul öncesi, anaokulu ve ilkokul çocuklarının aile içindeki eğitimini pekiştirecek etkinlikler sunan bir uygulama. Hem çocuğun ihtiyaç ve ilgi alanlarına hem de ebeveynin ilgi alanlarına göre etkinlik önererek eğitimi eğlenceli hale getirmeyi hedefliyor. Amacımız çocuğu ekrana kilitlemek değil, ebeveyn ile çocuk arasındaki etkileşimi artırmak. Web tarafını React, mobil uygulamayı React Native, backend'i Fastify ile geliştirdik.",
+      "en": "At the BİLTAG 2026 Hackathon, held at Fırat University in Elazığ, we started from the idea that education starts in the family and built MinikAdım: an app that offers activities to reinforce the at-home education of preschool, kindergarten and primary school children. It suggests activities based on both the child's needs and interests and the parent's interests, aiming to make learning fun for the child. Our goal is not to lock the child in front of a screen, but to strengthen the interaction between parent and child. We built the web side with React, the mobile app with React Native and the backend with Fastify."
+    },
+    "projectIds": ["minikadim"],
+    "team": ["ahmet-faruk-merden"],
+    "customSections": [
+      {
+        "id": "highlights",
+        "title": {
+          "tr": "Teknik Çıkarımlar & Kazanımlar",
+          "en": "Technical Learnings & Takeaways"
+        },
+        "items": [
+          {
+            "tr": "Çocuğun gelişim testine, ebeveynin geri bildirimine ve ailedeki materyallere göre Gemini ile haftalık etkinlik planı üretilmesi; yapay zeka yanıt vermediğinde plan yine oluşturuluyor",
+            "en": "Generating a weekly activity plan with Gemini from the child's development assessment, the parent's feedback and the materials at home; the plan is still built when the AI does not respond"
+          },
+          {
+            "tr": "Web, React Native mobil uygulama ve Fastify API'nin aynı doğrulama ve iş mantığını paylaşarak uçtan uca geliştirilmesi",
+            "en": "Building the web app, the React Native mobile app and the Fastify API end to end, with validation and business logic shared between clients"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "erzincan-hackathon-26",
     "teamName": "Ctrl+v",
     "company": "Hackathon'26 — GDG on Campus Erzincan Binali Yıldırım Üniversitesi",
