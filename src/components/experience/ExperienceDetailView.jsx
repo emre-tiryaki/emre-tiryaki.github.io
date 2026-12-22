@@ -23,6 +23,7 @@ import {
   FiFileText,
 } from 'react-icons/fi';
 import { useModalFocus } from '../../hooks/useModalFocus';
+import { useBackToClose } from '../../hooks/useBackToClose';
 import { useSwipe } from '../../hooks/useSwipe';
 import { useTranslation } from '../../hooks/translation';
 import { useScrollMask } from '../../hooks/useScrollMask';
@@ -103,6 +104,7 @@ function GalleryLightbox({ images, activeIndex, onClose, onSelectIndex, title })
   const swipeHandlers = useSwipe({ onLeft: () => paginate(1), onRight: () => paginate(-1) });
 
   useModalFocus(panelRef, onClose);
+  useBackToClose(onClose);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
