@@ -95,7 +95,7 @@ export default function Navbar() {
         {/* ── Desktop layout: [logo] [nav links centered] [lang button] ── */}
         <div className="hidden lg:flex items-center" style={{ flex: 1 }}>
           {/* Sol logo — flex:1 ile sağ taraf dengelenir, linkler gerçekten ortada kalır */}
-          <NavLink to="/" aria-label={t('nav.home')} style={LOGO_STYLE}>
+          <NavLink to="/" aria-label={`ET. – ${t('nav.home')}`} style={LOGO_STYLE}>
             ET.
           </NavLink>
         </div>
@@ -157,7 +157,7 @@ export default function Navbar() {
             variant="secondary"
             size="sm"
             onClick={() => setLanguage(lang === 'tr' ? 'en' : 'tr')}
-            aria-label={t('nav.changeLanguage')}
+            aria-label={`${lang.toUpperCase()} – ${t('nav.changeLanguage')}`}
             className="!w-24 justify-center"
           >
             <Flag code={lang} />
@@ -169,7 +169,7 @@ export default function Navbar() {
         <div className="lg:hidden flex items-center justify-between w-full" style={{ gap: '0.5rem' }}>
           <NavLink
             to="/"
-            aria-label={t('nav.home')}
+            aria-label={`ET. – ${t('nav.home')}`}
             style={{ ...LOGO_STYLE, minHeight: '2.75rem', minWidth: 0, paddingRight: '0.5rem' }}
           >
             ET.
@@ -179,7 +179,7 @@ export default function Navbar() {
               variant="secondary"
               size="sm"
               onClick={() => setLanguage(lang === 'tr' ? 'en' : 'tr')}
-              aria-label={t('nav.changeLanguage')}
+              aria-label={`${lang.toUpperCase()} – ${t('nav.changeLanguage')}`}
               style={{ minHeight: '2.5rem' }}
             >
               <Flag code={lang} />
