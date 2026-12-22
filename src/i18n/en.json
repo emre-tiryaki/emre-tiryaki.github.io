@@ -11,6 +11,8 @@
   },
   "nav": {
     "home": "Home",
+    "logo": "ET.",
+    "homeLabel": "{logo} – Home",
     "about": "About",
     "skills": "Skills",
     "education": "Education",
@@ -18,7 +20,7 @@
     "projects": "Projects",
     "certifications": "Certifications",
     "guestbook": "Guestbook",
-    "changeLanguage": "Change language",
+    "changeLanguage": "{lang} – Change language",
     "menu": "Menu"
   },
   "home": {
