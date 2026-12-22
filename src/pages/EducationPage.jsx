@@ -19,6 +19,9 @@ export default function EducationPage() {
           İçerik sığıyorsa margin:auto ile dikeyde ortalanmaya devam eder. */}
       <div
         ref={scrollRef}
+        tabIndex={0}
+        role="region"
+        aria-label={t('education.title')}
         style={{
           flex: 1,
           minHeight: 0,
