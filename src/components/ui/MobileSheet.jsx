@@ -4,6 +4,7 @@ import { motion, AnimatePresence, animate, useMotionValue, useReducedMotion } fr
 import { FiArrowLeft } from 'react-icons/fi';
 import { useTranslation } from '../../hooks/translation';
 import { useModalFocus } from '../../hooks/useModalFocus';
+import { useBackToClose } from '../../hooks/useBackToClose';
 import { THEME_COLORS } from '../../theme';
 import { project, releaseVelocity } from '../../lib/gesture';
 
@@ -59,23 +60,8 @@ export default function MobileSheet({ open, onClose, title, children }) {
 
   useModalFocus(rootRef, onClose, open);
 
-  useEffect(() => {
-    if (!open) return undefined;
-
-    // Tarayıcı geri tuşu sheet'i kapatsın, sayfadan çıkmasın.
-    window.history.pushState({ ...window.history.state, mobileSheet: true }, '');
-    let poppedByUser = false;
-    const onPop = () => {
-      poppedByUser = true;
-      onCloseRef.current();
-    };
-    window.addEventListener('popstate', onPop);
-
-    return () => {
-      window.removeEventListener('popstate', onPop);
-      if (!poppedByUser && window.history.state?.mobileSheet) window.history.back();
-    };
-  }, [open]);
+  // Tarayıcı geri tuşu sheet'i kapatsın, sayfadan çıkmasın.
+  useBackToClose(onClose, open);
 
   return createPortal(
     <AnimatePresence>

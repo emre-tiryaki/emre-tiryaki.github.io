@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { FiX, FiDownload, FiMaximize2, FiMinimize2, FiExternalLink } from 'react-icons/fi';
 import { useTranslation } from '../../hooks/translation';
 import { useModalFocus } from '../../hooks/useModalFocus';
+import { useBackToClose } from '../../hooks/useBackToClose';
 import { THEME_COLORS } from '../../theme';
 
 const { accent } = THEME_COLORS;
@@ -23,6 +24,7 @@ export default function PdfModal({ onClose, pdfUrl, title, downloadName, viewerT
 
   // Focus into the dialog, trap Tab, close on Escape, restore focus on close
   useModalFocus(panelRef, onClose);
+  useBackToClose(onClose);
 
   if (!pdfUrl) return null;
 
