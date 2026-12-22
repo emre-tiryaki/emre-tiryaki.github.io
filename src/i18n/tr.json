@@ -11,6 +11,8 @@
   },
   "nav": {
     "home": "Ana Sayfa",
+    "logo": "ET.",
+    "homeLabel": "{logo} – Ana Sayfa",
     "about": "Hakkımda",
     "skills": "Yetenekler",
     "education": "Eğitim",
@@ -18,7 +20,7 @@
     "projects": "Projeler",
     "certifications": "Sertifikalar",
     "guestbook": "Ziyaretçi Defteri",
-    "changeLanguage": "Dil değiştir",
+    "changeLanguage": "{lang} – Dil değiştir",
     "menu": "Menü"
   },
   "home": {
