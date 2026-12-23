@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import PageLayout from '../components/layout/PageLayout';
 import ProjectListCard from '../components/projects/ProjectListCard';
@@ -50,6 +50,13 @@ export default function ProjectsPage() {
 
   const listRef = useScrollMask('vertical', 24);
   const detailRef = useScrollMask('vertical', 28);
+
+  /* ?project=<id> ile açılan kartı listede görünür yap (grup kartında aria-pressed yok, aria-expanded var) */
+  useEffect(() => {
+    if (!searchParams.get('project')) return;
+    const list = listRef.current;
+    (list?.querySelector('[aria-pressed="true"]') || list?.querySelector('[aria-expanded="true"]'))?.scrollIntoView({ block: 'center' });
+  }, [searchParams, listRef]);
 
   /* ── Filtered project list ── */
   const filtered = useMemo(() => {
