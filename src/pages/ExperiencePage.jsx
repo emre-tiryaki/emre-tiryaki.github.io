@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import PageLayout from '../components/layout/PageLayout';
 import ExperienceCard from '../components/experience/ExperienceCard';
@@ -30,6 +30,11 @@ export default function ExperiencePage() {
 
   const timelineRef = useScrollMask('vertical', 24);
   const detailRef = useScrollMask('vertical', 28);
+
+  /* ?exp=<id> ile açılan kartı listede görünür yap */
+  useEffect(() => {
+    if (searchParams.get('exp')) timelineRef.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'center' });
+  }, [searchParams, timelineRef]);
 
   const sorted = useMemo(
     () => [...experienceData].sort((a, b) => (b.startDate || b.date || '').localeCompare(a.startDate || a.date || '')),
