@@ -7,6 +7,7 @@ export const STORAGE_KEYS = {
   pwmTheme: 'pwm-theme',
   lastAscii: 'last_ascii_combination',
   lastHomeRole: 'last_home_role',
+  lastBackground: 'last_background',
   lastPageTransition: 'last_page_transition', // session
   visited: 'portfolio-visited', // set once; returning visitors never notify again
   notificationsDisabled: 'portfolio-notifications-disabled',

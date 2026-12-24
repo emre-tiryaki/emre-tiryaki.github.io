@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
+import CanvasBackground from './components/layout/CanvasBackground';
 import VisitorTracker from "./components/layout/VisitorTracker";
 import PageTransition from './components/layout/PageTransition';
 import PageLoader from './components/layout/PageLoader';
@@ -10,7 +11,7 @@ import HomePage from './pages/HomePage';
 import siteConfig from './data/siteConfig.json';
 import { useTranslation } from './hooks/translation';
 
-// Sayfalar ve ağır bileşenler (three.js, framer-motion sayfaları) ilk pakette değil, ihtiyaç anında yüklenir
+// Sayfalar ve ağır bileşenler (framer-motion sayfaları) ilk pakette değil, ihtiyaç anında yüklenir
 const pageLoaders = {
   about: () => import('./pages/AboutPage'),
   skills: () => import('./pages/SkillsPage'),
@@ -33,7 +34,6 @@ const JsonEndpointPage = lazy(pageLoaders.json);
 const GuestbookPage = lazy(pageLoaders.guestbook);
 const AdminPage = lazy(pageLoaders.admin);
 const WorkWithMePage = lazy(pageLoaders.workWithMe);
-const StarfieldBackground = lazy(() => import('./components/layout/StarfieldBackground'));
 
 import { startBackgroundPreload, boostRoute } from './lib/preload';
 
@@ -140,12 +140,9 @@ function AppContent() {
 
   return (
     <div style={{ position: 'relative', minHeight: '100dvh', overflow: 'hidden' }}>
-      {/* Three.js ilk boyamayı bloklamasın: ayrı chunk, arka planda yüklenir */}
-      {/* Without WebGL or if the chunk fails, only the background is dropped; the site stays up */}
+      {/* If the canvas fails, only the background is dropped; the site stays up */}
       <RouteErrorBoundary fallback={null}>
-        <Suspense fallback={null}>
-          <StarfieldBackground />
-        </Suspense>
+        <CanvasBackground />
       </RouteErrorBoundary>
       <Navbar />
       <MainLayout />
