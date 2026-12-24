@@ -37,7 +37,8 @@ const StarfieldBackground = lazy(() => import('./components/layout/StarfieldBack
 
 import { startBackgroundPreload, boostRoute } from './lib/preload';
 
-const DEFAULT_TITLE = document.title;
+// Not read from document.title: deep-link HTML files carry their own page's title.
+const DEFAULT_TITLE = 'Emre Tiryaki — Backend Developer';
 // Paths whose tab title uses the matching navbar label (nav.<key>)
 const TITLED_PAGES = ['about', 'skills', 'education', 'experience', 'projects', 'certifications', 'guestbook'];
 

@@ -25,7 +25,7 @@ There is no test suite. `main` is protected: every change goes through a PR, and
 
 **Routing / layout (`src/App.jsx`).** `BrowserRouter` with framer-motion `AnimatePresence` page transitions (each route wrapped in `PageTransition`). The normal shell is `StarfieldBackground` (react-three-fiber) + `Navbar` + a scrolling `<main>` that also mounts `VisitorTracker`. `/work-with-me` is special-cased in `AppContent` and rendered standalone (no starfield/navbar) with its own stylesheet `src/styles/professional.css`. New routes go in `AnimatedRoutes`.
 
-**GitHub Pages SPA fallback.** `vite.config.js` has a `spaFallback` plugin that copies `dist/index.html` to `dist/404.html` so deep links resolve client-side.
+**GitHub Pages SPA fallback.** `vite.config.js` has a `spaFallback` plugin that copies `dist/index.html` to `dist/404.html` so deep links resolve client-side. It also writes `dist/<route>.html` for each `PAGE_ROUTES` entry with that page's own title, description, `og:*` and canonical tags (Turkish, from `tr.json` / `professional.js`), because link-preview crawlers do not run JS.
 
 **JSON "endpoints".** Two mechanisms expose raw data:
 - `vite-plugin-json-dump.js` (build only) emits every `src/data/*.json` to `dist/json/<file>.json` plus an aggregated `dist/json/all.json`.
