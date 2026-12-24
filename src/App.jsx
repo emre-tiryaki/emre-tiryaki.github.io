@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
 import BackgroundSwitcher from './components/layout/BackgroundSwitcher';
-import EffectBackground from './components/layout/EffectBackground';
+import CanvasBackground from './components/layout/CanvasBackground';
 import VisitorTracker from "./components/layout/VisitorTracker";
 import PageTransition from './components/layout/PageTransition';
 import PageLoader from './components/layout/PageLoader';
@@ -38,7 +38,7 @@ const WorkWithMePage = lazy(pageLoaders.workWithMe);
 const StarfieldBackground = lazy(() => import('./components/layout/StarfieldBackground'));
 
 import { startBackgroundPreload, boostRoute } from './lib/preload';
-import { EFFECTS, readBackground, saveBackground } from './lib/backgrounds';
+import { DEFAULT_BACKGROUND, readBackground, saveBackground } from './lib/backgrounds';
 
 // Not read from document.title: deep-link HTML files carry their own page's title.
 const DEFAULT_TITLE = 'Emre Tiryaki — Backend Developer';
@@ -110,7 +110,6 @@ function MainLayout() {
 function AppContent() {
   const location = useLocation();
   const [backgroundId, setBackgroundId] = useState(readBackground);
-  const effect = EFFECTS.find(({ id }) => id === backgroundId);
   const changeBackground = (id) => {
     setBackgroundId(id);
     saveBackground(id);
@@ -153,7 +152,7 @@ function AppContent() {
       {/* Without WebGL or if the chunk fails, only the background is dropped; the site stays up */}
       <RouteErrorBoundary fallback={null}>
         <Suspense fallback={null}>
-          {effect ? <EffectBackground effect={effect} /> : <StarfieldBackground />}
+          {backgroundId === DEFAULT_BACKGROUND ? <StarfieldBackground /> : <CanvasBackground scene={backgroundId} />}
         </Suspense>
       </RouteErrorBoundary>
       <Navbar />

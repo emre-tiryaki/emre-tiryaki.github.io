@@ -1,6 +1,6 @@
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { useTranslation } from '../../hooks/translation';
-import { BACKGROUND_IDS, DEFAULT_BACKGROUND, EFFECTS } from '../../lib/backgrounds';
+import { BACKGROUND_IDS } from '../../lib/backgrounds';
 import { THEME_COLORS } from '../../theme';
 
 const { surface, background, text } = THEME_COLORS;
@@ -32,8 +32,7 @@ export default function BackgroundSwitcher({ value, onChange }) {
       style={{
         position: 'fixed',
         right: 'max(1rem, env(safe-area-inset-right))',
-        // Sits above the runtime's own badge (fixed, 16px from the bottom, about 30px tall)
-        bottom: 'calc(3.75rem + env(safe-area-inset-bottom))',
+        bottom: 'calc(1rem + env(safe-area-inset-bottom))',
         zIndex: 30,
         display: 'flex',
         alignItems: 'center',
@@ -60,9 +59,8 @@ export default function BackgroundSwitcher({ value, onChange }) {
           cursor: 'pointer',
         }}
       >
-        <option value={DEFAULT_BACKGROUND} style={OPTION_STYLE}>{t('background.default')}</option>
-        {EFFECTS.map(({ id, name }) => (
-          <option key={id} value={id} style={OPTION_STYLE}>{name}</option>
+        {BACKGROUND_IDS.map((id) => (
+          <option key={id} value={id} style={OPTION_STYLE}>{t(`background.${id}`)}</option>
         ))}
       </select>
       <button type="button" onClick={() => step(1)} aria-label={t('background.next')} style={ARROW_STYLE}>

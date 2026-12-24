@@ -26,6 +26,14 @@
   "background": {
     "label": "Arkaplan",
     "default": "Yıldızlar (mevcut)",
+    "glow": "Sıcak Işık",
+    "dots": "Nokta Izgara",
+    "flicker": "Titreşen Kareler",
+    "circuit": "Veri Akışı",
+    "network": "Düğüm Ağı",
+    "glyphs": "Kod Karakterleri",
+    "lines": "Dalga Çizgileri",
+    "meteors": "Meteorlar",
     "prev": "Önceki arkaplan",
     "next": "Sonraki arkaplan"
   },

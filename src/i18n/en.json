@@ -26,6 +26,14 @@
   "background": {
     "label": "Background",
     "default": "Stars (current)",
+    "glow": "Warm Glow",
+    "dots": "Dot Grid",
+    "flicker": "Flickering Grid",
+    "circuit": "Data Flow",
+    "network": "Node Network",
+    "glyphs": "Code Glyphs",
+    "lines": "Wave Lines",
+    "meteors": "Meteors",
     "prev": "Previous background",
     "next": "Next background"
   },
