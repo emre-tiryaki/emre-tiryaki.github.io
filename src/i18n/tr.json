@@ -23,6 +23,12 @@
     "changeLanguage": "{lang} – Dil değiştir",
     "menu": "Menü"
   },
+  "background": {
+    "label": "Arkaplan",
+    "default": "Yıldızlar (mevcut)",
+    "prev": "Önceki arkaplan",
+    "next": "Sonraki arkaplan"
+  },
   "home": {
     "greeting": "Merhaba, ben",
     "role": "Backend Geliştirici",

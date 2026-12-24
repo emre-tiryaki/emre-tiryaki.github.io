@@ -23,6 +23,12 @@
     "changeLanguage": "{lang} – Change language",
     "menu": "Menu"
   },
+  "background": {
+    "label": "Background",
+    "default": "Stars (current)",
+    "prev": "Previous background",
+    "next": "Next background"
+  },
   "home": {
     "greeting": "Hi, I'm",
     "role": "Backend Developer",

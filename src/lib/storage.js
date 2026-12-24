@@ -3,6 +3,7 @@
 
 export const STORAGE_KEYS = {
   language: 'language',
+  background: 'portfolio-background',
   carouselIndex: 'portfolio-carousel-index',
   pwmTheme: 'pwm-theme',
   lastAscii: 'last_ascii_combination',

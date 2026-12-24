@@ -1,7 +1,9 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
+import BackgroundSwitcher from './components/layout/BackgroundSwitcher';
+import EffectBackground from './components/layout/EffectBackground';
 import VisitorTracker from "./components/layout/VisitorTracker";
 import PageTransition from './components/layout/PageTransition';
 import PageLoader from './components/layout/PageLoader';
@@ -36,6 +38,7 @@ const WorkWithMePage = lazy(pageLoaders.workWithMe);
 const StarfieldBackground = lazy(() => import('./components/layout/StarfieldBackground'));
 
 import { startBackgroundPreload, boostRoute } from './lib/preload';
+import { EFFECTS, readBackground, saveBackground } from './lib/backgrounds';
 
 // Not read from document.title: deep-link HTML files carry their own page's title.
 const DEFAULT_TITLE = 'Emre Tiryaki — Backend Developer';
@@ -106,6 +109,12 @@ function MainLayout() {
 
 function AppContent() {
   const location = useLocation();
+  const [backgroundId, setBackgroundId] = useState(readBackground);
+  const effect = EFFECTS.find(({ id }) => id === backgroundId);
+  const changeBackground = (id) => {
+    setBackgroundId(id);
+    saveBackground(id);
+  };
   const isWorkWithMe = location.pathname.replace(/\/$/, '') === '/work-with-me';
 
   // Görselleri ve GitHub verisini arka planda, öncelik sırasıyla ön yükle
@@ -144,11 +153,12 @@ function AppContent() {
       {/* Without WebGL or if the chunk fails, only the background is dropped; the site stays up */}
       <RouteErrorBoundary fallback={null}>
         <Suspense fallback={null}>
-          <StarfieldBackground />
+          {effect ? <EffectBackground effect={effect} /> : <StarfieldBackground />}
         </Suspense>
       </RouteErrorBoundary>
       <Navbar />
       <MainLayout />
+      <BackgroundSwitcher value={backgroundId} onChange={changeBackground} />
     </div>
   );
 }
