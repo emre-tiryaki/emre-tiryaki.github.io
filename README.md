@@ -9,7 +9,7 @@ React 19 + Vite 8 + TailwindCSS 4 ile geliştirildi.
 
 - Çok dilli arayüz: Türkçe / English (varsayılan: Türkçe)
 - Dil seçimi `localStorage` üzerinden kalıcı tutulur (`language` anahtarı)
-- Seçilebilir 2D canvas arka planları
+- Her yenilemede rastgele seçilen 2D canvas arka planları
 - Sayfa geçiş animasyonları (framer-motion) + proje slider animasyonu
 - Ana sayfada ASCII terminal animasyonu (donut / cube / globe / matrix) + typewriter metin
 - Deneyim sayfasında timeline + türe göre filtreleme (staj / hackathon / yarışma / iş)

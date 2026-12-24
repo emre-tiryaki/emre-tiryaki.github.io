@@ -1,8 +1,7 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
-import BackgroundSwitcher from './components/layout/BackgroundSwitcher';
 import CanvasBackground from './components/layout/CanvasBackground';
 import VisitorTracker from "./components/layout/VisitorTracker";
 import PageTransition from './components/layout/PageTransition';
@@ -37,7 +36,6 @@ const AdminPage = lazy(pageLoaders.admin);
 const WorkWithMePage = lazy(pageLoaders.workWithMe);
 
 import { startBackgroundPreload, boostRoute } from './lib/preload';
-import { readBackground, saveBackground } from './lib/backgrounds';
 
 // Not read from document.title: deep-link HTML files carry their own page's title.
 const DEFAULT_TITLE = 'Emre Tiryaki — Backend Developer';
@@ -108,11 +106,6 @@ function MainLayout() {
 
 function AppContent() {
   const location = useLocation();
-  const [backgroundId, setBackgroundId] = useState(readBackground);
-  const changeBackground = (id) => {
-    setBackgroundId(id);
-    saveBackground(id);
-  };
   const isWorkWithMe = location.pathname.replace(/\/$/, '') === '/work-with-me';
 
   // Görselleri ve GitHub verisini arka planda, öncelik sırasıyla ön yükle
@@ -149,11 +142,10 @@ function AppContent() {
     <div style={{ position: 'relative', minHeight: '100dvh', overflow: 'hidden' }}>
       {/* If the canvas fails, only the background is dropped; the site stays up */}
       <RouteErrorBoundary fallback={null}>
-        <CanvasBackground scene={backgroundId} />
+        <CanvasBackground />
       </RouteErrorBoundary>
       <Navbar />
       <MainLayout />
-      <BackgroundSwitcher value={backgroundId} onChange={changeBackground} />
     </div>
   );
 }

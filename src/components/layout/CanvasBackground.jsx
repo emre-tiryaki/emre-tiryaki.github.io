@@ -1,11 +1,14 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { SCENES } from '../../lib/backgroundScenes';
+import { pickNonRepeating } from '../../lib/rotation';
+import { STORAGE_KEYS } from '../../lib/storage';
 
 const FRAME_MS = 1000 / 30; // slow ambient motion: 30 fps looks the same and halves the work
 
-/** Seçilen 2D sahneyi tam ekran çizer. Hareketi azalt açıksa tek kare çizilir. */
-export default function CanvasBackground({ scene }) {
+/** Her sayfa yüklemesinde rastgele bir 2D sahne seçip tam ekran çizer (art arda aynısı gelmez). Hareketi azalt açıksa tek kare çizilir. */
+export default function CanvasBackground() {
+  const [scene] = useState(() => pickNonRepeating(Object.keys(SCENES), (id) => id, STORAGE_KEYS.lastBackground));
   const canvasRef = useRef(null);
   const reduceMotion = useReducedMotion();
 

@@ -25,7 +25,7 @@ There is no test suite. `main` is protected: every change goes through a PR, and
 
 **Routing / layout (`src/App.jsx`).** `BrowserRouter` with framer-motion `AnimatePresence` page transitions (each route wrapped in `PageTransition`). The normal shell is `CanvasBackground` (2D canvas) + `Navbar` + a scrolling `<main>` that also mounts `VisitorTracker`. `/work-with-me` is special-cased in `AppContent` and rendered standalone (no background/navbar) with its own stylesheet `src/styles/professional.css`. New routes go in `AnimatedRoutes`.
 
-**Backgrounds.** `BackgroundSwitcher` (bottom right) picks the page background, saved in `localStorage['portfolio-background']`. The options are 2D canvas scenes in `src/lib/backgroundScenes.js`, drawn by `CanvasBackground`. To add one: a scene function there, its id in `src/lib/backgrounds.js` (the first id is the default), and its name under `background.<id>` in both i18n files.
+**Backgrounds.** `CanvasBackground` draws one of the 2D canvas scenes in `src/lib/backgroundScenes.js`, picked at random on each page load (`pickNonRepeating`, so never the same one twice in a row). To add one, write a scene function there and list it in `SCENES`.
 
 **GitHub Pages SPA fallback.** `vite.config.js` has a `spaFallback` plugin that copies `dist/index.html` to `dist/404.html` so deep links resolve client-side. It also writes `dist/<route>.html` for each `PAGE_ROUTES` entry with that page's own title, description, `og:*` and canonical tags (Turkish, from `tr.json` / `professional.js`), because link-preview crawlers do not run JS.
 

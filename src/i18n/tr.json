@@ -23,17 +23,6 @@
     "changeLanguage": "{lang} – Dil değiştir",
     "menu": "Menü"
   },
-  "background": {
-    "label": "Arkaplan",
-    "flicker": "Titreşen Kareler",
-    "circuit": "Veri Akışı",
-    "network": "Düğüm Ağı",
-    "glyphs": "Kod Karakterleri",
-    "lines": "Dalga Çizgileri",
-    "meteors": "Meteorlar",
-    "prev": "Önceki arkaplan",
-    "next": "Sonraki arkaplan"
-  },
   "home": {
     "greeting": "Merhaba, ben",
     "role": "Backend Geliştirici",
