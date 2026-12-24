@@ -9,7 +9,7 @@ React 19 + Vite 8 + TailwindCSS 4 ile geliştirildi.
 
 - Çok dilli arayüz: Türkçe / English (varsayılan: Türkçe)
 - Dil seçimi `localStorage` üzerinden kalıcı tutulur (`language` anahtarı)
-- 3B yıldız arka planı (Three.js / react-three-fiber)
+- Seçilebilir 2D canvas arka planları
 - Sayfa geçiş animasyonları (framer-motion) + proje slider animasyonu
 - Ana sayfada ASCII terminal animasyonu (donut / cube / globe / matrix) + typewriter metin
 - Deneyim sayfasında timeline + türe göre filtreleme (staj / hackathon / yarışma / iş)
@@ -23,7 +23,6 @@ React 19 + Vite 8 + TailwindCSS 4 ile geliştirildi.
 - React 19
 - react-router-dom 7
 - framer-motion 13
-- @react-three/fiber + @react-three/drei (Three.js)
 - react-icons 5
 - Vite 8
 - TailwindCSS 4 (Vite plugin, `@theme` ile token'lar)
@@ -52,7 +51,7 @@ src/
     siteConfig.json             # global flag'ler (ör. showHireMeCard)
   pages/                        # Home, About, Skills, Education, Experience, Projects, Certifications
   components/
-    layout/                     # Navbar, StarfieldBackground, PageTransition
+    layout/                     # Navbar, CanvasBackground, PageTransition
     home/                       # TypewriterText, AsciiAnimation (+ ascii/* animasyon modülleri)
     about/                      # PhotoCarousel, SocialLinks, LanguagesSection, GitHubActivity
     experience/                 # ExperienceCardFactory + cards/ (Internship, Work, Competition, Hackathon)

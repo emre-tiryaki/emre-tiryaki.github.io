@@ -16,46 +16,6 @@ const near = (pointer, x, y, radius) =>
 /** #rrggbb rengine alfa ekler (degradeler için; globalAlpha durak başına verilemez). */
 const withAlpha = (hex, alpha) => hex + Math.round(alpha * 255).toString(16).padStart(2, '0');
 
-/** Yavaşça gezinen iki turuncu ışık ve bir soğuk ışık. */
-function glow(w, h) {
-  const size = Math.max(w, h);
-  const lights = [
-    { x: 0.15, y: 0.1, r: 0.55, color: ACCENT, alpha: 0.2, speed: 0.11 },
-    { x: 0.9, y: 0.95, r: 0.5, color: THEME_COLORS.accent.dark, alpha: 0.17, speed: 0.08 },
-    { x: 0.75, y: 0.2, r: 0.45, color: LIGHT, alpha: 0.07, speed: 0.06 },
-  ];
-  return (ctx, t) => {
-    lights.forEach(({ x, y, r, color, alpha, speed }, i) => {
-      const cx = (x + 0.1 * Math.sin(t * speed + i * 2)) * w;
-      const cy = (y + 0.1 * Math.cos(t * speed * 1.3 + i)) * h;
-      const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * size);
-      gradient.addColorStop(0, withAlpha(color, alpha));
-      gradient.addColorStop(0.5, withAlpha(color, alpha * 0.3));
-      gradient.addColorStop(1, withAlpha(color, 0));
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, w, h);
-    });
-  };
-}
-
-/** Nokta ızgarası: hafif bir dalga geçer, imlecin çevresi turuncuya döner. */
-function dots(w, h) {
-  const gap = 28;
-  return (ctx, t, _dt, pointer) => {
-    for (let x = gap / 2; x < w; x += gap) {
-      for (let y = gap / 2; y < h; y += gap) {
-        const hover = near(pointer, x, y, 170);
-        const wave = Math.max(0, Math.sin((x + y) * 0.006 - t * 0.7)) ** 4;
-        ctx.fillStyle = hover > 0 ? ACCENT : LIGHT;
-        ctx.globalAlpha = 0.16 + wave * 0.18 + hover * 0.5;
-        ctx.beginPath();
-        ctx.arc(x, y, 1.1 + wave * 0.4 + hover * 1.2, 0, TAU);
-        ctx.fill();
-      }
-    }
-  };
-}
-
 /** Rastgele yanıp sönen küçük kareler, birkaçı turuncu. */
 function flicker(w, h) {
   const gap = 20;
@@ -256,4 +216,4 @@ function meteors(w, h) {
   };
 }
 
-export const SCENES = { glow, dots, flicker, circuit, network, glyphs, lines, meteors };
+export const SCENES = { circuit, flicker, network, glyphs, lines, meteors };

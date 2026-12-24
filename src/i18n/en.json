@@ -25,9 +25,6 @@
   },
   "background": {
     "label": "Background",
-    "default": "Stars (current)",
-    "glow": "Warm Glow",
-    "dots": "Dot Grid",
     "flicker": "Flickering Grid",
     "circuit": "Data Flow",
     "network": "Node Network",
