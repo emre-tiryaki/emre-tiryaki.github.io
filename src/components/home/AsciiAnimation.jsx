@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { createSpinningDonut } from './ascii/SpinningDonut';
 import { createRotatingCube } from './ascii/RotatingCube';
 import { createMatrixRain } from './ascii/MatrixRain';
@@ -52,10 +53,13 @@ const ANIMATION_COMBINATIONS = [
   { id: 'starfield', theme: 'cosmic-violet', label: 'ASCII Starfield', create: (el) => createStarfield(el, 'cosmic-violet') },
 ];
 
-function selectNonRepeatingAnimation() {
+// Shapes whose first frame is already complete; the particle scenes start empty
+const STILL_SHAPES = ['donut', 'cube', 'globe'];
+
+function selectNonRepeatingAnimation(still) {
   // Filter out the exact previous shape + color theme combination
   return pickNonRepeating(
-    ANIMATION_COMBINATIONS,
+    still ? ANIMATION_COMBINATIONS.filter((item) => STILL_SHAPES.includes(item.id)) : ANIMATION_COMBINATIONS,
     (item) => `${item.id}:${item.theme}`,
     STORAGE_KEYS.lastAscii
   );
@@ -63,14 +67,26 @@ function selectNonRepeatingAnimation() {
 
 export default function AsciiAnimation() {
   const preRef = useRef(null);
+  const reduceMotion = useReducedMotion();
   // Ardışık aynı (şekil + renk) kombinasyonunun gelmesini engelleyen lazy initializer
-  const [chosen] = useState(() => selectNonRepeatingAnimation());
+  const [chosen] = useState(() => selectNonRepeatingAnimation(reduceMotion));
 
   useEffect(() => {
-    if (!preRef.current) return;
-    const cleanup = chosen.create(preRef.current);
-    return cleanup;
-  }, [chosen]);
+    const pre = preRef.current;
+    if (!pre) return;
+    const cleanup = chosen.create(pre);
+    if (!reduceMotion) return cleanup;
+    // Reduced motion: stop the loop as soon as the first frame is written
+    const observer = new MutationObserver(() => {
+      observer.disconnect();
+      cleanup();
+    });
+    observer.observe(pre, { childList: true });
+    return () => {
+      observer.disconnect();
+      cleanup();
+    };
+  }, [chosen, reduceMotion]);
 
   return (
     <div className="w-full max-w-xl rounded-lg overflow-hidden"
