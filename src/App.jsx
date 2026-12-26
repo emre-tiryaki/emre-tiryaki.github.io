@@ -10,6 +10,7 @@ import RouteErrorBoundary from './components/layout/RouteErrorBoundary';
 import HomePage from './pages/HomePage';
 import siteConfig from './data/siteConfig.json';
 import { useTranslation } from './hooks/translation';
+import { THEME_COLORS } from './theme';
 
 // Sayfalar ve ağır bileşenler (framer-motion sayfaları) ilk pakette değil, ihtiyaç anında yüklenir
 const pageLoaders = {
@@ -83,7 +84,10 @@ function AnimatedRoutes() {
 function MainLayout() {
   return (
     <main
+      id="main"
+      tabIndex={-1}
       style={{
+        outline: "none" /* focused only as the skip link target */,
         position: "relative",
         zIndex: 10,
         width: "100%",
@@ -106,6 +110,7 @@ function MainLayout() {
 
 function AppContent() {
   const location = useLocation();
+  const { t } = useTranslation();
   const isWorkWithMe = location.pathname.replace(/\/$/, '') === '/work-with-me';
 
   // Görselleri ve GitHub verisini arka planda, öncelik sırasıyla ön yükle
@@ -144,6 +149,18 @@ function AppContent() {
       <RouteErrorBoundary fallback={null}>
         <CanvasBackground />
       </RouteErrorBoundary>
+      {/* A plain #main link would change the URL hash; moving focus directly keeps the route untouched */}
+      <a
+        href="#main"
+        className="skip-link"
+        style={{ background: THEME_COLORS.accent.primary, color: THEME_COLORS.background.primary }}
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById('main').focus();
+        }}
+      >
+        {t('common.skipToContent')}
+      </a>
       <Navbar />
       <MainLayout />
     </div>

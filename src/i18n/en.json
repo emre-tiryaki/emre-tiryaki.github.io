@@ -7,7 +7,8 @@
     "openInNewTab": "Open in new tab",
     "loading": "Loading...",
     "loadFailed": "The page could not be loaded.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "skipToContent": "Skip to content"
   },
   "nav": {
     "home": "Home",

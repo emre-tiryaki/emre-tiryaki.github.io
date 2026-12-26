@@ -7,7 +7,8 @@
     "openInNewTab": "Yeni sekmede aç",
     "loading": "Yükleniyor...",
     "loadFailed": "Sayfa yüklenemedi.",
-    "retry": "Tekrar dene"
+    "retry": "Tekrar dene",
+    "skipToContent": "İçeriğe geç"
   },
   "nav": {
     "home": "Ana Sayfa",
