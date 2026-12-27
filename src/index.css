@@ -150,6 +150,12 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   pointer-events: none;
 }
 
+/* Uzak bir noktaya dönerken ara fotoğraflar hızlı geçer; son adım normal hızda yerleşir */
+.carousel-stage--travelling .carousel-slide {
+  transition-duration: 240ms;
+  transition-timing-function: linear;
+}
+
 .carousel-arrow {
   position: absolute;
   top: 50%;
@@ -187,7 +193,7 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 8px;
+  gap: 16px;
   align-items: center;
   z-index: 10;
 }
@@ -204,11 +210,11 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   position: relative;
 }
 
-/* Görsel nokta 8px kalır; dokunma alanı 24px'e genişletilir */
+/* The dot stays 8px; its hit area is 24x24 for every pointer type (WCAG 2.5.8) */
 .carousel-indicator::before {
   content: '';
   position: absolute;
-  inset: -8px -4px;
+  inset: -8px;
 }
 
 .carousel-indicator.active {
@@ -235,12 +241,6 @@ h1, h2, h3, h4, h5, h6, .font-serif {
    küçük ikon butonları en az 44x44 dokunma alanına çıkar */
 @media (pointer: coarse) {
   .touch-target { min-width: 44px; min-height: 44px; }
-}
-
-/* Dokunmatik: noktalar arası boşluk açılır, her nokta 24x24 dokunma alanı alır */
-@media (pointer: coarse) {
-  .carousel-indicators { gap: 16px; }
-  .carousel-indicator::before { inset: -8px; }
 }
 
 /* Dokunmatik cihazlarda :hover dokunuştan sonra "yapışır"; kaydırma/büyütme efektlerini kapat */

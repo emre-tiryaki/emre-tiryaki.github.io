@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { useTranslation } from '../../hooks/translation';
 import { PERSONAL_PHOTOS } from '../../lib/media';
 import { readStorage, writeStorage, STORAGE_KEYS } from '../../lib/storage';
@@ -6,16 +7,39 @@ import { readStorage, writeStorage, STORAGE_KEYS } from '../../lib/storage';
 
 const photos = PERSONAL_PHOTOS;
 
+// Noktaya tıklanınca aradaki fotoğraflar bu aralıkla tek tek geçilir
+const TRAVEL_STEP_MS = 170;
+
+/** `from`dan `to`ya kısa yönden bir adım ilerler (halka şeklinde). */
+function stepToward(from, to, total) {
+  const forward = (to - from + total) % total;
+  if (forward === 0) return from;
+  return (from + (forward <= total / 2 ? 1 : -1) + total) % total;
+}
+
 export default function PhotoCarousel() {
   const { t } = useTranslation();
-  const [index, setIndex] = useState(() => {
+  const reduceMotion = useReducedMotion();
+  // index: ortadaki fotoğraf, target: gidilen fotoğraf (dönüş bitince eşitlenirler)
+  const [{ index, target }, setPosition] = useState(() => {
     const saved = parseInt(readStorage(STORAGE_KEYS.carouselIndex), 10);
-    return saved >= 0 && saved < photos.length ? saved : 0;
+    const start = saved >= 0 && saved < photos.length ? saved : 0;
+    return { index: start, target: start };
   });
 
   const total = photos.length;
-  const handlePrev = () => setIndex((p) => (p - 1 + total) % total);
-  const handleNext = () => setIndex((p) => (p + 1) % total);
+  const travelling = index !== target;
+  // Ok, kaydırma ve tekerlek: görünen fotoğraftan bir adım; süren dönüşü keser
+  const stepBy = (dir) => setPosition((p) => {
+    const next = (p.index + dir + total) % total;
+    return { index: next, target: next };
+  });
+  const handlePrev = () => stepBy(-1);
+  const handleNext = () => stepBy(1);
+  const goTo = (i) => setPosition((p) => ({
+    index: reduceMotion ? i : stepToward(p.index, i, total),
+    target: i,
+  }));
   const containerRef = useRef(null);
   const swipe = useRef(null);
 
@@ -43,8 +67,17 @@ export default function PhotoCarousel() {
   };
 
   useEffect(() => {
-    writeStorage(STORAGE_KEYS.carouselIndex, String(index));
-  }, [index]);
+    writeStorage(STORAGE_KEYS.carouselIndex, String(target));
+  }, [target]);
+
+  // Hedefe varana kadar carousel'i adım adım çevir
+  useEffect(() => {
+    if (index === target) return undefined;
+    const timer = setTimeout(() => {
+      setPosition((p) => ({ ...p, index: stepToward(p.index, p.target, total) }));
+    }, TRAVEL_STEP_MS);
+    return () => clearTimeout(timer);
+  }, [index, target, total]);
 
   // Fare tekerleği: her tık (satır/sayfa modu ya da yatay bileşensiz tam sayı ≥100 delta)
   // bir fotoğraf geçer; hızlı art arda tıklar düşürülmez.
@@ -116,7 +149,7 @@ export default function PhotoCarousel() {
       id="photo-carousel"
       {...(total > 1 ? swipeHandlers : {})}
     >
-      <div className="carousel-stage">
+      <div className={`carousel-stage${travelling ? ' carousel-stage--travelling' : ''}`}>
         {photos.map((photo, i) => {
           const slot = getSlot(i);
           return (
@@ -154,10 +187,10 @@ export default function PhotoCarousel() {
             {photos.map((_, i) => (
               <button
                 key={i}
-                className={`carousel-indicator${i === index ? ' active' : ''}`}
-                onClick={() => setIndex(i)}
+                className={`carousel-indicator${i === target ? ' active' : ''}`}
+                onClick={() => goTo(i)}
                 aria-label={t('about.carouselPhotoN', { n: i + 1 })}
-                aria-current={i === index ? 'true' : undefined}
+                aria-current={i === target ? 'true' : undefined}
               />
             ))}
           </div>
