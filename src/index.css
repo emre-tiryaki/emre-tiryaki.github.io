@@ -150,6 +150,12 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   pointer-events: none;
 }
 
+/* Uzak bir noktaya dönerken ara fotoğraflar hızlı geçer; son adım normal hızda yerleşir */
+.carousel-stage--travelling .carousel-slide {
+  transition-duration: 240ms;
+  transition-timing-function: linear;
+}
+
 .carousel-arrow {
   position: absolute;
   top: 50%;
