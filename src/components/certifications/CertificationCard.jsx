@@ -130,9 +130,9 @@ export default function CertificationCard({ name, authority, authorityKey, date,
       {/* ── Center / Bottom: Certification Name + Verify Button on Far Right ── */}
       {/* Telefon: başlık tam genişlik, buton altta sağda (başlık "…" ile kesilmesin) */}
       <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between pt-1">
-        <h4 className="text-[0.92rem] font-bold text-slate-100 group-hover:text-orange-300 transition-colors leading-snug line-clamp-3 sm:line-clamp-2 flex-1">
+        <h3 className="text-[0.92rem] font-bold text-slate-100 group-hover:text-orange-300 transition-colors leading-snug line-clamp-3 sm:line-clamp-2 flex-1">
           {certName}
-        </h4>
+        </h3>
 
         {/* Verify / View Action Button at Far Right */}
         {hasAction && (
