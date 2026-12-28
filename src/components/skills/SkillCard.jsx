@@ -11,12 +11,13 @@ const { accent, surface } = THEME_COLORS;
 const PLAIN_CUSTOM_ICONS = new Set(['custom:ollama', 'custom:tokio', 'custom:websocket']);
 const AGENT_ICON_KEYS = ['custom:hermes', 'custom:agent', 'custom:ai-agents'];
 
+// Icons are decorative (alt=""): the skill name is already shown as text under them
 function SkillIcon({ icon, name, activeAgentIcon }) {
   if (PLAIN_CUSTOM_ICONS.has(icon)) {
     return (
       <img
         src={getSkillIconSrc(icon)}
-        alt={name}
+        alt=""
         width={40}
         height={40}
         style={icon === 'custom:ollama' ? { objectFit: 'contain', borderRadius: '0.375rem' } : { objectFit: 'contain' }}
@@ -30,7 +31,7 @@ function SkillIcon({ icon, name, activeAgentIcon }) {
         <img
           key={currentSrc}
           src={currentSrc}
-          alt={name}
+          alt=""
           width={40}
           height={40}
           style={{ objectFit: 'contain', transition: 'transform 0.15s ease' }}
@@ -42,7 +43,7 @@ function SkillIcon({ icon, name, activeAgentIcon }) {
     return (
       <img
         src={getSkillIconSrc(icon)}
-        alt={name}
+        alt=""
         width={40}
         height={40}
         loading="lazy"
