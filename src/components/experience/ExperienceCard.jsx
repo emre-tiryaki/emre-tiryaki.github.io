@@ -158,12 +158,12 @@ export default function ExperienceCard({
 
       {/* ── Company & Title ── */}
       <div className="relative min-w-0">
-        <h3
+        <h2
           className="text-[1.05rem] font-extrabold leading-tight tracking-tight transition-colors duration-200"
           style={{ color: isSelected ? config.titleHover : '#f1f5f9' }}
         >
           {company}
-        </h3>
+        </h2>
         <p className="text-sm font-semibold text-neutral-400 mt-1">
           {tData(title)}
         </p>

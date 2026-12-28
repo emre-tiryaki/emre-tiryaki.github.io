@@ -157,7 +157,7 @@ export default function ProjectListCard({ project, isSelected, onClick, groupCou
           <FiFolder size={17} style={{ fill: isExpanded ? `${cfg.color}33` : 'none' }} />
         </span>
       )}
-      <h3
+      <h2
         style={{
           margin: 0,
           fontSize: '0.93rem',
@@ -171,7 +171,7 @@ export default function ProjectListCard({ project, isSelected, onClick, groupCou
         }}
       >
         {title}
-      </h3>
+      </h2>
       {groupCount > 0 && (
         <span
           style={{
