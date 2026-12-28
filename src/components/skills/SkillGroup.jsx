@@ -64,7 +64,7 @@ export default function SkillGroup({ category, categoryIcon, categoryComment, co
           >
             <img
               src={iconSrc}
-              alt={title}
+              alt=""
               width={26}
               height={26}
               draggable={false}
