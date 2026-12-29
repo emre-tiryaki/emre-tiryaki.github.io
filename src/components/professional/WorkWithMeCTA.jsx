@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { FiMail, FiSend, FiCheck, FiClock } from 'react-icons/fi';
 import { useWorkWithMeData } from './useWorkWithMeData';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -23,6 +23,10 @@ export default function WorkWithMeCTA() {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  // The form and the success message replace each other, so focus is moved to the new one
+  // (otherwise it falls back to <body> and screen readers announce nothing).
+  const [restarted, setRestarted] = useState(false);
+  const focusOnMount = useCallback((el) => el?.focus(), []);
 
   const projectType = cta.projectTypes[formData.projectType];
   const budget = cta.budgetRanges[formData.budget];
@@ -113,11 +117,11 @@ ${formData.details}
               >
                 <FiCheck size={26} />
               </motion.div>
-              <h4 className="text-xl font-semibold text-slate-900 mb-2">{cta.successTitle}</h4>
+              <h4 ref={focusOnMount} tabIndex={-1} className="text-xl font-semibold text-slate-900 mb-2 outline-none">{cta.successTitle}</h4>
               <p className="pwm-body max-w-md mx-auto mb-6">{cta.successDesc}</p>
               <button
                 type="button"
-                onClick={() => setSubmitted(false)}
+                onClick={() => { setSubmitted(false); setRestarted(true); }}
                 className="text-sm font-semibold text-blue-600 hover:text-blue-700 underline underline-offset-4 cursor-pointer"
               >
                 {cta.successReset}
@@ -138,7 +142,7 @@ ${formData.details}
                   <label htmlFor="pwm-name" className="pwm-label">
                     {cta.labels.name} <span className="text-blue-600">*</span>
                   </label>
-                  <input id="pwm-name" type="text" required placeholder={cta.placeholders.name}
+                  <input id="pwm-name" type="text" required autoFocus={restarted} placeholder={cta.placeholders.name}
                     value={formData.name} onChange={update('name')} className="pwm-input" />
                 </div>
                 <div>
