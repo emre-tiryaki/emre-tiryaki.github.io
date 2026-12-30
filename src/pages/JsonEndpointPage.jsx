@@ -40,10 +40,10 @@ export default function JsonEndpointPage() {
     a.download = 'portfolio.json'; // yine de indirmek istersen
     // Doğrudan gövdeyi JSON olarak göster.
     document.open();
-    document.write(
-      `<!doctype html><meta charset="utf-8"><title>portfolio.json</title><pre>${payload}</pre>`
-    );
+    document.write('<!doctype html><meta charset="utf-8"><title>portfolio.json</title><pre></pre>');
     document.close();
+    // textContent, not markup: data such as "<br/>" must stay text so the page is valid JSON.
+    document.querySelector('pre').textContent = payload;
     URL.revokeObjectURL(url);
   }, []);
 
