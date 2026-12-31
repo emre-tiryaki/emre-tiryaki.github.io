@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
 import CanvasBackground from './components/layout/CanvasBackground';
@@ -7,6 +7,7 @@ import VisitorTracker from "./components/layout/VisitorTracker";
 import PageTransition from './components/layout/PageTransition';
 import PageLoader from './components/layout/PageLoader';
 import RouteErrorBoundary from './components/layout/RouteErrorBoundary';
+import PageLayout from './components/layout/PageLayout';
 import HomePage from './pages/HomePage';
 import siteConfig from './data/siteConfig.json';
 import { useTranslation } from './hooks/translation';
@@ -43,6 +44,18 @@ const DEFAULT_TITLE = 'Emre Tiryaki — Backend Developer';
 // Paths whose tab title uses the matching navbar label (nav.<key>)
 const TITLED_PAGES = ['about', 'skills', 'education', 'experience', 'projects', 'certifications', 'guestbook'];
 
+function NotFound() {
+  const { pathname } = useLocation();
+  const { t } = useTranslation();
+  return (
+    <PageLayout title={t('notFound.title')} subtitle={pathname}>
+      <Link to="/" className="self-center underline" style={{ color: THEME_COLORS.accent.primary }}>
+        {t('notFound.back')}
+      </Link>
+    </PageLayout>
+  );
+}
+
 function AnimatedRoutes() {
   const location = useLocation();
   const { t } = useTranslation();
@@ -72,8 +85,8 @@ function AnimatedRoutes() {
         <Route path="/admin" element={<PageTransition><AdminPage /></PageTransition>} />
         {/* JSON endpoint: herkese açık, ham JSON yanıtı döner (sayfa değil) */}
         <Route path="/json" element={<JsonEndpointPage />} />
-        {/* Unknown paths (GitHub Pages serves them via 404.html) go home instead of rendering an empty page */}
-        <Route path="*" element={<Navigate to="/" replace />} />
+        {/* Unknown paths (GitHub Pages serves them via 404.html) keep their URL and say the link is wrong */}
+        <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
       </Routes>
       </Suspense>
       </RouteErrorBoundary>

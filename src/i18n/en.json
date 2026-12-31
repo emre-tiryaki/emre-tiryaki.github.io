@@ -10,6 +10,10 @@
     "retry": "Try again",
     "skipToContent": "Skip to content"
   },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to the home page"
+  },
   "nav": {
     "home": "Home",
     "logo": "ET.",
