@@ -10,6 +10,10 @@
     "retry": "Tekrar dene",
     "skipToContent": "İçeriğe geç"
   },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "back": "Ana sayfaya dön"
+  },
   "nav": {
     "home": "Ana Sayfa",
     "logo": "ET.",
