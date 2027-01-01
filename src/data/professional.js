@@ -535,7 +535,7 @@ export const WORK_WITH_ME_DATA = {
       brand: "Emre Tiryaki",
       title: "Yazılım Mühendisi",
       tagline: "İşletmeler ve kişiler için güvenilir, modern ve değer üreten dijital çözümler geliştiriyorum.",
-      copyright: "© 2026 Emre Tiryaki. Tüm hakları saklıdır.",
+      copyright: "Tüm hakları saklıdır.",
     },
   },
 
@@ -1070,7 +1070,7 @@ export const WORK_WITH_ME_DATA = {
       brand: "Emre Tiryaki",
       title: "Software Engineer",
       tagline: "Building reliable, modern, and high-impact digital solutions for businesses and individuals.",
-      copyright: "© 2026 Emre Tiryaki. All rights reserved.",
+      copyright: "All rights reserved.",
     },
   },
 };
