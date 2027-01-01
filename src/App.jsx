@@ -43,6 +43,8 @@ import { startBackgroundPreload, boostRoute } from './lib/preload';
 const DEFAULT_TITLE = 'Emre Tiryaki — Backend Developer';
 // Paths whose tab title uses the matching navbar label (nav.<key>)
 const TITLED_PAGES = ['about', 'skills', 'education', 'experience', 'projects', 'certifications', 'guestbook'];
+// Real routes that keep DEFAULT_TITLE; any other path is the not-found view
+const UNTITLED_ROUTES = ['admin', 'json'];
 
 function NotFound() {
   const { pathname } = useLocation();
@@ -63,7 +65,8 @@ function AnimatedRoutes() {
   useEffect(() => {
     const key = location.pathname.replace(/^\/|\/$/g, '');
     if (key === '') document.title = `Emre Tiryaki — ${t('home.role')}`;
-    else document.title = TITLED_PAGES.includes(key) ? `${t(`nav.${key}`)} — Emre Tiryaki` : DEFAULT_TITLE;
+    else if (TITLED_PAGES.includes(key)) document.title = `${t(`nav.${key}`)} — Emre Tiryaki`;
+    else document.title = UNTITLED_ROUTES.includes(key) ? DEFAULT_TITLE : `${t('notFound.title')} — Emre Tiryaki`;
   }, [location.pathname, t]);
 
   return (
