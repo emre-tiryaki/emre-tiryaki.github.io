@@ -25,7 +25,7 @@ export default function WorkWithMeFooter() {
         </div>
 
         <div className="pt-6 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-slate-500">
-          <div>{footer.copyright}</div>
+          <div>© {new Date().getFullYear()} {footer.brand}. {footer.copyright}</div>
           <div className="flex items-center gap-6">
             {socials.map((social) => {
               const { href, label, Icon, external } = social;
